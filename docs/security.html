@@ -3,348 +3,236 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>安全 - GitHub Proxy 文档</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>安全与访问控制 · GitHub Proxy 文档</title>
+  <meta name="description" content="PROXY_TOKEN 令牌认证、ALLOWED_IPS IP 白名单、GITHUB_TOKEN 权限收敛与全站保护。">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem('gh-proxy-theme-v2'); document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="nav-brand" href="../index.html">
-        <span class="nav-logo">⬇️</span>
-        <span class="nav-title">GitHub Proxy</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html" class="nav-link">首页</a>
-        <a href="quick-start.html" class="nav-link">快速开始</a>
-        <a href="usage.html" class="nav-link">使用指南</a>
-        <a href="download.html" class="nav-link">下载</a>
-        <a href="configuration.html" class="nav-link">配置</a>
-        <a href="security.html" class="nav-link active">安全</a>
-        <a href="faq.html" class="nav-link">FAQ</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
-        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<body class="body-docs" data-root="../">
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/logo.svg" alt="GitHub Proxy Logo" width="28" height="28">
+      <span>GitHub Proxy</span>
+      <span class="brand-ver">v1.2.1</span>
+    </a>
+    <nav class="top-nav" aria-label="顶部导航"><a href="../docs/quick-start.html">快速开始</a><a href="../docs/usage.html">使用指南</a><a href="../docs/download.html">下载加速</a><a href="../docs/security.html" class="active">安全配置</a><a href="../docs/faq.html">常见问题</a><a href="../docs/changelog.html">更新日志</a></nav>
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="st-label">搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题">
+        <span class="theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
     </div>
-  </nav>
-
-  <main class="docs-page">
-    <div class="docs-grid">
-      <aside class="docs-sidebar">
-        <h4>🚀 快速上手</h4>
-        <a href="quick-start.html">快速开始</a>
-        <a href="deployment.html">部署指南</a>
-        <h4>📖 使用指南</h4>
-        <a href="usage.html">使用方式</a>
-        <a href="download.html">文件下载</a>
-        <a href="aria2c.html">aria2c 加速</a>
-        <h4>⚙️ 配置与管理</h4>
-        <a href="configuration.html">配置说明</a>
-        <a href="add-new-site.html">添加新网站</a>
-        <a href="custom-domain.html">自定义域名</a>
-        <h4>🔒 安全与限制</h4>
-        <a href="security.html" class="active">安全配置</a>
-        <a href="limits.html">配额限制</a>
-        <h4>🛠️ 故障排查</h4>
-        <a href="faq.html">常见问题</a>
-        <a href="troubleshooting.html">故障排查</a>
-        <h4>📋 其他</h4>
-        <a href="changelog.html">更新日志</a>
-        <a href="license.html">许可证</a>
-      </aside>
-
-      <article class="docs-content">
-<h1>安全配置</h1>
-      <p class="lead">代理是一把双刃剑。本文档帮你把风险降到最低。</p>
-
-      <div class="warn-box">
-        <strong>⚠️ 重要提醒：</strong>一个开放的代理可能被他人用于绕过网络限制、下载恶意软件或发起攻击。请务必配置访问控制！
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="文档目录"><div class="side-group">
+          <div class="side-label"><span class="side-idx">01</span>开始使用</div>
+          <a class="side-link" href="../docs/quick-start.html">快速开始</a>
+          <a class="side-link" href="../docs/deployment.html">部署指南</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">02</span>使用与下载</div>
+          <a class="side-link" href="../docs/usage.html">使用指南</a>
+          <a class="side-link" href="../docs/download.html">文件下载</a>
+          <a class="side-link" href="../docs/aria2c.html">aria2c 加速</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">03</span>配置与域名</div>
+          <a class="side-link" href="../docs/configuration.html">配置说明</a>
+          <a class="side-link" href="../docs/add-new-site.html">扩展白名单</a>
+          <a class="side-link" href="../docs/custom-domain.html">自定义域名</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">04</span>安全与配额</div>
+          <a class="side-link active" href="../docs/security.html" aria-current="page">安全配置</a>
+          <a class="side-link" href="../docs/limits.html">平台限制</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">05</span>帮助与排错</div>
+          <a class="side-link" href="../docs/faq.html">常见问题</a>
+          <a class="side-link" href="../docs/troubleshooting.html">故障排查</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">06</span>其他</div>
+          <a class="side-link" href="../docs/changelog.html">更新日志</a>
+          <a class="side-link" href="../docs/license.html">许可证</a>
+        </div></aside>
+  <article class="doc-main">
+      <div class="breadcrumb">
+        <a href="../index.html">首页</a><span class="sep">/</span><span>文档</span><span class="sep">/</span><span class="current">安全配置</span>
       </div>
+      <header class="doc-header">
+        <h1 class="doc-title">安全与访问控制</h1>
+        <p class="doc-desc">PROXY_TOKEN 令牌认证、ALLOWED_IPS IP 白名单、GITHUB_TOKEN 权限收敛与全站保护。</p>
+        <div class="doc-meta-row">
+          <div class="doc-tags"><span class="tag tag-accent">PROXY_TOKEN</span><span class="tag">IP 白名单</span><span class="tag">v1.2.1</span></div>
+          <a class="edit-link" href="https://github.com/tanle-mtr/vercel-proxy/edit/main/docs-src/pages/security.md" target="_blank" rel="noopener">在 GitHub 编辑此页 ↗</a>
+        </div>
+      </header>
+      <div class="md-body">
+<p>一个<strong>完全公开、没有访问控制的下载代理</strong>一旦被别人扫到域名，可能被脚本批量刷大文件，迅速耗尽你每月免费的带宽与函数调用额度。建议根据自己的使用场景开启下面一种或多种保护。</p>
+<h2 id="sec-1">风险概览<a class="hash" href="#sec-1" aria-label="链接到此节">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>风险</th><th>后果</th><th>推荐对策</th></tr></thead><tbody>
+<tr><td>陌生人盗刷下载带宽</td><td>触发免费额度上限，代理当月不可用</td><td>设置 <code>PROXY_TOKEN</code></td></tr>
+<tr><td>来源 IP 不可控</td><td>非本人/非指定服务器也在用你的出口</td><td>设置 <code>ALLOWED_IPS</code>（适合固定 IP 服务器）</td></tr>
+<tr><td>GitHub API 触发共享限流</td><td><code>/api.github.com</code> 返回 <code>403 rate limit</code></td><td>配置 <code>GITHUB_TOKEN</code> 或客户端自带 PAT</td></tr>
+<tr><td>GitHub Token 权限过大泄露风险</td><td>Token 泄露后可读私有仓库或写入</td><td>使用 <strong>Fine-grained 只读 Token</strong>，仅授权必要仓库</td></tr>
+</tbody></table></div>
+<h2 id="token-auth">令牌认证（PROXY_TOKEN）<a class="hash" href="#token-auth" aria-label="链接到此节">#</a></h2>
+<p>在 Vercel <strong>Settings → Environment Variables</strong> 添加 <code>PROXY_TOKEN</code>（建议 32 位以上随机字符串）后重新部署，代理就会对<strong>所有进入 <code>api/proxy.js</code> 的请求</strong>检查令牌。</p>
+<p>生成一个高强度随机令牌：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code># Linux / macOS
+openssl rand -hex 24
 
-      <h2 id="risk">潜在风险</h2>
-      <table class="doc-table">
-        <thead><tr><th>风险</th><th>描述</th><th>严重程度</th></tr></thead>
-        <tbody>
-          <tr><td>被滥用为开放代理</td><td>任何人都能通过你的域名访问 GitHub</td><td>🔴 高</td></tr>
-          <tr><td>带宽耗尽</td><td>恶意用户大量下载，消耗 100GB 月额度</td><td>🟡 中</td></tr>
-          <tr><td>请求数耗尽</td><td>被刷请求，超过 100 万次/月</td><td>🟡 中</td></tr>
-          <tr><td>法律连带责任</td><td>他人通过代理下载侵权内容</td><td>🔴 高</td></tr>
-          <tr><td>Token 泄露</td><td>环境变量中的 GitHub Token 被误用</td><td>🟡 中</td></tr>
-        </tbody>
-      </table>
+# Node.js（任意平台）
+node -e &quot;console.log(require('crypto').randomBytes(24).toString('hex'))&quot;</code></pre></div>
+<h3 id="sec-2">支持哪三种携带方式？<a class="hash" href="#sec-2" aria-label="链接到此节">#</a></h3>
+<p>代码按以下顺序收集候选令牌，<strong>任意一个与 <code>PROXY_TOKEN</code> 完全相等</strong>即放行：</p>
+<ol>
+<li><strong><code>X-Proxy-Token</code> 请求头</strong>（最推荐用于 curl、脚本、aria2c、git 配置）：</li>
+</ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code>   curl -L -H &quot;X-Proxy-Token: 你的令牌&quot; &quot;https://你的域名/github.com/owner/repo/archive/refs/heads/main.zip&quot; -o repo.zip</code></pre></div>
+<p>为什么不用 <code>Authorization: Bearer</code> 当唯一方式？因为访问 <code>api.github.com</code> 时，<code>Authorization: Bearer ghp_...</code> 通常是客户端想传给 GitHub 的个人访问令牌（PAT），两者不应混淆。当然，如果 Bearer 的值恰好等于 <code>PROXY_TOKEN</code>，代码也会认它。</p>
+<ol>
+<li><strong>URL 查询参数 <code>?token=你的令牌</code></strong>（最适合浏览器）：</li>
+</ol>
+<p>用浏览器打开：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button type="button" class="copy-code">复制</button></div><pre><code>   https://你的域名/github.com/owner/repo?token=你的令牌</code></pre></div>
+<p>如果请求头 <code>Accept</code> 包含 <code>text/html</code>（正常浏览器导航），代理会：</p>
+<ul>
+<li>返回 <code>302</code> 跳转到<strong>去掉 <code>token</code> 参数的干净 URL</strong>（不会留在地址栏和浏览器历史里）；</li>
+<li>同时下发 <code>Set-Cookie: proxy_token=...; Path=/; Max-Age=86400; HttpOnly; SameSite=Lax</code>（HTTPS 下还带 <code>Secure</code>）。</li>
+</ul>
+<p>之后在浏览器里点目录、点代码文件、加载 SPA 接口请求、下载 zip，都会自动携带这个 Cookie，有效期 1 天，无需重复输入 token。</p>
+<div class="alert alert-tip"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 6-6"/></svg><span>非 HTML 请求（如 curl 或 fetch）带 <code>?token=</code> 的表现</span></div><div class="alert-body"><p>当 <code>Accept</code> 不含 <code>text/html</code>（例如 <code>curl</code> 默认 <code>Accept: */*</code>）时，代理<strong>不会返回 302</strong>，而是<strong>直接处理本次请求并返回结果</strong>（并把 <code>token</code> 参数从上游 URL 里剥掉）。如果后续 curl 还想继续请求其他路径，仍需每次带 header 或 <code>?token=</code>，或者加 <code>-c cookies.txt</code> 配合浏览器式跳转。日常脚本直接用 <code>X-Proxy-Token</code> 头最省心。</p></div></div>
+<ol>
+<li><strong><code>proxy_token</code> Cookie</strong>：浏览器拿到上面的 Cookie 后自动携带。</li>
+</ol>
+<h3 id="sec-3">安全细节<a class="hash" href="#sec-3" aria-label="链接到此节">#</a></h3>
+<ul>
+<li>转发请求到 GitHub 之前，代码会<strong>自动从 <code>Cookie</code> 头里删除 <code>proxy_token</code></strong>，不会把你的代理密码泄露给上游网站。</li>
+<li>校验失败时返回 <strong>HTTP 401</strong> 和 JSON：<code>{&quot;error&quot;: &quot;Unauthorized: proxy token required...&quot;}</code>，并带 <code>Access-Control-Allow-Origin: *</code>。</li>
+</ul>
+<h2 id="ip-whitelist">IP 白名单（ALLOWED_IPS）<a class="hash" href="#ip-whitelist" aria-label="链接到此节">#</a></h2>
+<p>如果你只在自己的电脑或固定公网 IP 的服务器上使用，限制来源 IP 是最干净的方案，连浏览器都不需要记密码：</p>
+<ol>
+<li>查询你的公网 IP：访问 <code>https://api.ipify.org</code> 或在终端执行 <code>curl https://api.ipify.org</code>。</li>
+<li>在 Vercel 环境变量中添加：</li>
+</ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button type="button" class="copy-code">复制</button></div><pre><code>   ALLOWED_IPS=203.0.113.10,198.51.100.25</code></pre></div>
+<p>多个 IP 用英文逗号分隔，逗号前后的空格会被自动忽略。</p>
+<ol>
+<li>保存后 Redeploy 使配置生效。</li>
+</ol>
+<p>代码从 <code>x-forwarded-for</code> 的第一个地址（逗号分隔后的首项）读取客户端 IP，取不到再回退 <code>x-real-ip</code> 和连接地址；不在白名单内一律返回 <strong>HTTP 403</strong>。</p>
+<div class="alert alert-warning"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>动态家宽 / 移动网络用户慎用纯 IP 白名单</span></div><div class="alert-body"><p>家庭宽带公网 IP 会变，手机流量 IP 也会随基站切换。如果你经常在手机上使用，<strong>优先选 <code>PROXY_TOKEN</code> Cookie 方案</strong>，或者用 <code>ALLOWED_IPS</code> + <code>PROXY_TOKEN</code> 两者同时开启（注意两者同时配置时是“与”关系，都满足才放行）。</p></div></div>
+<h2 id="github-token">GitHub Token（GITHUB_TOKEN）<a class="hash" href="#github-token" aria-label="链接到此节">#</a></h2>
+<p>用于让 GitHub API 限额从「按出口 IP 共享 60 次/小时」提升到「按你的账号 5,000 次/小时」，或下载需要鉴权的 Raw / Archive 文件。</p>
+<ul>
+<li><strong>最小权限建议</strong>：使用 GitHub <strong>Fine-grained personal access token</strong>，权限只勾 <code>Contents: Read-only</code>（仅对需要下载的仓库授权）；如果只是提高公开 API 限流，Public repositories 只读权限即可。</li>
+<li><strong>生效范围</strong>：仅当请求目标是 <code>api.github.com</code>、<code>raw.githubusercontent.com</code>、<code>codeload.github.com</code> <strong>且客户端没有自带 <code>Authorization</code> 头</strong>时自动注入 <code>Bearer &lt;GITHUB_TOKEN&gt;</code>。</li>
+<li><strong>客户端优先</strong>：如果你在 <code>curl</code> 或 <code>git</code> 里显式传了 <code>Authorization: Bearer 你自己的Token</code>，代理不会覆盖它。</li>
+<li><strong>浏览器网页登录区别</strong>：<code>GITHUB_TOKEN</code> 是 API/下载令牌，<strong>不能让浏览器在网页上“登录”你的 GitHub 账号</strong>。私有仓库网页浏览仍需要浏览器本身持有 github.com 的登录会话（前缀反代下 cookie 域不匹配，不建议在代理里登录账号）。下载私有仓库文件推荐直接用命令行：</li>
+</ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code>  curl -L -H &quot;Authorization: Bearer ghp_你的令牌&quot; \
+    &quot;https://你的域名/api.github.com/repos/私有Owner/私有Repo/zipball/main&quot; -o private.zip</code></pre></div>
+<h2 id="full-site">全站保护（含文档页）<a class="hash" href="#full-site" aria-label="链接到此节">#</a></h2>
+<p><code>PROXY_TOKEN</code> / <code>ALLOWED_IPS</code> 不拦截静态文件（<code>/</code>、<code>/docs/*</code>、<code>/assets/*</code>）。如果希望<strong>连文档站也只有你能看</strong>，最稳妥的是使用 Vercel 官方功能，不需要自己写代码：</p>
+<ol>
+<li>打开 Vercel → 项目 → <strong>Settings → Deployment Protection</strong>。</li>
+<li>启用 <strong>Vercel Authentication</strong>（默认策略 <code>all_except_custom_domains</code> 则保持标准域名受保护）。</li>
+<li>如果你希望自定义域名也受保护，可以把策略改为 <code>all_deployments</code>（Standard Protection）。注意开启后<strong>未登录的 curl 和浏览器都会跳到 Vercel 登录页</strong>，与 <code>PROXY_TOKEN</code> 的用途不同——团队协作时可共享 Vercel 项目成员身份，对外发文件下载链接则建议用 <code>PROXY_TOKEN</code>。</li>
+</ol>
+<h3 id="sec-4">补充：自建 Edge Middleware（仅限高级玩家）<a class="hash" href="#sec-4" aria-label="链接到此节">#</a></h3>
+<p>如果你确实想给全站加自定义 IP 检查，可以在仓库根目录创建 <code>middleware.js</code>（注意：正确放行应当返回带 <code>x-middleware-next: 1</code> 的响应，而不是返回空白 200）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">javascript</span><button type="button" class="copy-code">复制</button></div><pre><code>const ALLOWED = ['203.0.113.10'];
 
-      <h2 id="ip-whitelist">IP 白名单</h2>
-      <p>最简单有效的安全措施——只允许你的 IP 使用代理。</p>
-
-      <h3>方式一：Vercel Edge Middleware（推荐）</h3>
-      <p>创建 <code>middleware.js</code> 放在项目根目录：</p>
-      <pre><code>// middleware.js
-const ALLOWED_IPS = [
-  '1.2.3.4',      // 你的家庭 IP
-  '5.6.7.8',      // 你的办公 IP
-  '::1',            // IPv6 localhost
-];
-
-export function middleware(req) {
-  const ip = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || '';
-  const clientIp = ip.split(',')[0].trim();
-
-  if (!ALLOWED_IPS.includes(clientIp)) {
-    return new Response('Access Denied', { status: 403 });
+export default function middleware(req) {
+  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim();
+  if (!ALLOWED.includes(ip)) {
+    return new Response('Forbidden', { status: 403 });
   }
-
   return new Response(null, { headers: { 'x-middleware-next': '1' } });
 }
 
-export const config = {
-  matcher: '/:path*'
-};</code></pre>
-
-      <h3>方式二：在 proxy.js 中检查</h3><p>当前版本已内置环境变量校验，<strong>无需修改代码</strong>，直接在 Vercel 环境变量中添加即可：</p>
-<pre><code>ALLOWED_IPS=1.2.3.4,5.6.7.8</code></pre>
-<p>客户端 IP 会从 <code>x-forwarded-for</code> 首个地址读取，不在白名单中返回 <code>403</code>。仅作用于经 <code>api/proxy.js</code> 处理的动态与代理请求；静态文档页如需同步限制请使用上方 middleware 或 Vercel Deployment Protection。</p><h3>获取你的公网 IP</h3>
-      <pre><code># 方法一
-curl ifconfig.me
-
-# 方法二
-curl ipinfo.io/ip
-
-# 方法三（国内推荐）
-curl myip.ipip.net</code></pre>
-
-      <h2 id="token-auth">Token 认证</h2>
-      <p>更灵活的方案——用 Token 控制访问。</p>
-
-      <h3>设置环境变量</h3>
-      <p>在 Vercel Dashboard → Settings → Environment Variables 添加：</p>
-      <table class="doc-table">
-        <thead><tr><th>变量名</th><th>值</th><th>说明</th></tr></thead>
-        <tbody>
-          <tr><td><code>PROXY_TOKEN</code></td><td>一个长随机字符串</td><td>如 <code>a3f8b2c9e1d4f7a6b5c8e9d2f1a4b7c</code></td></tr>
-          <tr><td><code>GITHUB_TOKEN</code></td><td>GitHub Personal Access Token</td><td>提高 API 速率限制</td></tr>
-        </tbody>
-      </table>
-
-      <h3>生成随机 Token</h3>
-      <pre><code># 生成 32 字符随机 Token
-openssl rand -hex 16
-
-# 或使用 Node.js
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code></pre>
-
-      <h3>在 proxy.js 中验证 Token</h3>
-      <pre><code>// 在 handler 开头添加
-const PROXY_TOKEN = process.env.PROXY_TOKEN;
-
-if (PROXY_TOKEN) {
-  const authHeader = req.headers['authorization'] || '';
-  const urlToken = new URL(req.url, 'http://localhost').searchParams.get('token') || '';
-  
-  const valid = 
-    authHeader === `Bearer ${PROXY_TOKEN}` ||
-    authHeader === `Token ${PROXY_TOKEN}` ||
-    urlToken === PROXY_TOKEN;
-
-  if (!valid) {
-    res.setHeader('WWW-Authenticate', 'Bearer realm="GitHub Proxy"');
-    return res.status(401).send('Unauthorized');
-  }
-}</code></pre>
-
-      <h3>使用 Token 访问</h3>
-      <pre><code># Header 方式
-curl -H "Authorization: Bearer a3f8b2c9e1d4f7a6b5c8e9d2f1a4b7c" \
-  "https://your-domain.vercel.app/github.com/owner/repo"
-
-# URL 参数方式
-curl "https://your-domain.vercel.app/github.com/owner/repo?token=a3f8b2c9e1d4f7a6b5c8e9d2f1a4b7c"
-
-# aria2c 方式
-aria2c --header="Authorization: Bearer a3f8b2c9e1d4f7a6b5c8e9d2f1a4b7c" \
-  "https://your-domain.vercel.app/github.com/owner/repo/archive/main.zip"</code></pre>
-
-      <h2 id="rate-limit">速率限制</h2>
-      <p>防止单个 IP 消耗过多资源。</p>
-
-      <h3>简单内存限速</h3>
-      <pre><code>// 在 proxy.js 顶部添加
-const rateMap = new Map();
-const RATE_LIMIT = 100;     // 每窗口最大请求数
-const WINDOW_MS = 60000;    // 窗口时间（1 分钟）
-
-function checkRate(ip) {
-  const now = Date.now();
-  const windowStart = now - WINDOW_MS;
-  const requests = rateMap.get(ip) || [];
-  const recent = requests.filter(t => t > windowStart);
-  
-  if (recent.length >= RATE_LIMIT) {
-    return false;
-  }
-  
-  recent.push(now);
-  rateMap.set(ip, recent);
-  return true;
-}
-
-// 在 handler 中调用
-const clientIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-if (!checkRate(clientIp)) {
-  return res.status(429).send('Too Many Requests');
-}</code></pre>
-
-      <div class="warn-box">
-        <strong>⚠️ 注意：</strong>Vercel 是 Serverless 环境，内存中的 rateMap 在实例重启后会丢失。生产环境建议使用 Redis（如 Vercel KV 或 Upstash）。
+export const config = { matcher: '/:path*' };</code></pre></div>
+<p>对绝大多数个人用户而言，<strong>用内置 <code>PROXY_TOKEN</code> 保护下载接口 + 文档页保持公开</strong> 就是最简单实用的平衡。</p>
       </div>
-
-      <h3>使用 Upstash Redis（推荐生产方案）</h3>
-      <pre><code>// 安装依赖
-npm install @upstash/redis
-
-// 在 proxy.js 中使用
-import { Redis } from '@upstash/redis';
-
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_URL,
-  token: process.env.UPSTASH_REDIS_TOKEN,
-});
-
-async function checkRateUpstash(ip) {
-  const key = `rate:${ip}`;
-  const count = await redis.incr(key);
-  if (count === 1) await redis.expire(key, 60);
-  return count <= 100;
-}</code></pre>
-
-      <h2 id="content-filter">内容过滤</h2>
-      <p>防止代理被用于下载恶意内容。</p>
-
-      <h3>文件类型白名单</h3>
-      <pre><code>const ALLOWED_EXTENSIONS = [
-  '.zip', '.tar', '.gz', '.tar.gz', '.tar.bz2', '.tar.xz',
-  '.js', '.ts', '.json', '.md', '.txt', '.csv',
-  '.png', '.jpg', '.jpeg', '.gif', '.svg', '.ico',
-  '.pdf', '.doc', '.docx', '.xls', '.xlsx',
-  '.py', '.rb', '.go', '.rs', '.java', '.c', '.cpp', '.h',
-  '.css', '.html', '.xml', '.yaml', '.yml', '.toml'
-];
-
-function isAllowedFile(url) {
-  const path = new URL(url).pathname.toLowerCase();
-  return ALLOWED_EXTENSIONS.some(ext => path.endsWith(ext));
-}</code></pre>
-
-      <h3>文件大小限制</h3>
-      <pre><code>const MAX_FILE_SIZE = 500 * 1024 * 1024; // 500MB
-
-// 在收到响应头后检查
-const contentLength = parseInt(upstreamRes.headers.get('content-length') || '0');
-if (contentLength > MAX_FILE_SIZE) {
-  return res.status(413).send(`File too large: ${contentLength} bytes > ${MAX_FILE_SIZE}`);
-}</code></pre>
-
-      <h2 id="logging">日志审计</h2>
-      <p>记录所有请求，便于事后审计。</p>
-
-      <h3>基础日志</h3>
-      <pre><code>// 在 handler 中添加
-const logEntry = {
-  timestamp: new Date().toISOString(),
-  ip: clientIp,
-  method: req.method,
-  url: req.url,
-  userAgent: req.headers['user-agent'] || '',
-};
-
-console.log(JSON.stringify(logEntry));</code></pre>
-
-      <h3>查看日志</h3>
-      <pre><code># Vercel CLI 查看实时日志
-vercel logs --follow
-
-# 查看最近 100 行
-vercel logs --limit 100
-
-# 过滤错误
-vercel logs | grep "Error"</code></pre>
-
-      <h2 id="emergency">应急响应</h2>
-      <h3>发现被滥用怎么办？</h3>
-      <ol>
-        <li><strong>立即暂停项目：</strong>Vercel Dashboard → Settings → Danger Zone → Suspend Project</li>
-        <li><strong>检查日志：</strong>找出异常 IP 和请求模式</li>
-        <li><strong>添加 IP 白名单：</strong>只保留自己的 IP</li>
-        <li><strong>更换 Token：</strong>如果使用了 Token 认证，立即轮换</li>
-        <li><strong>重新部署：</strong>确认安全后恢复服务</li>
-      </ol>
-
-      <h3>一键紧急关闭脚本</h3>
-      <pre><code>#!/bin/bash
-# emergency-stop.sh - 紧急关闭代理
-# 通过 Vercel API 删除所有域名绑定
-
-VERCEL_TOKEN="your-vercel-token"
-PROJECT_ID="prj_xxxx"
-
-echo "🚨 正在紧急关闭代理..."
-
-# 获取所有域名
-DOMAINS=$(curl -s "https://api.vercel.com/v6/projects/${PROJECT_ID}/domains" \
-  -H "Authorization: Bearer ${VERCEL_TOKEN}" | jq -r '.[].name')
-
-# 逐个删除域名绑定
-for domain in $DOMAINS; do
-  echo "  删除域名: $domain"
-  curl -s -X DELETE "https://api.vercel.com/v6/projects/${PROJECT_ID}/domains/${domain}" \
-    -H "Authorization: Bearer ${VERCEL_TOKEN}"
-done
-
-echo "✅ 代理已关闭。请检查日志后手动恢复。"</code></pre>
-
-      <div class="admonition admonition-info"><p><strong>💡 最佳实践：</strong>默认开启 IP 白名单或 Token 认证，不要部署完全开放的代理。定期检查 Vercel Dashboard 的用量统计，发现异常及时处理。</p></div>
-
-<h2>内置令牌认证的使用方式（v1.2.0 起直接生效）</h2>
-<p>在 Vercel 环境变量中设置 <code>PROXY_TOKEN</code> 后，代理支持以下三种携带方式：</p>
-<ol>
-  <li><strong>浏览器访问</strong>：首次访问 <code>https://你的域名/github.com/owner/repo?token=你的令牌</code>，代理验证通过后会下发 <code>HttpOnly; SameSite=Lax</code> 的 Cookie（有效期 1 天）并 302 跳转到不带 <code>token</code> 参数的干净 URL，后续点击页面内链接、加载文件详情接口都会自动携带 Cookie，无需重复输入。</li>
-  <li><strong>请求头</strong>：<code>X-Proxy-Token: 你的令牌</code>（推荐用于 curl、脚本、aria2c，不会与 GitHub API 的 <code>Authorization</code> 冲突）。</li>
-  <li><strong>Bearer</strong>：<code>Authorization: Bearer 你的令牌</code>（当值与 <code>PROXY_TOKEN</code> 一致时视为通过）。</li>
-</ol>
-<p>未提供有效令牌时返回 <code>401</code>；代理自身的 <code>proxy_token</code> Cookie 在转发给 GitHub 前会被自动剥离，不会泄露给上游。</p>
-
-      </article>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>文档</h4>
-          <a href="quick-start.html">快速开始</a>
-          <a href="usage.html">使用指南</a>
-          <a href="download.html">下载指南</a>
-          <a href="configuration.html">配置说明</a>
-        </div>
-        <div class="footer-col">
-          <h4>项目</h4>
-          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
-          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
-        </div>
-        <div class="footer-col">
-          <h4>更多</h4>
-          <a href="license.html">MITNC-1.1 License</a>
-          <a href="changelog.html">更新日志</a>
-          <a href="faq.html">常见问题</a>
-        </div>
+      <nav class="prev-next" aria-label="上一篇与下一篇">
+        <a class="pn-card" href="custom-domain.html"><div class="pn-label">← PREVIOUS</div><div class="pn-title">绑定自定义域名</div></a>
+        <a class="pn-card pn-next" href="limits.html"><div class="pn-label">NEXT →</div><div class="pn-title">平台限制与配额</div></a>
+      </nav>
+    </article>
+  <aside class="toc-rail" aria-label="本页目录">
+  <div class="toc-title">On this page · 本页目录</div>
+  <a class="toc-link" href="#sec-1">风险概览</a>
+<a class="toc-link" href="#token-auth">令牌认证（PROXY_TOKEN）</a>
+<a class="toc-link toc-h3" href="#sec-2">支持哪三种携带方式？</a>
+<a class="toc-link toc-h3" href="#sec-3">安全细节</a>
+<a class="toc-link" href="#ip-whitelist">IP 白名单（ALLOWED_IPS）</a>
+<a class="toc-link" href="#github-token">GitHub Token（GITHUB_TOKEN）</a>
+<a class="toc-link" href="#full-site">全站保护（含文档页）</a>
+<a class="toc-link toc-h3" href="#sec-4">补充：自建 Edge Middleware（仅限高级玩家）</a>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html" style="font-size:15px">
+          <img src="../assets/img/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px"><span>GitHub Proxy</span>
+        </a>
+        <p class="footer-brand-text">零依赖 Vercel GitHub 反向代理与同仓静态文档站。面向开发者的下载与浏览加速工具。</p>
       </div>
-      <div class="footer-bottom">
-        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
+      <div class="footer-col">
+        <h4>快速上手</h4>
+        <a href="../docs/quick-start.html">快速开始</a>
+        <a href="../docs/deployment.html">部署指南</a>
+        <a href="../docs/usage.html">使用指南</a>
+        <a href="../docs/custom-domain.html">自定义域名</a>
+      </div>
+      <div class="footer-col">
+        <h4>进阶与运维</h4>
+        <a href="../docs/aria2c.html">aria2c 多线程</a>
+        <a href="../docs/configuration.html">配置说明</a>
+        <a href="../docs/security.html">安全与访问控制</a>
+        <a href="../docs/troubleshooting.html">故障排查</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目资源</h4>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈 Issues ↗</a>
+        <a href="../docs/changelog.html">更新日志</a>
+        <a href="../docs/license.html">许可证 MITNC-1.1</a>
       </div>
     </div>
-  </footer>
-
-  <script src="../assets/js/main.js"></script>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 tanle-mtr · 基于 <strong>MITNC-1.1</strong>（Source-Available, No Capture）发布。</span>
+      <span class="mono">ZERO DEPENDENCIES · VERCEL FUNCTIONS · STATIC DOCS</span>
+    </div>
+  </div>
+</footer>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文档、命令、环境变量… 支持空格分词" autocomplete="off">
+      <button type="button" class="search-close" data-close-search aria-label="关闭搜索"><kbd>ESC</kbd></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 呼出</span></div>
+  </div>
+</div>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

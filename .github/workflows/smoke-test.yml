@@ -21,12 +21,14 @@ jobs:
           echo "Testing against $BASE"
 
           echo "== 1. 首页与文档页 =="
-          for p in "/" "/docs/quick-start.html" "/docs/faq.html" "/docs/license.html" "/assets/css/style.css"; do
-            code=$(curl -sS -o body.html -w "%{http_code}" --max-time 25 "$BASE$p")
+          for p in "/" "/docs/quick-start.html" "/docs/faq.html" "/docs/license.html" "/assets/css/style.css" "/assets/js/main.js" "/assets/img/logo.svg" "/assets/search-index.json"; do
+            code=$(curl -sS -o body.out -w "%{http_code}" --max-time 25 "$BASE$p")
             echo "$p -> HTTP $code"
             test "$code" = "200"
           done
+          curl -sS --max-time 25 "$BASE/" | grep -q "PROXY WORKBENCH"
           curl -sS --max-time 25 "$BASE/docs/faq.html" | grep -q "常见问题"
+          curl -sS --max-time 25 "$BASE/assets/search-index.json" | grep -q "url"
 
           echo "== 2. 仓库主页 HTML 改写与下载按钮 =="
           curl -sS --max-time 25 "$BASE/github.com/tanle-mtr/vercel-proxy" -o repo.html

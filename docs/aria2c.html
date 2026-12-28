@@ -3,262 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>aria2c 多线程下载 - GitHub Proxy 文档</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>aria2c 多线程加速 · GitHub Proxy 文档</title>
+  <meta name="description" content="为什么本代理适合多线程下载，以及 aria2c 参数与配置文件的最佳实践。">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem('gh-proxy-theme-v2'); document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="nav-brand" href="../index.html">
-        <span class="nav-logo">⬇️</span>
-        <span class="nav-title">GitHub Proxy</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html" class="nav-link">首页</a>
-        <a href="quick-start.html" class="nav-link">快速开始</a>
-        <a href="usage.html" class="nav-link">使用指南</a>
-        <a href="download.html" class="nav-link">下载</a>
-        <a href="configuration.html" class="nav-link">配置</a>
-        <a href="security.html" class="nav-link">安全</a>
-        <a href="faq.html" class="nav-link">FAQ</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
-        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<body class="body-docs" data-root="../">
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/logo.svg" alt="GitHub Proxy Logo" width="28" height="28">
+      <span>GitHub Proxy</span>
+      <span class="brand-ver">v1.2.1</span>
+    </a>
+    <nav class="top-nav" aria-label="顶部导航"><a href="../docs/quick-start.html">快速开始</a><a href="../docs/usage.html">使用指南</a><a href="../docs/download.html">下载加速</a><a href="../docs/security.html">安全配置</a><a href="../docs/faq.html">常见问题</a><a href="../docs/changelog.html">更新日志</a></nav>
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="st-label">搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题">
+        <span class="theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
     </div>
-  </nav>
-
-  <main class="docs-page">
-    <div class="docs-grid">
-      <aside class="docs-sidebar">
-        <h4>🚀 快速上手</h4>
-        <a href="quick-start.html">快速开始</a>
-        <a href="deployment.html">部署指南</a>
-        <h4>📖 使用指南</h4>
-        <a href="usage.html">使用方式</a>
-        <a href="download.html">文件下载</a>
-        <a href="aria2c.html" class="active">aria2c 加速</a>
-        <h4>⚙️ 配置与管理</h4>
-        <a href="configuration.html">配置说明</a>
-        <a href="add-new-site.html">添加新网站</a>
-        <a href="custom-domain.html">自定义域名</a>
-        <h4>🔒 安全与限制</h4>
-        <a href="security.html">安全配置</a>
-        <a href="limits.html">配额限制</a>
-        <h4>🛠️ 故障排查</h4>
-        <a href="faq.html">常见问题</a>
-        <a href="troubleshooting.html">故障排查</a>
-        <h4>📋 其他</h4>
-        <a href="changelog.html">更新日志</a>
-        <a href="license.html">许可证</a>
-      </aside>
-
-      <article class="docs-content">
-<h1>aria2c 多线程下载</h1>
-      <p class="lead">aria2c 是一款轻量级的多协议、多线程下载工具，配合 GitHub 代理可以实现极速下载。</p>
-
-      <h2 id="install">安装 aria2c</h2>
-      <table class="doc-table">
-        <thead>
-          <tr><th>平台</th><th>安装命令</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>macOS (Homebrew)</td><td><code>brew install aria2</code></td></tr>
-          <tr><td>Ubuntu / Debian</td><td><code>sudo apt-get install aria2</code></td></tr>
-          <tr><td>CentOS / RHEL</td><td><code>sudo yum install aria2</code></td></tr>
-          <tr><td>Arch Linux</td><td><code>sudo pacman -S aria2</code></td></tr>
-          <tr><td>Windows (Scoop)</td><td><code>scoop install aria2</code></td></tr>
-          <tr><td>Windows (Chocolatey)</td><td><code>choco install aria2</code></td></tr>
-          <tr><td>Windows (Winget)</td><td><code>winget install aria2</code></td></tr>
-        </tbody>
-      </table>
-
-      <h2 id="basic">基本用法</h2>
-      <p>最简单的用法——下载一个文件：</p>
-      <pre><code>aria2c "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip"</code></pre>
-
-      <p>多线程 + 断点续传（推荐）：</p>
-      <pre><code>aria2c -x 16 -s 16 -c "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip"</code></pre>
-
-      <p>指定输出文件名：</p>
-      <pre><code>aria2c -x 16 -s 16 -c -o my-repo.zip "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip"</code></pre>
-
-      <h2 id="params">参数详解</h2>
-      <table class="doc-table">
-        <thead>
-          <tr><th>参数</th><th>含义</th><th>推荐值</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>-x N</code></td><td>每个服务器的最大连接数</td><td>16</td></tr>
-          <tr><td><code>-s N</code></td><td>文件分片数</td><td>16</td></tr>
-          <tr><td><code>-c</code></td><td>断点续传</td><td>始终开启</td></tr>
-          <tr><td><code>-o name</code></td><td>指定输出文件名</td><td>可选</td></tr>
-          <tr><td><code>-d dir</code></td><td>指定输出目录</td><td>可选</td></tr>
-          <tr><td><code>--max-tries=N</code></td><td>最大重试次数</td><td>30</td></tr>
-          <tr><td><code>--retry-wait=N</code></td><td>重试间隔（秒）</td><td>5</td></tr>
-          <tr><td><code>--timeout=N</code></td><td>连接超时（秒）</td><td>30</td></tr>
-          <tr><td><code>--max-concurrent-downloads=N</code></td><td>最大并发下载数</td><td>3</td></tr>
-          <tr><td><code>--min-split-size=N</code></td><td>最小分片大小</td><td>1M</td></tr>
-          <tr><td><code>--file-allocation=none</td><td>文件预分配策略</td><td>none（Vercel 不需要）</td></tr>
-          <tr><td><code>-q</code></td><td>安静模式（不输出日志）</td><td>可选</td></tr>
-          <tr><td><code>-v</code></td><td>详细日志</td><td>调试时用</td></tr>
-        </tbody>
-      </table>
-
-      <h2 id="config">配置文件</h2>
-      <p>创建 <code>~/.aria2/aria2.conf</code> 配置文件，避免每次输入长命令：</p>
-      <pre><code># ~/.aria2/aria2.conf
-
-# 基本设置
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="文档目录"><div class="side-group">
+          <div class="side-label"><span class="side-idx">01</span>开始使用</div>
+          <a class="side-link" href="../docs/quick-start.html">快速开始</a>
+          <a class="side-link" href="../docs/deployment.html">部署指南</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">02</span>使用与下载</div>
+          <a class="side-link" href="../docs/usage.html">使用指南</a>
+          <a class="side-link" href="../docs/download.html">文件下载</a>
+          <a class="side-link active" href="../docs/aria2c.html" aria-current="page">aria2c 加速</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">03</span>配置与域名</div>
+          <a class="side-link" href="../docs/configuration.html">配置说明</a>
+          <a class="side-link" href="../docs/add-new-site.html">扩展白名单</a>
+          <a class="side-link" href="../docs/custom-domain.html">自定义域名</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">04</span>安全与配额</div>
+          <a class="side-link" href="../docs/security.html">安全配置</a>
+          <a class="side-link" href="../docs/limits.html">平台限制</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">05</span>帮助与排错</div>
+          <a class="side-link" href="../docs/faq.html">常见问题</a>
+          <a class="side-link" href="../docs/troubleshooting.html">故障排查</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">06</span>其他</div>
+          <a class="side-link" href="../docs/changelog.html">更新日志</a>
+          <a class="side-link" href="../docs/license.html">许可证</a>
+        </div></aside>
+  <article class="doc-main">
+      <div class="breadcrumb">
+        <a href="../index.html">首页</a><span class="sep">/</span><span>文档</span><span class="sep">/</span><span class="current">aria2c 加速</span>
+      </div>
+      <header class="doc-header">
+        <h1 class="doc-title">aria2c 多线程加速</h1>
+        <p class="doc-desc">为什么本代理适合多线程下载，以及 aria2c 参数与配置文件的最佳实践。</p>
+        <div class="doc-meta-row">
+          <div class="doc-tags"><span class="tag tag-accent">16 线程</span><span class="tag">断点续传</span><span class="tag">v1.2.1</span></div>
+          <a class="edit-link" href="https://github.com/tanle-mtr/vercel-proxy/edit/main/docs-src/pages/aria2c.md" target="_blank" rel="noopener">在 GitHub 编辑此页 ↗</a>
+        </div>
+      </header>
+      <div class="md-body">
+<p><code>aria2c</code> 能把一个大文件拆成多个分段并发拉取，在单连接速度受限的网络下往往能快数倍到十几倍。本代理在转发下载时专门保留了多线程所需的条件。</p>
+<h2 id="sec-1">为什么它能支持 aria2c 多线程<a class="hash" href="#sec-1" aria-label="链接到此节">#</a></h2>
+<p>多线程下载器依赖三个前提，本代理都满足：</p>
+<ol>
+<li><strong>服务端支持 Range</strong>：上游返回 <code>Accept-Ranges: bytes</code>，且能响应 <code>Range: bytes=...</code> 返回 <code>206 Partial Content</code>。代理<strong>原样透传 <code>Range</code> 请求头和 <code>206</code> 状态码、<code>Content-Range</code> 响应头</strong>。</li>
+<li><strong>字节长度准确</strong>：代理向上游强制发送 <code>Accept-Encoding: identity</code>（不启用 gzip/br 压缩），因此 <code>Content-Length</code> 就是真实字节数，分段计算不会错位。</li>
+<li><strong>跳转不离开代理</strong>：<code>github.com</code> → <code>codeload</code> 或 <code>release-assets</code> 的 302 被改写为代理相对路径，16 个连接都会继续走你的代理域名。</li>
+</ol>
+<div class="alert alert-warning"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>codeload 压缩包与 Range 的特例</span></div><div class="alert-body"><p>GitHub 的 <code>codeload</code>（即时打包 zip/tar.gz）在部分情况下是动态流式生成、不支持分段的；而 Release 附件（对象存储）通常支持完整的 Range 分段。如果某个 Archive 链接跑不满 16 线程，这是上游打包方式决定的，属正常现象。</p></div></div>
+<h2 id="sec-2">各平台安装<a class="hash" href="#sec-2" aria-label="链接到此节">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>安装命令</th></tr></thead><tbody>
+<tr><td>Windows（winget）</td><td><code>winget install aria2.aria2</code></td></tr>
+<tr><td>Windows（Scoop）</td><td><code>scoop install aria2</code></td></tr>
+<tr><td>macOS</td><td><code>brew install aria2</code></td></tr>
+<tr><td>Ubuntu / Debian</td><td><code>sudo apt-get install aria2</code></td></tr>
+<tr><td>Arch Linux</td><td><code>sudo pacman -S aria2</code></td></tr>
+</tbody></table></div>
+<p>安装后执行 <code>aria2c --version</code> 确认可用（Windows 安装后重开终端让 PATH 生效）。</p>
+<h2 id="sec-3">推荐命令参数<a class="hash" href="#sec-3" aria-label="链接到此节">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code>aria2c \
+  -x 16 \
+  -s 16 \
+  -k 1M \
+  -c \
+  --file-allocation=none \
+  --max-tries=10 \
+  --retry-wait=3 \
+  -o my-repo.zip \
+  &quot;https://你的域名/github.com/owner/repo/releases/download/v1.0.0/app-linux-amd64.tar.gz&quot;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>含义</th><th>推荐值说明</th></tr></thead><tbody>
+<tr><td><code>-x 16</code></td><td>单个服务器最大连接数（最大有效值 16）</td><td>16</td></tr>
+<tr><td><code>-s 16</code></td><td>文件分片数</td><td>16（大文件可改 32）</td></tr>
+<tr><td><code>-k 1M</code></td><td>最小分片大小</td><td><code>1M</code>，避免分片过小频繁发起请求</td></tr>
+<tr><td><code>-c</code></td><td><strong>断点续传</strong></td><td>强烈推荐，中断后重跑同命令即可接着下</td></tr>
+<tr><td><code>--file-allocation=none</code></td><td>不预先填充空文件</td><td>省去大文件预分配等待</td></tr>
+<tr><td><code>-o 文件名</code></td><td>指定输出文件名</td><td>建议显式指定，避免从带查询串的 URL 推导出乱名</td></tr>
+</tbody></table></div>
+<h2 id="sec-4">写入配置文件省去长参数<a class="hash" href="#sec-4" aria-label="链接到此节">#</a></h2>
+<p>创建 <code>~/.aria2/aria2.conf</code>（Windows 可放在 <code>%USERPROFILE%\.aria2\aria2.conf</code>）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">ini</span><button type="button" class="copy-code">复制</button></div><pre><code># 并发与连接
 max-concurrent-downloads=3
-continue=true
 max-connection-per-server=16
 split=16
 min-split-size=1M
 
-# 超时和重试
-timeout=30
-max-tries=30
-retry-wait=5
-
-# 文件分配
+# 断点续传与磁盘
+continue=true
 file-allocation=none
 
-# 日志
-log-level=notice
-quiet=false
+# 超时与重试
+connect-timeout=15
+timeout=30
+max-tries=10
+retry-wait=3</code></pre></div>
+<p>之后直接 <code>aria2c &quot;URL&quot;</code> 即可自动套用以上配置。</p>
+<h2 id="sec-5">代理开启认证时的写法<a class="hash" href="#sec-5" aria-label="链接到此节">#</a></h2>
+<p>如果站点配置了 <code>PROXY_TOKEN</code>：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code># 方式 A：通过请求头（推荐）
+aria2c --header=&quot;X-Proxy-Token: 你的令牌&quot; -x 16 -s 16 -c &quot;https://你的域名/github.com/...&quot;
 
-# 代理设置（可选，如果你有 HTTP 代理）
-# http-proxy=http://127.0.0.1:7890
-# https-proxy=http://127.0.0.1:7890
-
-# 禁用 IPv6（某些网络下 IPv6 不稳定）
-disable-ipv6=true
-
-# 用户代理（避免被 GitHub 限速）
-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36</code></pre>
-
-      <p>使用配置文件启动：</p>
-      <pre><code>aria2c --conf-path=~/.aria2/aria2.conf "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip"</code></pre>
-
-      <h2 id="batch">批量下载</h2>
-      <h3>方式一：URL 列表文件</h3>
-      <p>创建 <code>urls.txt</code>：</p>
-      <pre><code># urls.txt
-https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip
-https://your-domain.vercel.app/github.com/owner/repo/releases/download/v1.0/app-linux.zip
-https://your-domain.vercel.app/github.com/owner/repo/releases/download/v1.0/app-windows.zip
-https://your-domain.vercel.app/github.com/owner/repo/releases/download/v1.0/app-macos.zip</code></pre>
-      <p>一行命令全部下载：</p>
-      <pre><code>aria2c -x 16 -s 16 -c -i urls.txt</code></pre>
-
-      <h3>方式二：结合 GitHub API 自动获取 Release 链接</h3>
-      <pre><code># 获取所有 Release 下载链接并保存
-curl -s "https://your-domain.vercel.app/api.github.com/repos/owner/repo/releases" \
-  | jq -r '.[].assets[].browser_download_url' > urls.txt
-
-# 使用 aria2c 批量下载
-aria2c -x 16 -s 16 -c -i urls.txt</code></pre>
-
-      <h3>方式三：Shell 脚本循环</h3>
-      <pre><code>#!/bin/bash
-# batch-download.sh
-DOMAIN="https://your-domain.vercel.app"
-REPO_PATH="/github.com/owner/repo"
-
-# 下载多个分支
-for branch in main master develop; do
-  aria2c -x 16 -s 16 -c \
-    -o "${branch}.zip" \
-    "${DOMAIN}${REPO_PATH}/archive/refs/heads/${branch}.zip"
-done</code></pre>
-
-      <h2 id="speed">速度对比</h2>
-      <table class="doc-table">
-        <thead>
-          <tr><th>下载方式</th><th>平均速度</th><th>稳定性</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>浏览器直连</td><td>~200 KB/s</td><td>经常超时</td></tr>
-          <tr><td>cURL 单线程</td><td>~500 KB/s</td><td>中等</td></tr>
-          <tr><td>Wget 单线程</td><td>~500 KB/s</td><td>中等</td></tr>
-          <tr><td>aria2c 4 线程</td><td>~2-5 MB/s</td><td>良好</td></tr>
-          <tr><td>aria2c 8 线程</td><td>~5-10 MB/s</td><td>良好</td></tr>
-          <tr><td><strong>aria2c 16 线程</strong></td><td><strong>~10-30 MB/s</strong></td><td><strong>优秀</strong></td></tr>
-          <tr><td>aria2c 32 线程</td><td>~15-40 MB/s</td><td>可能触发限速</td></tr>
-        </tbody>
-      </table>
-      <div class="admonition admonition-info"><p><strong>💡 建议：</strong>16 线程是性价比最高的选择。超过 16 线程可能不会明显提速，反而可能触发 GitHub 的速率限制。</p></div>
-
-      <h2 id="tips">实用技巧</h2>
-      <h3>1. 一行命令下载并解压</h3>
-      <pre><code>aria2c -x 16 -s 16 -c -o repo.zip "URL" && unzip -q repo.zip && rm repo.zip</code></pre>
-
-      <h3>2. 后台下载 + 日志</h3>
-      <pre><code>aria2c -x 16 -s 16 -c -d ~/Downloads "URL" > ~/Downloads/aria2.log 2>&1 &</code></pre>
-
-      <h3>3. 下载完成后通知（macOS）</h3>
-      <pre><code>aria2c -x 16 -s 16 -c "URL" && osascript -e 'display notification "下载完成" with title "aria2c"'</code></pre>
-
-      <h3>4. 定时清理旧文件</h3>
-      <pre><code># 删除 7 天前的下载文件
-find ~/Downloads -name "*.zip" -mtime +7 -delete</code></pre>
-
-      <h3>5. 一键下载脚本模板</h3>
-      <pre><code>#!/bin/bash
-# quick-dl.sh - 一键下载 GitHub 仓库
-# 用法: ./quick-dl.sh owner/repo [branch]
-
-DOMAIN="https://your-domain.vercel.app"
-REPO="${1:-vercel/next.js}"
-BRANCH="${2:-main}"
-
-URL="${DOMAIN}/github.com/${REPO}/archive/refs/heads/${BRANCH}.zip"
-FILENAME="$(echo ${REPO} | tr '/' '-')-${BRANCH}.zip"
-
-echo "📦 正在下载 ${REPO} (${BRANCH})..."
-aria2c -x 16 -s 16 -c -o "${FILENAME}" "${URL}"
-
-if [ $? -eq 0 ]; then
-  echo "✅ 下载完成: ${FILENAME}"
-  echo "📂 文件大小: $(du -h ${FILENAME} | cut -f1)"
-else
-  echo "❌ 下载失败"
-  exit 1
-fi</code></pre>
-      </article>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>文档</h4>
-          <a href="quick-start.html">快速开始</a>
-          <a href="usage.html">使用指南</a>
-          <a href="download.html">下载指南</a>
-          <a href="configuration.html">配置说明</a>
-        </div>
-        <div class="footer-col">
-          <h4>项目</h4>
-          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
-          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
-        </div>
-        <div class="footer-col">
-          <h4>更多</h4>
-          <a href="license.html">MITNC-1.1 License</a>
-          <a href="changelog.html">更新日志</a>
-          <a href="faq.html">常见问题</a>
-        </div>
+# 方式 B：直接把 token 放在 URL 查询参数里（非浏览器请求代理不会跳转，直接验证通过）
+aria2c -x 16 -s 16 -c &quot;https://你的域名/github.com/...?token=你的令牌&quot;</code></pre></div>
+<div class="alert alert-tip"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 6-6"/></svg><span>提示文件找不到 / 下载到 HTML</span></div><div class="alert-body"><p>如果你下载后得到一个只有几 KB 的文本文件，用编辑器打开看看：如果内容是导航页 HTML，说明 URL 路径不对（比如漏了域名前缀或把 <code>.../releases</code> 列表页当成了附件地址）；如果是 <code>{&quot;error&quot;:&quot;Unauthorized...&quot;}</code>，则是开启了令牌认证但没提供正确的 Token。</p></div></div>
       </div>
-      <div class="footer-bottom">
-        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
+      <nav class="prev-next" aria-label="上一篇与下一篇">
+        <a class="pn-card" href="download.html"><div class="pn-label">← PREVIOUS</div><div class="pn-title">文件下载指南</div></a>
+        <a class="pn-card pn-next" href="configuration.html"><div class="pn-label">NEXT →</div><div class="pn-title">配置说明</div></a>
+      </nav>
+    </article>
+  <aside class="toc-rail" aria-label="本页目录">
+  <div class="toc-title">On this page · 本页目录</div>
+  <a class="toc-link" href="#sec-1">为什么它能支持 aria2c 多线程</a>
+<a class="toc-link" href="#sec-2">各平台安装</a>
+<a class="toc-link" href="#sec-3">推荐命令参数</a>
+<a class="toc-link" href="#sec-4">写入配置文件省去长参数</a>
+<a class="toc-link" href="#sec-5">代理开启认证时的写法</a>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html" style="font-size:15px">
+          <img src="../assets/img/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px"><span>GitHub Proxy</span>
+        </a>
+        <p class="footer-brand-text">零依赖 Vercel GitHub 反向代理与同仓静态文档站。面向开发者的下载与浏览加速工具。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速上手</h4>
+        <a href="../docs/quick-start.html">快速开始</a>
+        <a href="../docs/deployment.html">部署指南</a>
+        <a href="../docs/usage.html">使用指南</a>
+        <a href="../docs/custom-domain.html">自定义域名</a>
+      </div>
+      <div class="footer-col">
+        <h4>进阶与运维</h4>
+        <a href="../docs/aria2c.html">aria2c 多线程</a>
+        <a href="../docs/configuration.html">配置说明</a>
+        <a href="../docs/security.html">安全与访问控制</a>
+        <a href="../docs/troubleshooting.html">故障排查</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目资源</h4>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈 Issues ↗</a>
+        <a href="../docs/changelog.html">更新日志</a>
+        <a href="../docs/license.html">许可证 MITNC-1.1</a>
       </div>
     </div>
-  </footer>
-
-  <script src="../assets/js/main.js"></script>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 tanle-mtr · 基于 <strong>MITNC-1.1</strong>（Source-Available, No Capture）发布。</span>
+      <span class="mono">ZERO DEPENDENCIES · VERCEL FUNCTIONS · STATIC DOCS</span>
+    </div>
+  </div>
+</footer>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文档、命令、环境变量… 支持空格分词" autocomplete="off">
+      <button type="button" class="search-close" data-close-search aria-label="关闭搜索"><kbd>ESC</kbd></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 呼出</span></div>
+  </div>
+</div>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

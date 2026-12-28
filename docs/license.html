@@ -3,120 +3,187 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>许可证 - GitHub Proxy 文档</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>许可证说明（MITNC-1.1） · GitHub Proxy 文档</title>
+  <meta name="description" content="MIT + No Capture License 的权利边界、与 MIT 的区别和常见误区。">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem('gh-proxy-theme-v2'); document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="nav-brand" href="../index.html">
-        <span class="nav-logo">⬇️</span>
-        <span class="nav-title">GitHub Proxy</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html" class="nav-link">首页</a>
-        <a href="quick-start.html" class="nav-link">快速开始</a>
-        <a href="usage.html" class="nav-link">使用指南</a>
-        <a href="download.html" class="nav-link">下载</a>
-        <a href="configuration.html" class="nav-link">配置</a>
-        <a href="security.html" class="nav-link">安全</a>
-        <a href="faq.html" class="nav-link">FAQ</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
-        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<body class="body-docs" data-root="../">
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/logo.svg" alt="GitHub Proxy Logo" width="28" height="28">
+      <span>GitHub Proxy</span>
+      <span class="brand-ver">v1.2.1</span>
+    </a>
+    <nav class="top-nav" aria-label="顶部导航"><a href="../docs/quick-start.html">快速开始</a><a href="../docs/usage.html">使用指南</a><a href="../docs/download.html">下载加速</a><a href="../docs/security.html">安全配置</a><a href="../docs/faq.html">常见问题</a><a href="../docs/changelog.html">更新日志</a></nav>
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="st-label">搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题">
+        <span class="theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
     </div>
-  </nav>
-
-  <main class="docs-page">
-    <div class="docs-grid">
-      <aside class="docs-sidebar">
-        <h4>🚀 快速上手</h4>
-        <a href="quick-start.html">快速开始</a>
-        <a href="deployment.html">部署指南</a>
-        <h4>📖 使用指南</h4>
-        <a href="usage.html">使用方式</a>
-        <a href="download.html">文件下载</a>
-        <a href="aria2c.html">aria2c 加速</a>
-        <h4>⚙️ 配置与管理</h4>
-        <a href="configuration.html">配置说明</a>
-        <a href="add-new-site.html">添加新网站</a>
-        <a href="custom-domain.html">自定义域名</a>
-        <h4>🔒 安全与限制</h4>
-        <a href="security.html">安全配置</a>
-        <a href="limits.html">配额限制</a>
-        <h4>🛠️ 故障排查</h4>
-        <a href="faq.html">常见问题</a>
-        <a href="troubleshooting.html">故障排查</a>
-        <h4>📋 其他</h4>
-        <a href="changelog.html">更新日志</a>
-        <a href="license.html" class="active">许可证</a>
-      </aside>
-
-      <article class="docs-content">
-        <h1>📄 许可证</h1>
-
-<p class="lead">本项目自 2026-12-28 起使用 <strong>MIT + No Capture License（MITNC-1.1）</strong> 许可证。</p>
-
-<div class="admonition admonition-info">
-  <p class="admonition-title">📌 NC 的含义：No Capture，不是 NonCommercial</p>
-  <p>MITNC-1.1 中的 NC 指 <strong>No Capture（禁止数据掠夺与垄断式抓取）</strong>，<strong>不是</strong>传统 CC 协议里的 NonCommercial（非商业使用）。它是一份 Source-Available（源码可见）许可证，不是 OSI 认证的开源许可证。</p>
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="文档目录"><div class="side-group">
+          <div class="side-label"><span class="side-idx">01</span>开始使用</div>
+          <a class="side-link" href="../docs/quick-start.html">快速开始</a>
+          <a class="side-link" href="../docs/deployment.html">部署指南</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">02</span>使用与下载</div>
+          <a class="side-link" href="../docs/usage.html">使用指南</a>
+          <a class="side-link" href="../docs/download.html">文件下载</a>
+          <a class="side-link" href="../docs/aria2c.html">aria2c 加速</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">03</span>配置与域名</div>
+          <a class="side-link" href="../docs/configuration.html">配置说明</a>
+          <a class="side-link" href="../docs/add-new-site.html">扩展白名单</a>
+          <a class="side-link" href="../docs/custom-domain.html">自定义域名</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">04</span>安全与配额</div>
+          <a class="side-link" href="../docs/security.html">安全配置</a>
+          <a class="side-link" href="../docs/limits.html">平台限制</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">05</span>帮助与排错</div>
+          <a class="side-link" href="../docs/faq.html">常见问题</a>
+          <a class="side-link" href="../docs/troubleshooting.html">故障排查</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">06</span>其他</div>
+          <a class="side-link" href="../docs/changelog.html">更新日志</a>
+          <a class="side-link active" href="../docs/license.html" aria-current="page">许可证</a>
+        </div></aside>
+  <article class="doc-main">
+      <div class="breadcrumb">
+        <a href="../index.html">首页</a><span class="sep">/</span><span>文档</span><span class="sep">/</span><span class="current">许可证</span>
+      </div>
+      <header class="doc-header">
+        <h1 class="doc-title">许可证说明（MITNC-1.1）</h1>
+        <p class="doc-desc">MIT + No Capture License 的权利边界、与 MIT 的区别和常见误区。</p>
+        <div class="doc-meta-row">
+          <div class="doc-tags"><span class="tag tag-accent">MITNC-1.1</span><span class="tag">No Capture</span><span class="tag">v1.2.1</span></div>
+          <a class="edit-link" href="https://github.com/tanle-mtr/vercel-proxy/edit/main/docs-src/pages/license.md" target="_blank" rel="noopener">在 GitHub 编辑此页 ↗</a>
+        </div>
+      </header>
+      <div class="md-body">
+<p>本项目自 2026-12-28 起采用 <strong>MIT + No Capture License（MITNC-1.1）</strong>。</p>
+<ul>
+<li>SPDX 标识：<code>LicenseRef-MITNC-1.1</code></li>
+<li>仓库内全文：<a href="https://github.com/tanle-mtr/vercel-proxy/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a></li>
+<li>许可证官方仓库：<a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">github.com/the-shop/mitnc</a></li>
+</ul>
+<div class="alert alert-warning"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>NC = No Capture，不是 NonCommercial</span></div><div class="alert-body"><p>很多人看到许可证缩写里有 <code>NC</code> 会条件反射地以为是「禁止商用」（NonCommercial）。<strong>MITNC-1.1 里的 NC 是 No Capture（反数据掠夺 / 反抓取垄断）</strong>，不是禁止正常商业使用。它属于 <strong>Source-Available（源码可见）许可证</strong>，而不是 OSI 定义的开源许可证。</p></div></div>
+<h2 id="sec-1">你能做什么<a class="hash" href="#sec-1" aria-label="链接到此节">#</a></h2>
+<p>在遵守许可证条款（且不属于其中定义的 Excluded Party「被排除方」）的前提下，你获得了广泛的使用自由：</p>
+<ul>
+<li><strong>免费使用、复制与修改</strong>：用于个人学习、日常工具链搭建、公司内部镜像加速。</li>
+<li><strong>正常商业场景的使用与分发</strong>：例如把代理集成进自己的产品工作流、部署到自己的服务器自用或分发软件副本（许可证的 NC 限制针对特定数据捕获/排除对象，而非普通商业交易，具体以 LICENSE 原文定义为准）。</li>
+<li><strong>再授权与公开 fork</strong>：可以把修改后的版本分享给别人，也可以 fork 后部署自己的节点。</li>
+</ul>
+<h2 id="sec-2">你必须遵守什么<a class="hash" href="#sec-2" aria-label="链接到此节">#</a></h2>
+<ol>
+<li><strong>保留版权与许可证全文</strong>：在每一个副本或实质部分中，必须保留原始版权声明、完整的许可证文本（包括第 1 节与第 2 节）以及 SPDX 标识 <code>LicenseRef-MITNC-1.1</code>。</li>
+<li><strong>不得移除权利管理信息</strong>：在复制、抓取、摄入或分发过程中，不得删除或篡改作者链接到本许可证的版权管理信息（CMI）与归属标识。</li>
+<li><strong>传递相同条款</strong>：再分发或许可包含本软件实质部分或衍生内容的「Covered Artifact」时，仍须受本许可证约束。</li>
+</ol>
+<h2 id="sec-3">为什么不能随意拿去做训练数据抓取？<a class="hash" href="#sec-3" aria-label="链接到此节">#</a></h2>
+<p>MITNC-1.1 明确保留了文本与数据挖掘（Text and Data Mining，TDM）相关权利（包括欧盟 2019/790 指令第 4(3) 条及全球同等法规下的权利），并对「被排除方」的授权直接宣告无效。其设计初衷是<strong>阻止未经授权的规模化数据抓取、模型训练原料掠夺与版权管理信息剥离</strong>。</p>
+<div class="alert alert-note"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>普通开发者自用需要担心吗？</span></div><div class="alert-body"><p>如果你只是把代码克隆下来部署一个自己的下载代理，或者修改 bug 后提 Pull Request，这与「数据掠夺 / No Capture」毫无关系，完全可以放心使用。若你代表大型平台希望将其用于数据抓取或模型训练数据集，请先阅读 <code>LICENSE</code> 全文或联系作者获取明确许可。</p></div></div>
+<h2 id="sec-4">常见问题<a class="hash" href="#sec-4" aria-label="链接到此节">#</a></h2>
+<h3 id="sec-5">可以商用吗？<a class="hash" href="#sec-5" aria-label="链接到此节">#</a></h3>
+<p>可以。如开头所述，这里的 NC 不是 NonCommercial。例如公司内部部署、作为商业软件工程的构建加速基础设施等正常使用不受「非商业」限制。但仍需遵守：</p>
+<ul>
+<li>Vercel 平台自身的使用条款（例如 Hobby 免费套餐的定位与用量上限）；</li>
+<li>GitHub 的 Acceptable Use Policies（不要用代理分发恶意软件、盗版或侵权内容）；</li>
+<li><code>LICENSE</code> 中对 Excluded Party 与 No Capture 的条款约束。</li>
+</ul>
+<h3 id="sec-6">为什么 GitHub 仓库右侧显示的是 <code>Other</code> 而不是开源许可证名？<a class="hash" href="#sec-6" aria-label="链接到此节">#</a></h3>
+<p>因为 GitHub 通过 <code>licensee</code> 自动匹配器识别标准开源许可证，而 <strong>MITNC-1.1 是非 OSI 的 Source-Available 许可证</strong>，不在它的标准开源列表中。GitHub 识别到非标准许可证时会统一显示 <code>Other</code>，这是<strong>完全正常且预期中的现象</strong>。</p>
+<h3 id="sec-7">项目元数据是怎么标注许可证的？<a class="hash" href="#sec-7" aria-label="链接到此节">#</a></h3>
+<p>为了准确对应 <code>LICENSE</code> 文件，本项目按以下规范标注：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button type="button" class="copy-code">复制</button></div><pre><code>{
+  &quot;license&quot;: &quot;SEE LICENSE IN LICENSE&quot;
+}</code></pre></div>
+<p>README 顶部徽章使用 <code>License: MITNC--1.1</code> 并链接到本仓库的 <code>LICENSE</code> 文件（不再链接到 <code>opensource.org/licenses/MIT</code>，因为本仓库当前已不采用纯 MIT 授权）。</p>
+      </div>
+      <nav class="prev-next" aria-label="上一篇与下一篇">
+        <a class="pn-card" href="changelog.html"><div class="pn-label">← PREVIOUS</div><div class="pn-title">更新日志</div></a>
+        <a class="pn-card pn-empty" aria-hidden="true"></a>
+      </nav>
+    </article>
+  <aside class="toc-rail" aria-label="本页目录">
+  <div class="toc-title">On this page · 本页目录</div>
+  <a class="toc-link" href="#sec-1">你能做什么</a>
+<a class="toc-link" href="#sec-2">你必须遵守什么</a>
+<a class="toc-link" href="#sec-3">为什么不能随意拿去做训练数据抓取？</a>
+<a class="toc-link" href="#sec-4">常见问题</a>
+<a class="toc-link toc-h3" href="#sec-5">可以商用吗？</a>
+<a class="toc-link toc-h3" href="#sec-6">为什么 GitHub 仓库右侧显示的是 Other 而不是开源许可证名？</a>
+<a class="toc-link toc-h3" href="#sec-7">项目元数据是怎么标注许可证的？</a>
+</aside>
 </div>
-
-<h2>许可证要点</h2>
-<ul>
-  <li><strong>可以自由使用、修改与再分发</strong>：包括个人与正常商业场景中的软件使用（非被排除方）。</li>
-  <li><strong>保留版权声明与完整许可证</strong>：复制或分发本软件及其重要部分时，必须保留原始版权声明、SPDX 标识 <code>LicenseRef-MITNC-1.1</code> 以及完整许可证文本（包括第 1、2 节）。</li>
-  <li><strong>禁止 No Capture 行为</strong>：对“被排除方”（Excluded Parties）的授权无效，并保留文本与数据挖掘（TDM）权利。具体定义与边界以 <code>LICENSE</code> 文件原文为准。</li>
-  <li><strong>不提供担保</strong>：软件按“原样”提供，作者不承担因使用本软件产生的损害赔偿责任。</li>
-</ul>
-
-<h2>查看官方全文</h2>
-<ul>
-  <li>本仓库完整许可证文本：<a href="https://github.com/tanle-mtr/vercel-proxy/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a></li>
-  <li>MITNC-1.1 官方说明与文本：<a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">github.com/the-shop/mitnc</a></li>
-</ul>
-
-<h2>项目元数据中的许可证标识</h2>
-<ul>
-  <li>README 徽章：<code>License: MITNC--1.1</code></li>
-  <li><code>package.json</code>：<code>"license": "SEE LICENSE IN LICENSE"</code></li>
-  <li>GitHub 仓库右侧栏因非 SPDX 标准开源许可显示 <code>Other</code> 属正常现象。</li>
-</ul>
-
-      </article>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>文档</h4>
-          <a href="quick-start.html">快速开始</a>
-          <a href="usage.html">使用指南</a>
-          <a href="download.html">下载指南</a>
-          <a href="configuration.html">配置说明</a>
-        </div>
-        <div class="footer-col">
-          <h4>项目</h4>
-          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
-          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
-        </div>
-        <div class="footer-col">
-          <h4>更多</h4>
-          <a href="license.html">MITNC-1.1 License</a>
-          <a href="changelog.html">更新日志</a>
-          <a href="faq.html">常见问题</a>
-        </div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html" style="font-size:15px">
+          <img src="../assets/img/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px"><span>GitHub Proxy</span>
+        </a>
+        <p class="footer-brand-text">零依赖 Vercel GitHub 反向代理与同仓静态文档站。面向开发者的下载与浏览加速工具。</p>
       </div>
-      <div class="footer-bottom">
-        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
+      <div class="footer-col">
+        <h4>快速上手</h4>
+        <a href="../docs/quick-start.html">快速开始</a>
+        <a href="../docs/deployment.html">部署指南</a>
+        <a href="../docs/usage.html">使用指南</a>
+        <a href="../docs/custom-domain.html">自定义域名</a>
+      </div>
+      <div class="footer-col">
+        <h4>进阶与运维</h4>
+        <a href="../docs/aria2c.html">aria2c 多线程</a>
+        <a href="../docs/configuration.html">配置说明</a>
+        <a href="../docs/security.html">安全与访问控制</a>
+        <a href="../docs/troubleshooting.html">故障排查</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目资源</h4>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈 Issues ↗</a>
+        <a href="../docs/changelog.html">更新日志</a>
+        <a href="../docs/license.html">许可证 MITNC-1.1</a>
       </div>
     </div>
-  </footer>
-
-  <script src="../assets/js/main.js"></script>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 tanle-mtr · 基于 <strong>MITNC-1.1</strong>（Source-Available, No Capture）发布。</span>
+      <span class="mono">ZERO DEPENDENCIES · VERCEL FUNCTIONS · STATIC DOCS</span>
+    </div>
+  </div>
+</footer>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文档、命令、环境变量… 支持空格分词" autocomplete="off">
+      <button type="button" class="search-close" data-close-search aria-label="关闭搜索"><kbd>ESC</kbd></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 呼出</span></div>
+  </div>
+</div>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

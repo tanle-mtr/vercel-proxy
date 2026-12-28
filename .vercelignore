@@ -1,0 +1,4 @@
+# 仅上传运行所需文件；文档源码与构建脚本不进生产部署包
+docs-src/
+scripts/
+.workbuddy/

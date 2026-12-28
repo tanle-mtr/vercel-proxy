@@ -3,64 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>配置说明 - GitHub Proxy 文档</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>配置说明 · GitHub Proxy 文档</title>
+  <meta name="description" content="HOSTS 单一数据源、环境变量、vercel.json 与请求/响应头处理规则详解。">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem('gh-proxy-theme-v2'); document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="nav-brand" href="../index.html">
-        <span class="nav-logo">⬇️</span>
-        <span class="nav-title">GitHub Proxy</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html" class="nav-link">首页</a>
-        <a href="quick-start.html" class="nav-link">快速开始</a>
-        <a href="usage.html" class="nav-link">使用指南</a>
-        <a href="download.html" class="nav-link">下载</a>
-        <a href="configuration.html" class="nav-link active">配置</a>
-        <a href="security.html" class="nav-link">安全</a>
-        <a href="faq.html" class="nav-link">FAQ</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
-        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<body class="body-docs" data-root="../">
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/logo.svg" alt="GitHub Proxy Logo" width="28" height="28">
+      <span>GitHub Proxy</span>
+      <span class="brand-ver">v1.2.1</span>
+    </a>
+    <nav class="top-nav" aria-label="顶部导航"><a href="../docs/quick-start.html">快速开始</a><a href="../docs/usage.html">使用指南</a><a href="../docs/download.html">下载加速</a><a href="../docs/security.html">安全配置</a><a href="../docs/faq.html">常见问题</a><a href="../docs/changelog.html">更新日志</a></nav>
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="st-label">搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题">
+        <span class="theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
     </div>
-  </nav>
-
-  <main class="docs-page">
-    <div class="docs-grid">
-      <aside class="docs-sidebar">
-        <h4>🚀 快速上手</h4>
-        <a href="quick-start.html">快速开始</a>
-        <a href="deployment.html">部署指南</a>
-        <h4>📖 使用指南</h4>
-        <a href="usage.html">使用方式</a>
-        <a href="download.html">文件下载</a>
-        <a href="aria2c.html">aria2c 加速</a>
-        <h4>⚙️ 配置与管理</h4>
-        <a href="configuration.html" class="active">配置说明</a>
-        <a href="add-new-site.html">添加新网站</a>
-        <a href="custom-domain.html">自定义域名</a>
-        <h4>🔒 安全与限制</h4>
-        <a href="security.html">安全配置</a>
-        <a href="limits.html">配额限制</a>
-        <h4>🛠️ 故障排查</h4>
-        <a href="faq.html">常见问题</a>
-        <a href="troubleshooting.html">故障排查</a>
-        <h4>📋 其他</h4>
-        <a href="changelog.html">更新日志</a>
-        <a href="license.html">许可证</a>
-      </aside>
-
-      <article class="docs-content">
-        <h1>⚙️ 配置说明</h1>
-
-<p class="lead">本文档说明当前版本各配置项与 <code>api/proxy.js</code> 的行为（已随 v1.2.0 代码重写同步更新）。</p>
-
-<h2>1. 域名白名单：单一数据源 <code>HOSTS</code></h2>
-<p>所有白名单逻辑都来自 <code>api/proxy.js</code> 顶部的同一个数组 <code>HOSTS</code>，不再需要在四个地方分别维护：</p>
-<pre><code>const HOSTS = [
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="文档目录"><div class="side-group">
+          <div class="side-label"><span class="side-idx">01</span>开始使用</div>
+          <a class="side-link" href="../docs/quick-start.html">快速开始</a>
+          <a class="side-link" href="../docs/deployment.html">部署指南</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">02</span>使用与下载</div>
+          <a class="side-link" href="../docs/usage.html">使用指南</a>
+          <a class="side-link" href="../docs/download.html">文件下载</a>
+          <a class="side-link" href="../docs/aria2c.html">aria2c 加速</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">03</span>配置与域名</div>
+          <a class="side-link active" href="../docs/configuration.html" aria-current="page">配置说明</a>
+          <a class="side-link" href="../docs/add-new-site.html">扩展白名单</a>
+          <a class="side-link" href="../docs/custom-domain.html">自定义域名</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">04</span>安全与配额</div>
+          <a class="side-link" href="../docs/security.html">安全配置</a>
+          <a class="side-link" href="../docs/limits.html">平台限制</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">05</span>帮助与排错</div>
+          <a class="side-link" href="../docs/faq.html">常见问题</a>
+          <a class="side-link" href="../docs/troubleshooting.html">故障排查</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">06</span>其他</div>
+          <a class="side-link" href="../docs/changelog.html">更新日志</a>
+          <a class="side-link" href="../docs/license.html">许可证</a>
+        </div></aside>
+  <article class="doc-main">
+      <div class="breadcrumb">
+        <a href="../index.html">首页</a><span class="sep">/</span><span>文档</span><span class="sep">/</span><span class="current">配置说明</span>
+      </div>
+      <header class="doc-header">
+        <h1 class="doc-title">配置说明</h1>
+        <p class="doc-desc">HOSTS 单一数据源、环境变量、vercel.json 与请求/响应头处理规则详解。</p>
+        <div class="doc-meta-row">
+          <div class="doc-tags"><span class="tag tag-accent">环境变量</span><span class="tag">HOSTS</span><span class="tag">v1.2.1</span></div>
+          <a class="edit-link" href="https://github.com/tanle-mtr/vercel-proxy/edit/main/docs-src/pages/configuration.md" target="_blank" rel="noopener">在 GitHub 编辑此页 ↗</a>
+        </div>
+      </header>
+      <div class="md-body">
+<p>本页对照当前代码（v1.2.x）说明所有可调配置项。所有核心逻辑集中在 <strong><code>api/proxy.js</code></strong> 一个文件中，零第三方依赖。</p>
+<h2 id="hosts">域名白名单：HOSTS 单一数据源<a class="hash" href="#hosts" aria-label="链接到此节">#</a></h2>
+<p>文件顶部的 <code>HOSTS</code> 数组是唯一需要维护的域名清单：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">javascript</span><button type="button" class="copy-code">复制</button></div><pre><code>const HOSTS = [
   'github.com',
   'api.github.com',
   'raw.githubusercontent.com',
@@ -74,91 +97,135 @@
   'github.githubassets.com',
   'user-images.githubusercontent.com',
   'private-user-images.githubusercontent.com'
-];</code></pre>
-<p>修改 <code>HOSTS</code> 后会自动同步到以下五处：</p>
+];</code></pre></div>
+<p>修改这一个数组后，下面五处会自动同步，不再存在多处列表不一致的问题：</p>
+<ol>
+<li>请求路径前缀匹配（如 <code>/github.com/...</code> 是否允许转发）</li>
+<li>上游 301/302/303/307/308 重定向目标域名白名单校验</li>
+<li>HTML 中绝对 URL、协议相对 URL、根相对属性与 <code>srcset</code> 的改写</li>
+<li>客户端注入脚本里 <code>fetch</code> / XHR / 链接点击的域名映射表</li>
+<li>非仓库路径识别之外的默认前缀逻辑</li>
+</ol>
+<div class="alert alert-warning"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>重定向采用精确域名匹配</span></div><div class="alert-body"><p><code>isAllowedHost</code> 使用 <code>HOSTS</code> 精确匹配，而不再使用旧版 <code>endsWith('.' + d)</code> 的子域名通配。例如把 <code>github.com</code> 加进去后，只有 <code>github.com</code> 本身能作为 302 跳转目标，任意 <code>xxx.github.com</code> 不会自动获得信任。</p></div></div>
+<h2 id="env-vars">环境变量总览<a class="hash" href="#env-vars" aria-label="链接到此节">#</a></h2>
+<p>所有环境变量都是<strong>可选的</strong>，不配置时开箱即用：</p>
+<div class="table-wrap"><table><thead><tr><th>变量名</th><th>默认值</th><th>作用与规则</th></tr></thead><tbody>
+<tr><td><code>PROXY_TOKEN</code></td><td>未设置</td><td>非空时要求所有进入 <code>api/proxy.js</code> 的请求通过令牌验证，否则返回 <code>401</code> JSON。支持 <code>?token=</code>、<code>X-Proxy-Token</code> 头、<code>proxy_token</code> Cookie、匹配的 Bearer。详见<a href="security.html#token-auth">令牌认证</a>。</td></tr>
+<tr><td><code>ALLOWED_IPS</code></td><td>未设置</td><td>逗号分隔的允许 IP 列表（自动 trim 空格）。非空时客户端 IP 不在列表内返回 <code>403</code>。详见<a href="security.html#ip-whitelist">IP 白名单</a>。</td></tr>
+<tr><td><code>GITHUB_TOKEN</code></td><td>未设置</td><td>对发往 <code>api.github.com</code>、<code>raw.githubusercontent.com</code>、<code>codeload.github.com</code> 的请求，若客户端未自带 <code>authorization</code> 头，自动注入 <code>Bearer &lt;GITHUB_TOKEN&gt;</code>。</td></tr>
+</tbody></table></div>
+<div class="alert alert-warning"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>作用域差异</span></div><div class="alert-body"><p><code>PROXY_TOKEN</code> 和 <code>ALLOWED_IPS</code> 是在 <code>api/proxy.js</code> 内部检查的，因此只保护<strong>经过函数的动态请求与代理路径</strong>。根路径 <code>/</code>（<code>index.html</code>）、<code>/docs/</code> 下的 HTML、<code>/assets/</code> 下的静态资源由 Vercel 边缘直接返回，不经过函数，<strong>仍然公开可访问</strong>。如需连文档也一并保护，请使用 Vercel 项目自带的 Deployment Protection（见<a href="security.html#full-site">安全配置</a>）。</p></div></div>
+<h2 id="sec-1">vercel.json 参数<a class="hash" href="#sec-1" aria-label="链接到此节">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>值</th><th>说明</th></tr></thead><tbody>
+<tr><td><code>rewrites</code></td><td><code>/(.*)</code> → <code>/api/proxy</code></td><td>非静态文件请求统一进入代理函数；Vercel 保证静态文件优先匹配</td></tr>
+<tr><td><code>functions.&quot;api/proxy.js&quot;.maxDuration</code></td><td><code>60</code></td><td>函数最长运行秒数（受 Vercel 套餐硬上限约束）</td></tr>
+<tr><td><code>functions.&quot;api/proxy.js&quot;.memory</code></td><td><code>1024</code></td><td>函数内存 MB（Vercel 默认 1024MB 档位）</td></tr>
+</tbody></table></div>
+<h2 id="sec-2">请求头处理规则<a class="hash" href="#sec-2" aria-label="链接到此节">#</a></h2>
+<p>转发到上游 GitHub 前，<code>api/proxy.js</code> 会对请求头做如下清洗：</p>
+<div class="table-wrap"><table><thead><tr><th>处理</th><th>涉及请求头</th></tr></thead><tbody>
+<tr><td><strong>剔除（不发给上游）</strong></td><td><code>Host</code>、<code>Connection</code>、<code>Content-Length</code>、<code>Transfer-Encoding</code>、<code>Upgrade</code>、<code>Keep-Alive</code>、<code>Proxy-*</code>、<code>TE</code>、<code>Trailer</code>、<code>CF-Connecting-IP</code> 等 CF 头、<code>X-Forwarded-*</code>、<code>X-Real-IP</code>、<code>Forwarded</code>、<code>X-Proxy-Token</code>、全部 <code>X-Vercel-*</code> 内部头</td></tr>
+<tr><td><strong>Cookie 特殊处理</strong></td><td>剥离 <code>proxy_token</code> Cookie 防止令牌泄露给 GitHub，其余 Cookie 原样转发</td></tr>
+<tr><td><strong>强制改写</strong></td><td><code>Origin: https://&lt;目标域名&gt;</code>、<code>Referer: https://&lt;目标域名&gt;/</code>、<code>Accept-Encoding: identity</code></td></tr>
+<tr><td><strong>默认值补充</strong></td><td>未提供 <code>User-Agent</code> 时补一个现代 Chrome UA</td></tr>
+<tr><td><strong>原样保留</strong></td><td><code>Authorization</code>（客户端自带 GitHub PAT 时直接透传给 GitHub）、<code>Range</code> 等</td></tr>
+</tbody></table></div>
+<h2 id="sec-3">响应处理规则<a class="hash" href="#sec-3" aria-label="链接到此节">#</a></h2>
+<h3 id="sec-4">重定向（301 / 302 / 303 / 307 / 308）<a class="hash" href="#sec-4" aria-label="链接到此节">#</a></h3>
 <ul>
-  <li>URL 路径前缀路由匹配（如 <code>/release-assets.githubusercontent.com/...</code>）</li>
-  <li>上游 301/302/307/308 <code>Location</code> 重定向改写</li>
-  <li>HTML 中的绝对 URL、协议相对 URL 与根相对 <code>href/src/action</code> 改写</li>
-  <li>客户端 <code>fetch</code> / <code>XMLHttpRequest</code> 等请求钩子中的域名映射</li>
-  <li>重定向目标域名合法性校验（采用<strong>精确匹配</strong>，不会放行未列出的子域名）</li>
+<li>以当前请求的上游 URL 为基准解析 <code>Location</code>，因此<strong>相对路径跳转也能正确处理</strong>（旧版直接 <code>new URL(loc)</code> 遇到相对路径会解析失败）。</li>
+<li>如果解析后的域名在 <code>HOSTS</code> 中 → <code>Location</code> 改写为 <code>/&lt;域名&gt;/&lt;路径&gt;?&lt;查询&gt;</code>。</li>
+<li>如果跳转到白名单外的主机 → 返回完整的上游绝对地址（交由客户端自行访问）。</li>
+<li>上游 <code>Set-Cookie</code> 若存在，剥离 <code>Domain=</code> 属性后保留。</li>
 </ul>
-
-<h2>2. 环境变量（可选，已内置支持）</h2>
-<p>不配置任何环境变量时代理即可正常工作。如需访问控制或提高 GitHub API 限额，可在 Vercel 项目 Settings → Environment Variables 中配置：</p>
-<table>
-  <thead><tr><th>变量名</th><th>作用</th><th>说明</th></tr></thead>
-  <tbody>
-    <tr><td><code>PROXY_TOKEN</code></td><td>代理访问令牌</td><td>支持 <code>?token=...</code>（浏览器自动种 HttpOnly Cookie 并跳转到无 token 的干净 URL）、<code>X-Proxy-Token</code> 请求头或 <code>Authorization: Bearer</code>。未带令牌返回 401。</td></tr>
-    <tr><td><code>ALLOWED_IPS</code></td><td>客户端 IP 白名单</td><td>逗号分隔多个 IP，例如 <code>1.2.3.4,5.6.7.8</code>。不在列表中的来源返回 403。</td></tr>
-    <tr><td><code>GITHUB_TOKEN</code></td><td>GitHub 访问令牌</td><td>当客户端未自带 <code>Authorization</code> 头时，对 <code>api.github.com</code>、<code>raw.githubusercontent.com</code>、<code>codeload.github.com</code> 自动附带 <code>Bearer</code> 令牌，用于提高 API 速率限制与下载私有仓库文件。</td></tr>
-  </tbody>
-</table>
-<div class="admonition admonition-warning">
-  <p class="admonition-title">⚠️ 作用范围说明</p>
-  <p><code>ALLOWED_IPS</code> 与 <code>PROXY_TOKEN</code> 作用于进入 <code>api/proxy.js</code> 的请求（即所有代理路径与动态路由）。根路径 <code>/</code>（<code>index.html</code>）、<code>/docs/</code>、<code>/assets/</code> 由 Vercel 静态文件服务直接返回，不受函数内访问控制约束。若需整站保护，可开启 Vercel 项目的 Deployment Protection。</p>
+<h3 id="sec-5">非 HTML 响应（流式透传）<a class="hash" href="#sec-5" aria-label="链接到此节">#</a></h3>
+<ul>
+<li>直接流式转发上游字节，不做文本替换，保留 <code>Content-Length</code>、<code>Content-Range</code>、<code>Content-Disposition</code>。</li>
+<li>移除上游 CSP、<code>X-Frame-Options</code>、<code>Strict-Transport-Security</code>、<code>Clear-Site-Data</code> 和旧 CORS 头，统一加上 <code>Access-Control-Allow-Origin: *</code> 与 <code>Access-Control-Expose-Headers: *</code>。</li>
+</ul>
+<h3 id="sec-6">HTML 响应（页面改写与 SPA 注入）<a class="hash" href="#sec-6" aria-label="链接到此节">#</a></h3>
+<p>对 <code>text/html</code>、<code>application/xhtml+xml</code>、<code>text/fragment+html</code> 类型（且非 HEAD/204/304）：</p>
+<ol>
+<li>把白名单域名的 <code>https://host</code>、<code>http://host</code>（含 JSON 里转义的 <code>https:\/\/host</code>）与协议相对 <code>//host/</code> 改为 <code>/&lt;host&gt;</code>。</li>
+<li>改写 HTML 属性中未带前缀的根相对路径（<code>href</code>、<code>src</code>、<code>action</code>、<code>data-url</code>、<code>data-href</code> 与 <code>srcset</code>），自动补上当前上游域名前缀。</li>
+<li>对 <code>github.com</code> 上的仓库页面（排除 <code>/topics</code>、<code>/features</code> 等非仓库一级路径）注入右下角下载按钮；分支依次从 <code>/tree/分支</code> → <code>data-default-branch</code> → <code>&quot;defaultBranch&quot;:&quot;...&quot;</code> → 页面路径 → <code>main</code> 中推断。</li>
+<li>在 <code>&lt;head&gt;</code> 标签<strong>最紧跟着的位置</strong>注入客户端接管脚本（早于 GitHub 自己的模块脚本执行），并移除响应中的 <code>Content-Length</code>（因为 HTML 长度已改变）。</li>
+</ol>
+<h3 id="sec-7">客户端接管脚本覆盖范围<a class="hash" href="#sec-7" aria-label="链接到此节">#</a></h3>
+<ul>
+<li><code>window.fetch</code>：支持字符串、<code>URL</code> 实例、<code>Request</code> 实例（重建 <code>new Request(新URL, 原Request)</code> 保留方法与请求头）。</li>
+<li><code>XMLHttpRequest.prototype.open</code>、<code>window.open</code>、<code>form.submit</code>（捕获阶段提交事件）。</li>
+<li><code>history.pushState</code> / <code>history.replaceState</code>：改写第三个 URL 参数，使 SPA 软导航后地址栏仍是 <code>/github.com/...</code>，<strong>刷新后仍命中代理</strong>。</li>
+<li>捕获阶段的 <code>&lt;a&gt;</code> 点击改写，以及 <code>MutationObserver</code> 对新增节点的 <code>img</code> / <code>source</code> / <code>a</code> 链接属性修正。</li>
+<li>禁止页面注册 Service Worker，避免 GitHub 的 SW 抢占代理域名作用域。</li>
+</ul>
+      </div>
+      <nav class="prev-next" aria-label="上一篇与下一篇">
+        <a class="pn-card" href="aria2c.html"><div class="pn-label">← PREVIOUS</div><div class="pn-title">aria2c 多线程加速</div></a>
+        <a class="pn-card pn-next" href="add-new-site.html"><div class="pn-label">NEXT →</div><div class="pn-title">扩展白名单</div></a>
+      </nav>
+    </article>
+  <aside class="toc-rail" aria-label="本页目录">
+  <div class="toc-title">On this page · 本页目录</div>
+  <a class="toc-link" href="#hosts">域名白名单：HOSTS 单一数据源</a>
+<a class="toc-link" href="#env-vars">环境变量总览</a>
+<a class="toc-link" href="#sec-1">vercel.json 参数</a>
+<a class="toc-link" href="#sec-2">请求头处理规则</a>
+<a class="toc-link" href="#sec-3">响应处理规则</a>
+<a class="toc-link toc-h3" href="#sec-4">重定向（301 / 302 / 303 / 307 / 308）</a>
+<a class="toc-link toc-h3" href="#sec-5">非 HTML 响应（流式透传）</a>
+<a class="toc-link toc-h3" href="#sec-6">HTML 响应（页面改写与 SPA 注入）</a>
+<a class="toc-link toc-h3" href="#sec-7">客户端接管脚本覆盖范围</a>
+</aside>
 </div>
-
-<h2>3. <code>vercel.json</code> 说明</h2>
-<pre><code>{
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/api/proxy" }
-  ],
-  "functions": {
-    "api/proxy.js": {
-      "maxDuration": 60,
-      "memory": 1024
-    }
-  }
-}</code></pre>
-<ul>
-  <li><code>rewrites</code>：非静态文件路径统一交给 <code>api/proxy.js</code>。Vercel 会<strong>优先提供静态文件</strong>，因此 <code>/</code> 返回 <code>index.html</code> 文档首页，<code>/docs/*</code> 与 <code>/assets/*</code> 也直接返回静态资源。</li>
-  <li><code>maxDuration: 60</code>：函数最大运行时长 60 秒（实际生效上限受 Vercel 套餐限制）。函数内部还设有 55 秒上游请求超时保护。</li>
-</ul>
-
-<h2>4. 请求头与响应处理规则</h2>
-<ul>
-  <li>转发请求头时会移除 <code>Host</code>、<code>Connection</code>、<code>Content-Length</code>、<code>x-forwarded-for</code>、<code>x-vercel-*</code> 等敏感或逐跳头，避免向 GitHub 泄露客户端真实 IP 或代理内部信息。</li>
-  <li>Cookie 转发给 GitHub 前会自动剔除代理自身的 <code>proxy_token</code> Cookie。</li>
-  <li>强制向上游发送 <code>Accept-Encoding: identity</code>（不压缩），从而精确保留非 HTML 响应的 <code>Content-Length</code>、<code>Content-Range</code> 与 <code>Accept-Ranges</code>，兼容断点续传与 aria2c 多线程下载。</li>
-  <li>响应头会移除 CSP、<code>X-Frame-Options</code>、<code>Strict-Transport-Security</code>、<code>Clear-Site-Data</code>，并设置 <code>Access-Control-Allow-Origin: *</code>。多个 <code>Set-Cookie</code> 独立下发且剥离 <code>Domain</code> 属性。</li>
-  <li><code>OPTIONS</code> 预检请求由代理本地直接返回 204 及 CORS 头。</li>
-  <li>HTML 页面会改写链接、注入右下角源码下载按钮，并在 <code>&lt;head&gt;</code> 最前部注入客户端请求接管脚本；JSON 与二进制内容原样透传，不做文本替换。</li>
-</ul>
-
-      </article>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>文档</h4>
-          <a href="quick-start.html">快速开始</a>
-          <a href="usage.html">使用指南</a>
-          <a href="download.html">下载指南</a>
-          <a href="configuration.html">配置说明</a>
-        </div>
-        <div class="footer-col">
-          <h4>项目</h4>
-          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
-          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
-        </div>
-        <div class="footer-col">
-          <h4>更多</h4>
-          <a href="license.html">MITNC-1.1 License</a>
-          <a href="changelog.html">更新日志</a>
-          <a href="faq.html">常见问题</a>
-        </div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html" style="font-size:15px">
+          <img src="../assets/img/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px"><span>GitHub Proxy</span>
+        </a>
+        <p class="footer-brand-text">零依赖 Vercel GitHub 反向代理与同仓静态文档站。面向开发者的下载与浏览加速工具。</p>
       </div>
-      <div class="footer-bottom">
-        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
+      <div class="footer-col">
+        <h4>快速上手</h4>
+        <a href="../docs/quick-start.html">快速开始</a>
+        <a href="../docs/deployment.html">部署指南</a>
+        <a href="../docs/usage.html">使用指南</a>
+        <a href="../docs/custom-domain.html">自定义域名</a>
+      </div>
+      <div class="footer-col">
+        <h4>进阶与运维</h4>
+        <a href="../docs/aria2c.html">aria2c 多线程</a>
+        <a href="../docs/configuration.html">配置说明</a>
+        <a href="../docs/security.html">安全与访问控制</a>
+        <a href="../docs/troubleshooting.html">故障排查</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目资源</h4>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈 Issues ↗</a>
+        <a href="../docs/changelog.html">更新日志</a>
+        <a href="../docs/license.html">许可证 MITNC-1.1</a>
       </div>
     </div>
-  </footer>
-
-  <script src="../assets/js/main.js"></script>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 tanle-mtr · 基于 <strong>MITNC-1.1</strong>（Source-Available, No Capture）发布。</span>
+      <span class="mono">ZERO DEPENDENCIES · VERCEL FUNCTIONS · STATIC DOCS</span>
+    </div>
+  </div>
+</footer>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文档、命令、环境变量… 支持空格分词" autocomplete="off">
+      <button type="button" class="search-close" data-close-search aria-label="关闭搜索"><kbd>ESC</kbd></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 呼出</span></div>
+  </div>
+</div>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

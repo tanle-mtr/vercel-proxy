@@ -3,251 +3,250 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Proxy - 高速下载与浏览代理（含文档站）</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <title>GitHub Proxy · GitHub 下载与浏览加速代理</title>
+  <meta name="description" content="基于 Vercel Functions 的零依赖 GitHub 反向代理与文档站：仓库文件详情浏览、Release / Raw / Archive 下载加速与 API 代理。">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <style>
-    .quick-open { max-width: 680px; margin: 24px auto 8px; display: flex; gap: 10px; }
-    .quick-open input { flex: 1; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border-color, #30363d); background: var(--bg-body, #161b22); color: var(--text-primary, #c9d1d9); font-size: 15px; outline: none; }
-    .quick-open input:focus { border-color: #58a6ff; }
-    .quick-examples { font-size: 13px; opacity: .8; margin-top: 10px; }
-    .quick-examples a { cursor: pointer; margin: 0 6px; text-decoration: underline; }
-    @media (max-width: 600px) { .quick-open { flex-direction: column; } }
-  </style>
-</head>
-<body>
-  <!-- 导航栏 -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="nav-brand" href="index.html">
-        <span class="nav-logo">⬇️</span>
-        <span class="nav-title">GitHub Proxy</span>
-      </a>
-      <div class="nav-links">
-        <a href="docs/quick-start.html" class="nav-link">快速开始</a>
-        <a href="docs/usage.html" class="nav-link">使用指南</a>
-        <a href="docs/download.html" class="nav-link">下载</a>
-        <a href="docs/configuration.html" class="nav-link">配置</a>
-        <a href="docs/troubleshooting.html" class="nav-link">排查</a>
-        <a href="docs/faq.html" class="nav-link">FAQ</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
-        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero 区域 -->
-  <section class="hero">
-    <div class="container">
-      <h1 class="hero-title">⬇️ GitHub Proxy</h1>
-      <p class="hero-subtitle">
-        基于 Vercel Functions 的 GitHub 加速代理与内置文档站<br>
-        支持仓库与文件详情浏览 · Release 下载 · Raw 文件 · aria2c 多线程加速
-      </p>
-
-      <form class="quick-open" id="quickOpenForm">
-        <input id="quickOpenInput" type="text" placeholder="输入 owner/repo 或粘贴 GitHub 链接，例如 tanle-mtr/vercel-proxy" required>
-        <button type="submit" class="btn btn-primary">🚀 打开仓库</button>
-      </form>
-      <div class="quick-examples">
-        试试：
-        <a data-repo="tanle-mtr/vercel-proxy">tanle-mtr/vercel-proxy</a>
-        <a data-repo="cli/cli">cli/cli</a>
-        <a href="/go/tanle-mtr/vercel-proxy">/go/tanle-mtr/vercel-proxy 短链</a>
-      </div>
-
-      <div class="hero-buttons">
-        <a href="docs/quick-start.html" class="btn btn-primary">📖 快速开始</a>
-        <a href="docs/usage.html" class="btn btn-secondary">🧭 使用指南</a>
-      </div>
-      <div class="hero-badges">
-        <span class="badge badge-green">MITNC-1.1</span>
-        <span class="badge badge-blue">Vercel Ready</span>
-        <span class="badge badge-orange">Zero Dependencies</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 特性卡片 -->
-  <section class="features">
-    <div class="container">
-      <div class="row">
-        <div class="col col-4">
-          <div class="feature-card">
-            <div class="feature-icon">📦</div>
-            <h3>仓库与文件详情浏览</h3>
-            <p>直接通过代理打开仓库、目录列表、代码详情与 Markdown 预览，右下角自动显示"下载源码"按钮。</p>
-          </div>
-        </div>
-        <div class="col col-4">
-          <div class="feature-card">
-            <div class="feature-icon">⬇️</div>
-            <h3>高速下载（含 Release 跳转）</h3>
-            <p>Release 附件、Raw 文件、Archive 压缩包全程走代理，自动改写 release-assets 302 跳转，不跳出代理。</p>
-          </div>
-        </div>
-        <div class="col col-4">
-          <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>aria2c 多线程加速</h3>
-            <p>保留 Content-Length 与 Range 请求头，支持断点续传和多线程并发下载，搭配 aria2c 高速拉取。</p>
-          </div>
-        </div>
-      </div>
-      <div class="row" style="margin-top:24px">
-        <div class="col col-4">
-          <div class="feature-card">
-            <div class="feature-icon">🔌</div>
-            <h3>API 代理</h3>
-            <p>直接代理 api.github.com，获取纯净 JSON，支持跨域访问与 OPTIONS 预检，可配置 GITHUB_TOKEN 提额。</p>
-          </div>
-        </div>
-        <div class="col col-4">
-          <div class="feature-card">
-            <div class="feature-icon">🛡️</div>
-            <h3>内置访问控制</h3>
-            <p>白名单精确限制出口域名；内置支持 PROXY_TOKEN 令牌认证、ALLOWED_IPS IP 白名单等环境变量。</p>
-          </div>
-        </div>
-        <div class="col col-4">
-          <div class="feature-card">
-            <div class="feature-icon">🧩</div>
-            <h3>文档与代理同站合一</h3>
-            <p>文档站与代理合并在一个仓库维护、同一个 Vercel 域名提供服务，零第三方依赖，一键部署。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 三步部署 -->
-  <section class="steps">
-    <div class="container">
-      <h2 class="section-title">🚀 三步部署</h2>
-      <div class="row">
-        <div class="col col-4">
-          <div class="step-card text-center">
-            <div class="step-number">1</div>
-            <h3>克隆或 Fork 仓库</h3>
-            <p>只需这一个仓库，文档与代理都在里面</p>
-            <code class="code-block">git clone https://github.com/tanle-mtr/vercel-proxy</code>
-          </div>
-        </div>
-        <div class="col col-4">
-          <div class="step-card text-center">
-            <div class="step-number">2</div>
-            <h3>导入 Vercel</h3>
-            <p>在 Vercel Dashboard 点击 Add New → Project，选择该仓库，无需构建命令</p>
-            <a href="docs/deployment.html" class="btn btn-primary btn-sm">查看部署指南 →</a>
-          </div>
-        </div>
-        <div class="col col-4">
-          <div class="step-card text-center">
-            <div class="step-number">3</div>
-            <h3>开始使用</h3>
-            <p>打开你的域名即可看文档和输入仓库地址</p>
-            <code class="code-block">https://你的域名/github.com/owner/repo</code>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 使用方式表格 -->
-  <section class="usage-preview">
-    <div class="container container-narrow">
-      <h2 class="section-title text-center">📝 使用方式</h2>
-      <table class="usage-table">
-        <thead>
-          <tr>
-            <th>场景</th>
-            <th>URL 格式</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>📦 仓库与文件详情</td>
-            <td><code>/github.com/owner/repo</code></td>
-          </tr>
-          <tr>
-            <td>🔗 短链快捷跳转</td>
-            <td><code>/go/owner/repo</code>（302 跳转到代理页）</td>
-          </tr>
-          <tr>
-            <td>⬇️ Release 下载</td>
-            <td><code>/github.com/owner/repo/releases/download/...</code></td>
-          </tr>
-          <tr>
-            <td>📄 Raw 文件</td>
-            <td><code>/raw.githubusercontent.com/owner/repo/branch/file</code></td>
-          </tr>
-          <tr>
-            <td>📦 Archive</td>
-            <td><code>/github.com/owner/repo/archive/refs/heads/main.zip</code></td>
-          </tr>
-          <tr>
-            <td>🔌 API</td>
-            <td><code>/api.github.com/repos/owner/repo</code></td>
-          </tr>
-          <tr>
-            <td>⚡ aria2c</td>
-            <td><code>aria2c -x 16 -s 16 -c "https://域名/github.com/.../main.zip"</code></td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="text-center" style="margin-top:2rem">
-        <a href="docs/usage.html" class="btn btn-primary">查看完整使用指南 →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 页脚 -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>文档</h4>
-          <a href="docs/quick-start.html">快速开始</a>
-          <a href="docs/usage.html">使用指南</a>
-          <a href="docs/download.html">下载指南</a>
-          <a href="docs/configuration.html">配置说明</a>
-        </div>
-        <div class="footer-col">
-          <h4>项目</h4>
-          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
-          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
-        </div>
-        <div class="footer-col">
-          <h4>更多</h4>
-          <a href="docs/license.html">MITNC-1.1 License</a>
-          <a href="docs/changelog.html">更新日志</a>
-          <a href="docs/faq.html">常见问题</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）。</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js"></script>
   <script>
-    (function () {
-      var form = document.getElementById('quickOpenForm');
-      var input = document.getElementById('quickOpenInput');
-      function go(v) {
-        v = (v || '').trim();
-        if (!v) return;
-        var m = v.match(/^(?:https?:\/\/)?(?:github\.com\/)?([^\/\s]+\/[^\/\s]+)(?:\/(.*))?$/i);
-        if (!m) { alert('请输入 owner/repo 格式或有效的 GitHub 链接'); return; }
-        location.href = '/github.com/' + m[1].replace(/\.git$/, '') + (m[2] ? '/' + m[2] : '');
-      }
-      form.addEventListener('submit', function (e) { e.preventDefault(); go(input.value); });
-      document.querySelectorAll('.quick-examples a[data-repo]').forEach(function (a) {
-        a.addEventListener('click', function () { input.value = a.getAttribute('data-repo'); go(input.value); });
-      });
-    })();
+    try { var t = localStorage.getItem('gh-proxy-theme-v2'); document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark'); } catch (e) {}
   </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  
+</head>
+<body class="body-landing" data-root="">
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开导航菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.svg" alt="GitHub Proxy Logo" width="28" height="28">
+      <span>GitHub Proxy</span>
+      <span class="brand-ver">v1.2.1</span>
+    </a>
+    <nav class="top-nav" aria-label="顶部导航"><a href="docs/quick-start.html">快速开始</a><a href="docs/usage.html">使用指南</a><a href="docs/download.html">下载加速</a><a href="docs/security.html">安全配置</a><a href="docs/faq.html">常见问题</a><a href="docs/changelog.html">更新日志</a></nav>
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="st-label">搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题">
+        <span class="theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+    </div>
+  </div>
+</header>
+<section class="hero-section">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="dot"></span>GITHUB REVERSE PROXY · ZERO DEPENDENCY · v1.2.1</div>
+    <h1 class="hero-title">让 GitHub 下载与阅读，<br>不再卡在<span class="hl">最后一跳</span></h1>
+    <p class="hero-sub">部署在 Vercel Functions 上的轻量反向代理。Release、Raw、Archive 自动跟随加速跳转，仓库目录与代码文件详情直接浏览，REST API 开箱即用。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="docs/quick-start.html">5 分钟快速开始 →</a>
+      <a class="btn btn-vercel" href="https://vercel.com/new/clone?repository-url=https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">▲ Deploy to Vercel</a>
+      <a class="btn" href="docs/usage.html">查看 URL 格式</a>
+    </div>
+    <div class="hero-stats">
+      <span><b>13</b>白名单出口域名</span>
+      <span><b>0</b>第三方运行时依赖</span>
+      <span><b>60s</b>函数 maxDuration 配置</span>
+      <span><b>16</b>线程多线程下载支持</span>
+    </div>
+    <div class="workbench-wrap">
+      <span class="bp-tick bp-tl">+</span><span class="bp-tick bp-tr">+</span>
+      <span class="bp-tick bp-bl">+</span><span class="bp-tick bp-br">+</span>
+      <div class="wb" data-mode="browse">
+  <div class="wb-top">
+    <div class="wb-brand-label"><span class="led"></span>PROXY WORKBENCH · 代理工作台</div>
+    <div class="wb-base-group">
+      <span>域名</span>
+      <input type="text" class="wb-base" placeholder="留空使用当前站点域名" aria-label="代理基础域名">
+    </div>
+  </div>
+  <div class="wb-tabs" role="tablist"><button type="button" class="wb-tab active" data-mode="browse">浏览仓库 / 文件</button><button type="button" class="wb-tab" data-mode="download">文件 / Release 下载</button><button type="button" class="wb-tab" data-mode="aria2">aria2c 多线程</button><button type="button" class="wb-tab" data-mode="api">API 请求</button></div>
+  <div class="wb-body">
+    <div class="wb-grid">
+      <div>
+        <label class="wb-label">粘贴 GitHub 链接或输入 owner/repo</label>
+        <input type="text" class="wb-input wb-src-input" data-autofilled="1" value="https://github.com/tanle-mtr/vercel-proxy" spellcheck="false">
+      </div>
+      <div>
+        <label class="wb-label">输出</label>
+        <input type="text" class="wb-input" value="浏览器 URL" readonly tabindex="-1" aria-label="输出类型">
+      </div>
+    </div>
+    <div class="wb-token-wrap">
+      <label class="wb-label">PROXY_TOKEN（仅部署者开启了令牌认证时填写）</label>
+      <input type="password" class="wb-input wb-token-input" placeholder="可选：输入后自动生成带认证参数的命令" autocomplete="off">
+    </div>
+    <div class="wb-out">
+      <div class="wb-out-head">
+        <span class="wb-out-kind">输出</span>
+        <button type="button" class="copy-code wb-copy-btn">复制</button>
+      </div>
+      <pre class="wb-pre"><code></code></pre>
+    </div>
+    <div class="wb-foot">
+      <span class="wb-hint"></span>
+      <div class="wb-actions">
+        <a class="btn btn-primary btn-sm wb-open-btn" href="#" target="_blank" rel="noopener">在新窗口打开 ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<main class="landing-main">
+  <section class="landing-sec">
+    <div class="sec-eyebrow">// CAPABILITIES</div>
+    <h2 class="sec-title">为受限网络下的开发者工作流而生</h2>
+    <p class="sec-sub">专注把文件浏览与下载做扎实，零第三方库、零构建步骤，Fork 即用。</p>
+    <div class="feat-grid"><div class="feat-card">
+    <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+    <h3>仓库与文件详情浏览</h3>
+    <p>目录列表、代码文件详情、Markdown 渲染预览都能通过代理加载；SPA 切换保持 /github.com/ 前缀，刷新不丢页。</p>
+  </div>
+<div class="feat-card">
+    <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div>
+    <h3>Release 跳转留在代理内</h3>
+    <p>自动改写 release-assets.githubusercontent.com 等 302 重定向到代理路径，避免链接跳回 GitHub 原始域名而减速。</p>
+  </div>
+<div class="feat-card">
+    <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <h3>aria2c 16 线程友好</h3>
+    <p>保留 Content-Length、Accept-Ranges 与 Content-Range，配合 aria2c -x16 与断点续传拉取大型源码包或附件。</p>
+  </div>
+<div class="feat-card">
+    <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+    <h3>REST API 即插即用</h3>
+    <p>转发 /api.github.com 至上游并返回纯净 JSON，本地处理 OPTIONS 预检，支持客户端 Authorization 透传。</p>
+  </div>
+<div class="feat-card">
+    <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <h3>内置令牌与 IP 白名单</h3>
+    <p>PROXY_TOKEN 支持浏览器 Cookie 自动登录与 X-Proxy-Token 头；ALLOWED_IPS 精确控制来源 IP，防止开放代理被刷。</p>
+  </div>
+<div class="feat-card">
+    <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+    <h3>零构建、同仓一体</h3>
+    <p>纯静态 HTML/CSS/JS 文档与代理函数同仓库部署。改文档只需编辑 Markdown 并运行一次构建脚本。</p>
+  </div></div>
+  </section>
+
+  <section class="landing-sec">
+    <div class="sec-eyebrow">// DOCUMENTATION</div>
+    <h2 class="sec-title">常用文档直达</h2>
+    <p class="sec-sub">右上角搜索框（快捷键 <kbd>Ctrl K</kbd>）可全文检索全部 14 篇指南。</p>
+    <div class="qdoc-grid"><a class="qdoc" href="docs/quick-start.html">
+    <span class="qdoc-num">01 / QUICK-START</span>
+    <span class="qdoc-title">快速开始<span class="arr">→</span></span>
+    <span class="qdoc-desc">5 分钟把 GitHub 下载与浏览代理部署到你的 Vercel，跑通第一个仓库与下载链接。</span>
+  </a>
+<a class="qdoc" href="docs/download.html">
+    <span class="qdoc-num">02 / DOWNLOAD</span>
+    <span class="qdoc-title">文件下载<span class="arr">→</span></span>
+    <span class="qdoc-desc">Release、Archive 与 Raw 文件在 curl、wget、PowerShell、Python 中的下载姿势。</span>
+  </a>
+<a class="qdoc" href="docs/security.html">
+    <span class="qdoc-num">03 / SECURITY</span>
+    <span class="qdoc-title">安全配置<span class="arr">→</span></span>
+    <span class="qdoc-desc">PROXY_TOKEN 令牌认证、ALLOWED_IPS IP 白名单、GITHUB_TOKEN 权限收敛与全站保护。</span>
+  </a>
+<a class="qdoc" href="docs/faq.html">
+    <span class="qdoc-num">04 / FAQ</span>
+    <span class="qdoc-title">常见问题<span class="arr">→</span></span>
+    <span class="qdoc-desc">文件详情、本机网络干扰、私有仓库、git clone、令牌登录等高频问题解答。</span>
+  </a>
+<a class="qdoc" href="docs/deployment.html">
+    <span class="qdoc-num">05 / DEPLOYMENT</span>
+    <span class="qdoc-title">部署指南<span class="arr">→</span></span>
+    <span class="qdoc-desc">网页导入、Vercel CLI、Git 自动同步部署与函数运行参数说明。</span>
+  </a>
+<a class="qdoc" href="docs/usage.html">
+    <span class="qdoc-num">06 / USAGE</span>
+    <span class="qdoc-title">使用指南<span class="arr">→</span></span>
+    <span class="qdoc-desc">路由规则、全部支持的 URL 格式，以及随贴随用的代理链接生成工作台。</span>
+  </a>
+<a class="qdoc" href="docs/aria2c.html">
+    <span class="qdoc-num">07 / ARIA2C</span>
+    <span class="qdoc-title">aria2c 加速<span class="arr">→</span></span>
+    <span class="qdoc-desc">为什么本代理适合多线程下载，以及 aria2c 参数与配置文件的最佳实践。</span>
+  </a>
+<a class="qdoc" href="docs/troubleshooting.html">
+    <span class="qdoc-num">08 / TROUBLESHOOTING</span>
+    <span class="qdoc-title">故障排查<span class="arr">→</span></span>
+    <span class="qdoc-desc">状态码速查、诊断脚本、认证失效与浏览器缓存问题的定位步骤。</span>
+  </a></div>
+  </section>
+
+  <section class="landing-sec">
+    <div class="sec-eyebrow">// ROUTES</div>
+    <h2 class="sec-title">代理 URL 结构一览</h2>
+    <p class="sec-sub">统一格式：<code>https://你的域名/目标域名/原始路径</code>。Vercel 静态文件优先，文档页与接口互不冲突。</p>
+    <div class="table-wrap"><table>
+    <thead><tr><th>路径前缀</th><th>场景</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>/</code></td><td>统一门户首页</td><td>交互工作台 + 全部文档入口（静态 index.html）</td></tr><tr><td><code>/github.com/owner/repo</code></td><td>仓库与文件浏览</td><td>支持目录列表、代码详情、README 预览与源码下载按钮</td></tr><tr><td><code>/go/owner/repo</code></td><td>短链跳转</td><td>302 跳转到标准代理前缀地址</td></tr><tr><td><code>/api.github.com/...</code></td><td>REST API</td><td>纯净 JSON 返回，支持 CORS 与自定义 Token</td></tr><tr><td><code>/raw.githubusercontent.com/...</code></td><td>Raw 文件直链</td><td>单文件原样字节下载</td></tr><tr><td><code>/codeload.github.com/...</code></td><td>压缩包源码</td><td>Archive zip / tar.gz 下载</td></tr><tr><td><code>/release-assets.githubusercontent.com/...</code></td><td>Release 对象存储</td><td>Release 附件实际跳转域名，已纳入白名单</td></tr><tr><td><code>/objects.githubusercontent.com/...</code></td><td>GitHub 对象存储</td><td>大文件对象与历史存储节点</td></tr><tr><td><code>/avatars / camo / user-images / githubassets / gist …</code></td><td>静态与图片资源</td><td>头像、图片缓存、CSS/JS、Gist 及 Gist Raw（共 13 个白名单主机）</td></tr></tbody>
+  </table></div>
+  </section>
+
+  <section class="cta-band">
+    <div>
+      <h3>拥有自己的专属加速节点，只需一次点击</h3>
+      <p>导入仓库后自动配置 Vercel Functions，静态文档与代理共用同一域名，无需环境变量即可启动。</p>
+    </div>
+    <div class="hero-cta" style="margin:0">
+      <a class="btn btn-vercel" href="https://vercel.com/new/clone?repository-url=https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">▲ Deploy to Vercel</a>
+      <a class="btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="index.html" style="font-size:15px">
+          <img src="assets/img/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px"><span>GitHub Proxy</span>
+        </a>
+        <p class="footer-brand-text">零依赖 Vercel GitHub 反向代理与同仓静态文档站。面向开发者的下载与浏览加速工具。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速上手</h4>
+        <a href="docs/quick-start.html">快速开始</a>
+        <a href="docs/deployment.html">部署指南</a>
+        <a href="docs/usage.html">使用指南</a>
+        <a href="docs/custom-domain.html">自定义域名</a>
+      </div>
+      <div class="footer-col">
+        <h4>进阶与运维</h4>
+        <a href="docs/aria2c.html">aria2c 多线程</a>
+        <a href="docs/configuration.html">配置说明</a>
+        <a href="docs/security.html">安全与访问控制</a>
+        <a href="docs/troubleshooting.html">故障排查</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目资源</h4>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈 Issues ↗</a>
+        <a href="docs/changelog.html">更新日志</a>
+        <a href="docs/license.html">许可证 MITNC-1.1</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 tanle-mtr · 基于 <strong>MITNC-1.1</strong>（Source-Available, No Capture）发布。</span>
+      <span class="mono">ZERO DEPENDENCIES · VERCEL FUNCTIONS · STATIC DOCS</span>
+    </div>
+  </div>
+</footer>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文档、命令、环境变量… 支持空格分词" autocomplete="off">
+      <button type="button" class="search-close" data-close-search aria-label="关闭搜索"><kbd>ESC</kbd></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 呼出</span></div>
+  </div>
+</div>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

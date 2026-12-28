@@ -3,149 +3,202 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>快速开始 - GitHub Proxy 文档</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>快速开始 · GitHub Proxy 文档</title>
+  <meta name="description" content="5 分钟把 GitHub 下载与浏览代理部署到你的 Vercel，跑通第一个仓库与下载链接。">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem('gh-proxy-theme-v2'); document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="nav-brand" href="../index.html">
-        <span class="nav-logo">⬇️</span>
-        <span class="nav-title">GitHub Proxy</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html" class="nav-link">首页</a>
-        <a href="quick-start.html" class="nav-link active">快速开始</a>
-        <a href="usage.html" class="nav-link">使用指南</a>
-        <a href="download.html" class="nav-link">下载</a>
-        <a href="configuration.html" class="nav-link">配置</a>
-        <a href="security.html" class="nav-link">安全</a>
-        <a href="faq.html" class="nav-link">FAQ</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
-        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
+<body class="body-docs" data-root="../">
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/logo.svg" alt="GitHub Proxy Logo" width="28" height="28">
+      <span>GitHub Proxy</span>
+      <span class="brand-ver">v1.2.1</span>
+    </a>
+    <nav class="top-nav" aria-label="顶部导航"><a href="../docs/quick-start.html" class="active">快速开始</a><a href="../docs/usage.html">使用指南</a><a href="../docs/download.html">下载加速</a><a href="../docs/security.html">安全配置</a><a href="../docs/faq.html">常见问题</a><a href="../docs/changelog.html">更新日志</a></nav>
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="st-label">搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题">
+        <span class="theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="文档目录"><div class="side-group">
+          <div class="side-label"><span class="side-idx">01</span>开始使用</div>
+          <a class="side-link active" href="../docs/quick-start.html" aria-current="page">快速开始</a>
+          <a class="side-link" href="../docs/deployment.html">部署指南</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">02</span>使用与下载</div>
+          <a class="side-link" href="../docs/usage.html">使用指南</a>
+          <a class="side-link" href="../docs/download.html">文件下载</a>
+          <a class="side-link" href="../docs/aria2c.html">aria2c 加速</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">03</span>配置与域名</div>
+          <a class="side-link" href="../docs/configuration.html">配置说明</a>
+          <a class="side-link" href="../docs/add-new-site.html">扩展白名单</a>
+          <a class="side-link" href="../docs/custom-domain.html">自定义域名</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">04</span>安全与配额</div>
+          <a class="side-link" href="../docs/security.html">安全配置</a>
+          <a class="side-link" href="../docs/limits.html">平台限制</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">05</span>帮助与排错</div>
+          <a class="side-link" href="../docs/faq.html">常见问题</a>
+          <a class="side-link" href="../docs/troubleshooting.html">故障排查</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">06</span>其他</div>
+          <a class="side-link" href="../docs/changelog.html">更新日志</a>
+          <a class="side-link" href="../docs/license.html">许可证</a>
+        </div></aside>
+  <article class="doc-main">
+      <div class="breadcrumb">
+        <a href="../index.html">首页</a><span class="sep">/</span><span>文档</span><span class="sep">/</span><span class="current">快速开始</span>
+      </div>
+      <header class="doc-header">
+        <h1 class="doc-title">快速开始</h1>
+        <p class="doc-desc">5 分钟把 GitHub 下载与浏览代理部署到你的 Vercel，跑通第一个仓库与下载链接。</p>
+        <div class="doc-meta-row">
+          <div class="doc-tags"><span class="tag tag-accent">入门</span><span class="tag">5 分钟</span><span class="tag">v1.2.1</span></div>
+          <a class="edit-link" href="https://github.com/tanle-mtr/vercel-proxy/edit/main/docs-src/pages/quick-start.md" target="_blank" rel="noopener">在 GitHub 编辑此页 ↗</a>
+        </div>
+      </header>
+      <div class="md-body">
+<p>只需一个 GitHub 账号和一个免费的 Vercel 账号，无需安装任何 npm 依赖、无需配置环境变量，就能把代理和文档站一起跑起来。</p>
+<h2 id="sec-1">一键部署（最快）<a class="hash" href="#sec-1" aria-label="链接到此节">#</a></h2>
+<p>点击下面的部署按钮，Vercel 会自动把仓库克隆到你自己的 GitHub 账号下并创建项目：</p>
+<p><a href="https://vercel.com/new/clone?repository-url=https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">▲ Deploy to Vercel — 一键克隆并部署</a></p>
+<p>部署向导里保持默认设置即可：</p>
+<div class="table-wrap"><table><thead><tr><th>配置项</th><th>选择 / 填写</th></tr></thead><tbody>
+<tr><td>Framework Preset</td><td><code>Other</code>（或留空）</td></tr>
+<tr><td>Build Command</td><td><strong>留空</strong>（不需要构建）</td></tr>
+<tr><td>Output Directory</td><td><strong>留空</strong></td></tr>
+<tr><td>Environment Variables</td><td><strong>全部留空</strong>即可先跑通</td></tr>
+</tbody></table></div>
+<p>第一次部署大约需要 30～60 秒，完成后 Vercel 会分配默认域名，同时你可以继续绑定自己的域名。</p>
+<h2 id="sec-2">用 Vercel CLI 从本地部署<a class="hash" href="#sec-2" aria-label="链接到此节">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code># 1. 克隆项目（无需 npm install，项目零依赖）
+git clone https://github.com/tanle-mtr/vercel-proxy.git
+cd vercel-proxy
+
+# 2. 使用 Vercel CLI 直接发布到生产环境
+npx vercel --prod</code></pre></div>
+<p>首次执行会引导登录并询问项目名，一路回车使用默认选项即可。</p>
+<h2 id="sec-3">部署完成后怎么用<a class="hash" href="#sec-3" aria-label="链接到此节">#</a></h2>
+<p>把 <code>https://你的域名</code> 替换成你自己的部署域名，访问下面这些地址：</p>
+<div class="table-wrap"><table><thead><tr><th>想做什么</th><th>直接访问 / 执行</th></tr></thead><tbody>
+<tr><td>打开统一门户首页</td><td><code>https://你的域名/</code>（含交互工作台和全部文档入口）</td></tr>
+<tr><td>浏览仓库与代码文件</td><td><code>https://你的域名/github.com/tanle-mtr/vercel-proxy</code></td></tr>
+<tr><td>快捷短链打开仓库</td><td><code>https://你的域名/go/tanle-mtr/vercel-proxy</code></td></tr>
+<tr><td>下载仓库 zip 包</td><td><code>https://你的域名/github.com/tanle-mtr/vercel-proxy/archive/refs/heads/main.zip</code></td></tr>
+<tr><td>调用 GitHub API</td><td><code>https://你的域名/api.github.com/repos/tanle-mtr/vercel-proxy</code></td></tr>
+</tbody></table></div>
+<h3 id="sec-4">下载第一个文件试试<a class="hash" href="#sec-4" aria-label="链接到此节">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code># 下载仓库源码压缩包（自动跟随跳转到 codeload 代理）
+curl -L &quot;https://你的域名/github.com/tanle-mtr/vercel-proxy/archive/refs/heads/main.zip&quot; -o repo.zip
+
+# aria2c 16 线程下载 Release 附件
+aria2c -x 16 -s 16 -k 1M -c &quot;https://你的域名/github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt&quot;</code></pre></div>
+<h2 id="sec-5">验证部署是否一切正常<a class="hash" href="#sec-5" aria-label="链接到此节">#</a></h2>
+<p>运行下面四条命令，预期结果都应当成立：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code># 1. 首页返回静态 HTML 200
+curl -I &quot;https://你的域名/&quot;
+
+# 2. 仓库页返回 HTML，且已包含 /github.githubassets.com 改写后的脚本引用
+curl -s &quot;https://你的域名/github.com/tanle-mtr/vercel-proxy&quot; | grep &quot;/github.githubassets.com/assets/&quot;
+
+# 3. API 返回仓库 JSON
+curl -s &quot;https://你的域名/api.github.com/repos/tanle-mtr/vercel-proxy&quot; | head -n 5
+
+# 4. Archive 302 跳转到代理内的 /codeload.github.com 前缀（不跳出代理）
+curl -sI &quot;https://你的域名/github.com/tanle-mtr/vercel-proxy/archive/refs/heads/main.zip&quot; | grep -i location</code></pre></div>
+<div class="alert alert-tip"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 6-6"/></svg><span>文档页打不开时的本地网络提醒</span></div><div class="alert-body"><p>部分用户本机的 WattToolkit / Steam++、DNS 污染或运营商 SNI 限制会影响 <code>*.vercel.app</code> 或特定域名的访问。<strong>判断站点是否故障，请不要只在本机测</strong>，用手机流量或仓库自带的海外冒烟测试工作流（见<a href="troubleshooting.html#smoke-test">故障排查</a>）交叉验证。</p></div></div>
+<h2 id="sec-6">下一步建议<a class="hash" href="#sec-6" aria-label="链接到此节">#</a></h2>
+<ol>
+<li><a href="custom-domain.html">绑定自定义域名</a>——比默认 <code>*.vercel.app</code> 更好记、在受限网络里往往也更稳定。</li>
+<li><a href="security.html#token-auth">开启访问保护</a>——如果不想让自己的免费带宽被陌生人刷掉，给代理加上 <code>PROXY_TOKEN</code>。</li>
+<li>阅读 <a href="usage.html">使用指南</a> 了解所有支持的域名前缀与链接拼法。</li>
+</ol>
+      </div>
+      <nav class="prev-next" aria-label="上一篇与下一篇">
+        <a class="pn-card pn-empty" aria-hidden="true"></a>
+        <a class="pn-card pn-next" href="deployment.html"><div class="pn-label">NEXT →</div><div class="pn-title">部署指南</div></a>
+      </nav>
+    </article>
+  <aside class="toc-rail" aria-label="本页目录">
+  <div class="toc-title">On this page · 本页目录</div>
+  <a class="toc-link" href="#sec-1">一键部署（最快）</a>
+<a class="toc-link" href="#sec-2">用 Vercel CLI 从本地部署</a>
+<a class="toc-link" href="#sec-3">部署完成后怎么用</a>
+<a class="toc-link toc-h3" href="#sec-4">下载第一个文件试试</a>
+<a class="toc-link" href="#sec-5">验证部署是否一切正常</a>
+<a class="toc-link" href="#sec-6">下一步建议</a>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html" style="font-size:15px">
+          <img src="../assets/img/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px"><span>GitHub Proxy</span>
+        </a>
+        <p class="footer-brand-text">零依赖 Vercel GitHub 反向代理与同仓静态文档站。面向开发者的下载与浏览加速工具。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速上手</h4>
+        <a href="../docs/quick-start.html">快速开始</a>
+        <a href="../docs/deployment.html">部署指南</a>
+        <a href="../docs/usage.html">使用指南</a>
+        <a href="../docs/custom-domain.html">自定义域名</a>
+      </div>
+      <div class="footer-col">
+        <h4>进阶与运维</h4>
+        <a href="../docs/aria2c.html">aria2c 多线程</a>
+        <a href="../docs/configuration.html">配置说明</a>
+        <a href="../docs/security.html">安全与访问控制</a>
+        <a href="../docs/troubleshooting.html">故障排查</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目资源</h4>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈 Issues ↗</a>
+        <a href="../docs/changelog.html">更新日志</a>
+        <a href="../docs/license.html">许可证 MITNC-1.1</a>
       </div>
     </div>
-  </nav>
-
-  <main class="docs-page">
-    <div class="docs-grid">
-      <aside class="docs-sidebar">
-        <h4>🚀 快速上手</h4>
-        <a href="quick-start.html" class="active">快速开始</a>
-        <a href="deployment.html">部署指南</a>
-        <h4>📖 使用指南</h4>
-        <a href="usage.html">使用方式</a>
-        <a href="download.html">文件下载</a>
-        <a href="aria2c.html">aria2c 加速</a>
-        <h4>⚙️ 配置与管理</h4>
-        <a href="configuration.html">配置说明</a>
-        <a href="add-new-site.html">添加新网站</a>
-        <a href="custom-domain.html">自定义域名</a>
-        <h4>🔒 安全与限制</h4>
-        <a href="security.html">安全配置</a>
-        <a href="limits.html">配额限制</a>
-        <h4>🛠️ 故障排查</h4>
-        <a href="faq.html">常见问题</a>
-        <a href="troubleshooting.html">故障排查</a>
-        <h4>📋 其他</h4>
-        <a href="changelog.html">更新日志</a>
-        <a href="license.html">许可证</a>
-      </aside>
-
-      <article class="docs-content">
-<h1>🚀 快速开始</h1>
-        <p>只需 3 步，5 分钟内把 GitHub Proxy 部署到 Vercel，立刻享受高速下载。</p>
-
-        <h2>前置要求</h2>
-        <ul>
-          <li>一个 <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> 账号</li>
-          <li>一个 <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> 账号（推荐用 GitHub 登录）</li>
-          <li>本地安装了 <a href="https://git-scm.com" target="_blank" rel="noopener">Git</a>（可选，也可用网页操作）</li>
-        </ul>
-
-        <h2>第一步：克隆项目</h2>
-        <p>将项目克隆到你的 GitHub 账号下：</p>
-        <pre><code>git clone https://github.com/tanle-mtr/vercel-proxy.git
-cd vercel-proxy</code></pre>
-        <p>如果你 Fork 了项目，把 URL 替换成你自己的仓库地址。</p>
-
-        <h2>第二步：导入 Vercel</h2>
-        <ol>
-          <li>打开 <a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a></li>
-          <li>点击 <strong>Import Project</strong>，选择刚克隆的仓库</li>
-          <li>Framework Preset 留空（不需要选）</li>
-          <li>Build Command 留空</li>
-          <li>Output Directory 留空</li>
-          <li>点击 <strong>Deploy</strong></li>
-        </ol>
-
-        <div class="admonition admonition-info">
-          <p class="admonition-title">💡 提示</p>
-          <p>第一次部署大约需要 30-60 秒。部署完成后，Vercel 会给你一个形如 <code>xxx.vercel.app</code> 的域名。</p>
-        </div>
-
-        <h2>第三步：开始使用</h2>
-        <p>部署完成后，直接在浏览器访问：</p>
-        <pre><code>https://你的域名.vercel.app/github.com/vercel/next.js</code></pre>
-        <p>你会看到 GitHub 仓库页面，右下角有蓝色 <strong>"⬇️ 下载源码"</strong> 按钮；点击目录和文件也能正常加载文件列表与代码详情。另外，访问 <code>https://你的域名/</code> 会打开统一首页（上方可直接输入 <code>owner/repo</code> 或 GitHub 链接打开仓库，下方是文档导航）。</p>
-
-        <h2>验证部署</h2>
-        <p>在终端运行以下命令，确认一切正常：</p>
-        <pre><code># 首页（静态文档 + 快速输入框，应返回 200）
-curl "https://你的域名.vercel.app/"
-
-# 仓库页面（应返回 200）
-curl -I "https://你的域名.vercel.app/github.com/vercel/next.js"
-
-# 下载源码
-curl -L "https://你的域名.vercel.app/github.com/vercel/next.js/archive/refs/heads/canary.zip" -o next.zip</code></pre>
-
-        <h2>下一步</h2>
-        <ul>
-          <li>📖 阅读 <a href="usage.html">使用指南</a>，了解所有 URL 格式</li>
-          <li>⚡ 配置 <a href="aria2c.html">aria2c 多线程加速</a>，大文件下载飞起</li>
-          <li>🌐 绑定 <a href="custom-domain.html">自定义域名</a>，让链接更美观</li>
-          <li>🔒 查看 <a href="security.html">安全配置</a>，了解访问控制</li>
-        </ul>
-
-        <div class="admonition admonition-success">
-          <p class="admonition-title">🎉 恭喜！</p>
-          <p>你的 GitHub Proxy 已经部署完成，可以开始享受高速下载了！</p>
-        </div>
-      </article>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 tanle-mtr · 基于 <strong>MITNC-1.1</strong>（Source-Available, No Capture）发布。</span>
+      <span class="mono">ZERO DEPENDENCIES · VERCEL FUNCTIONS · STATIC DOCS</span>
     </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>文档</h4>
-          <a href="quick-start.html">快速开始</a>
-          <a href="usage.html">使用指南</a>
-          <a href="download.html">下载指南</a>
-          <a href="configuration.html">配置说明</a>
-        </div>
-        <div class="footer-col">
-          <h4>项目</h4>
-          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
-          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
-        </div>
-        <div class="footer-col">
-          <h4>更多</h4>
-          <a href="license.html">MITNC-1.1 License</a>
-          <a href="changelog.html">更新日志</a>
-          <a href="faq.html">常见问题</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
-      </div>
+  </div>
+</footer>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文档、命令、环境变量… 支持空格分词" autocomplete="off">
+      <button type="button" class="search-close" data-close-search aria-label="关闭搜索"><kbd>ESC</kbd></button>
     </div>
-  </footer>
-
-  <script src="../assets/js/main.js"></script>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 呼出</span></div>
+  </div>
+</div>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

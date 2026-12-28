@@ -1,7 +1,10 @@
 {
   "name": "github-proxy",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
-  "description": "GitHub 反向代理（基于 Vercel Functions）与内置文档站，零依赖",
-  "license": "SEE LICENSE IN LICENSE"
+  "description": "GitHub 反向代理（基于 Vercel Functions）与零构建文档站",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "docs:build": "node scripts/build-docs.mjs"
+  }
 }

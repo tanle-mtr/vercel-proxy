@@ -3,134 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>扩展白名单 - GitHub Proxy 文档</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>扩展白名单 · GitHub Proxy 文档</title>
+  <meta name="description" content="通过修改单一 HOSTS 数组安全地接入更多域名，以及精确匹配的安全边界。">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem('gh-proxy-theme-v2'); document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="nav-brand" href="../index.html">
-        <span class="nav-logo">⬇️</span>
-        <span class="nav-title">GitHub Proxy</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html" class="nav-link">首页</a>
-        <a href="quick-start.html" class="nav-link">快速开始</a>
-        <a href="usage.html" class="nav-link">使用指南</a>
-        <a href="download.html" class="nav-link">下载</a>
-        <a href="configuration.html" class="nav-link">配置</a>
-        <a href="security.html" class="nav-link">安全</a>
-        <a href="faq.html" class="nav-link">FAQ</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
-        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<body class="body-docs" data-root="../">
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/logo.svg" alt="GitHub Proxy Logo" width="28" height="28">
+      <span>GitHub Proxy</span>
+      <span class="brand-ver">v1.2.1</span>
+    </a>
+    <nav class="top-nav" aria-label="顶部导航"><a href="../docs/quick-start.html">快速开始</a><a href="../docs/usage.html">使用指南</a><a href="../docs/download.html">下载加速</a><a href="../docs/security.html">安全配置</a><a href="../docs/faq.html">常见问题</a><a href="../docs/changelog.html">更新日志</a></nav>
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="st-label">搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题">
+        <span class="theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
     </div>
-  </nav>
-
-  <main class="docs-page">
-    <div class="docs-grid">
-      <aside class="docs-sidebar">
-        <h4>🚀 快速上手</h4>
-        <a href="quick-start.html">快速开始</a>
-        <a href="deployment.html">部署指南</a>
-        <h4>📖 使用指南</h4>
-        <a href="usage.html">使用方式</a>
-        <a href="download.html">文件下载</a>
-        <a href="aria2c.html">aria2c 加速</a>
-        <h4>⚙️ 配置与管理</h4>
-        <a href="configuration.html">配置说明</a>
-        <a href="add-new-site.html" class="active">添加新网站</a>
-        <a href="custom-domain.html">自定义域名</a>
-        <h4>🔒 安全与限制</h4>
-        <a href="security.html">安全配置</a>
-        <a href="limits.html">配额限制</a>
-        <h4>🛠️ 故障排查</h4>
-        <a href="faq.html">常见问题</a>
-        <a href="troubleshooting.html">故障排查</a>
-        <h4>📋 其他</h4>
-        <a href="changelog.html">更新日志</a>
-        <a href="license.html">许可证</a>
-      </aside>
-
-      <article class="docs-content">
-        <h1>🧩 扩展白名单</h1>
-
-<p class="lead">默认配置只代理 GitHub 相关域名。当前版本只需修改一个数组即可添加新域名。</p>
-
-<div class="admonition admonition-warning">
-  <p class="admonition-title">⚠️ 安全警告</p>
-  <p>每添加一个域名就等于给代理开放一个新的出口。请只添加你信任的、合法的服务，避免开放代理被滥用。</p>
-</div>
-
-<h2>添加新域名</h2>
-<p>编辑 <code>api/proxy.js</code> 顶部的 <code>HOSTS</code> 数组（这是唯一需要修改的地方）：</p>
-<pre><code>const HOSTS = [
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="文档目录"><div class="side-group">
+          <div class="side-label"><span class="side-idx">01</span>开始使用</div>
+          <a class="side-link" href="../docs/quick-start.html">快速开始</a>
+          <a class="side-link" href="../docs/deployment.html">部署指南</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">02</span>使用与下载</div>
+          <a class="side-link" href="../docs/usage.html">使用指南</a>
+          <a class="side-link" href="../docs/download.html">文件下载</a>
+          <a class="side-link" href="../docs/aria2c.html">aria2c 加速</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">03</span>配置与域名</div>
+          <a class="side-link" href="../docs/configuration.html">配置说明</a>
+          <a class="side-link active" href="../docs/add-new-site.html" aria-current="page">扩展白名单</a>
+          <a class="side-link" href="../docs/custom-domain.html">自定义域名</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">04</span>安全与配额</div>
+          <a class="side-link" href="../docs/security.html">安全配置</a>
+          <a class="side-link" href="../docs/limits.html">平台限制</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">05</span>帮助与排错</div>
+          <a class="side-link" href="../docs/faq.html">常见问题</a>
+          <a class="side-link" href="../docs/troubleshooting.html">故障排查</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">06</span>其他</div>
+          <a class="side-link" href="../docs/changelog.html">更新日志</a>
+          <a class="side-link" href="../docs/license.html">许可证</a>
+        </div></aside>
+  <article class="doc-main">
+      <div class="breadcrumb">
+        <a href="../index.html">首页</a><span class="sep">/</span><span>文档</span><span class="sep">/</span><span class="current">扩展白名单</span>
+      </div>
+      <header class="doc-header">
+        <h1 class="doc-title">扩展白名单</h1>
+        <p class="doc-desc">通过修改单一 HOSTS 数组安全地接入更多域名，以及精确匹配的安全边界。</p>
+        <div class="doc-meta-row">
+          <div class="doc-tags"><span class="tag tag-accent">自定义域名</span><span class="tag">白名单</span><span class="tag">v1.2.1</span></div>
+          <a class="edit-link" href="https://github.com/tanle-mtr/vercel-proxy/edit/main/docs-src/pages/add-new-site.md" target="_blank" rel="noopener">在 GitHub 编辑此页 ↗</a>
+        </div>
+      </header>
+      <div class="md-body">
+<p>默认只代理 GitHub 相关域名。如果你还想通过同一个函数加速 npm、PyPI 或其他开发资源的下载，只需要改一个地方。</p>
+<h2 id="sec-1">只需修改 HOSTS 数组<a class="hash" href="#sec-1" aria-label="链接到此节">#</a></h2>
+<p>打开 <code>api/proxy.js</code>，在顶部的 <code>HOSTS</code> 数组末尾加上目标主机的<strong>精确域名</strong>（不带 <code>https://</code>、不带尾部斜杠）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">javascript</span><button type="button" class="copy-code">复制</button></div><pre><code>const HOSTS = [
   'github.com',
   'api.github.com',
-  // ... 其他内置域名
-  'registry.npmjs.org',   // 新增：npm 镜像
-  'pypi.org',             // 新增：PyPI
+  'raw.githubusercontent.com',
+  'codeload.github.com',
+  'objects.githubusercontent.com',
+  'release-assets.githubusercontent.com',
+  'camo.githubusercontent.com',
+  'avatars.githubusercontent.com',
+  'gist.github.com',
+  'gist.githubusercontent.com',
+  'github.githubassets.com',
+  'user-images.githubusercontent.com',
+  'private-user-images.githubusercontent.com',
+
+  // 下面是新增示例（按需添加，用完后建议删掉）
+  'registry.npmjs.org',
+  'pypi.org',
   'files.pythonhosted.org'
-];</code></pre>
-<p>保存并重新部署后，代理会自动生效以下能力：</p>
+];</code></pre></div>
+<p>保存后推送到 <code>main</code> 分支（或在 Vercel 点 Redeploy）即可生效：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button type="button" class="copy-code">复制</button></div><pre><code>https://你的域名/registry.npmjs.org/express
+https://你的域名/pypi.org/simple/requests/</code></pre></div>
+<h2 id="sec-2">为什么现在只改一处就够了<a class="hash" href="#sec-2" aria-label="链接到此节">#</a></h2>
+<p>早期版本的代码把白名单在 <code>ALLOWED_PREFIXES</code>、<code>prefixes</code>、<code>replaceText()</code>、客户端 <code>fixScript</code> 里各写了一份，只改第一处会导致路由不认或 HTML 不改写。现在版本里所有这些逻辑都由同一个 <code>HOSTS</code> 数组在启动时生成（详见<a href="configuration.html#hosts">配置说明</a>），自动保持一致。</p>
+<h2 id="sec-3">匹配与安全规则<a class="hash" href="#sec-3" aria-label="链接到此节">#</a></h2>
+<h3 id="sec-4">1. 路径匹配规则<a class="hash" href="#sec-4" aria-label="链接到此节">#</a></h3>
+<p>假设添加了 <code>'registry.npmjs.org'</code>：</p>
+<div class="table-wrap"><table><thead><tr><th>请求 URL 路径</th><th>是否命中代理</th><th>原因</th></tr></thead><tbody>
+<tr><td><code>/registry.npmjs.org</code></td><td>是</td><td>精确等于前缀，转发到上游 <code>/</code></td></tr>
+<tr><td><code>/registry.npmjs.org/express</code></td><td>是</td><td>前缀后紧跟 <code>/</code></td></tr>
+<tr><td><code>/registry.npmjs.orgfoo/bar</code></td><td>否</td><td>前缀后不是 <code>/</code>，不会误匹配字符串开头</td></tr>
+</tbody></table></div>
+<h3 id="sec-5">2. 域名白名单采用精确匹配<a class="hash" href="#sec-5" aria-label="链接到此节">#</a></h3>
+<p><code>isAllowedHost(host)</code> 判断的是主机名是否严格在 <code>HOSTS</code> 集合中：</p>
 <ul>
-  <li>路径前缀：<code>/registry.npmjs.org/express</code> 会代理到 <code>https://registry.npmjs.org/express</code></li>
-  <li>重定向跟随：上游返回指向白名单内域名的 301/302 时会自动改写为代理相对路径</li>
-  <li>HTML 链接改写与客户端 <code>fetch</code> / XHR 钩子自动包含新域名</li>
+<li><code>'example.com'</code> <strong>不会</strong>自动放行 <code>cdn.example.com</code> 或 <code>sub.example.com</code>。</li>
+<li>如果上游 302 跳转到 <code>cdn.example.com</code> 而你希望该跳转也在代理内继续跟随，请把 <code>'cdn.example.com'</code> 也明确加进 <code>HOSTS</code>。</li>
 </ul>
+<div class="alert alert-danger"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>开放代理的法律与带宽风险</span></div><div class="alert-body"><p>每加入一个非 GitHub 域名，你的 Vercel 函数就成了那个站点的公开出口：</p>
+<ul>
+<li>陌生人可能扫描并盗刷你的带宽配额（100GB/月级别，刷完当月就停）。</li>
+<li>不建议代理需要账号登录或存在合规争议的服务，例如 Docker Hub 认证层、网盘私有分享等。</li>
+<li><strong>强烈建议在扩展非必要域名前开启 <code>PROXY_TOKEN</code></strong>（见<a href="security.html#token-auth">令牌认证</a>）。</li>
+</ul></div></div>
+<h2 id="sec-6">添加后如何验证<a class="hash" href="#sec-6" aria-label="链接到此节">#</a></h2>
+<p>替换为你的域名后执行：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code># 1. 直接访问包元数据接口，应返回 JSON 且 HTTP 200
+curl -s -o /dev/null -w &quot;%{http_code}\n&quot; &quot;https://你的域名/registry.npmjs.org/express&quot;
 
-<h2>域名匹配规则</h2>
-<p>当前版本的安全校验采用<strong>精确匹配</strong>（<code>host === 'example.com'</code>）：</p>
-<table>
-  <thead><tr><th>访问域名</th><th>是否在白名单</th></tr></thead>
-  <tbody>
-    <tr><td><code>github.com</code></td><td>✅ 在列表中即允许</td></tr>
-    <tr><td><code>sub.example.com</code></td><td>❌ 除非单独把 <code>sub.example.com</code> 也加入 <code>HOSTS</code></td></tr>
-    <tr><td><code>evilgithub.com</code></td><td>❌ 不允许</td></tr>
-  </tbody>
-</table>
+# 2. 检查响应内容类型是 JSON 而不是被误改的 HTML
+curl -sI &quot;https://你的域名/registry.npmjs.org/express&quot; | grep -i content-type
 
-<h2>测试新域名</h2>
-<pre><code># 测试新域名是否生效
-curl -I "https://你的域名/registry.npmjs.org/express"
-
-# 测试不存在的域名路径会返回内置导航页（HTTP 200），不会报错
-curl -I "https://你的域名/not-in-whitelist.com/test"</code></pre>
-
-      </article>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>文档</h4>
-          <a href="quick-start.html">快速开始</a>
-          <a href="usage.html">使用指南</a>
-          <a href="download.html">下载指南</a>
-          <a href="configuration.html">配置说明</a>
-        </div>
-        <div class="footer-col">
-          <h4>项目</h4>
-          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
-          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
-        </div>
-        <div class="footer-col">
-          <h4>更多</h4>
-          <a href="license.html">MITNC-1.1 License</a>
-          <a href="changelog.html">更新日志</a>
-          <a href="faq.html">常见问题</a>
-        </div>
+# 3. 验证未在白名单内的域名返回内置导航页（预期 HTTP 200 但内容是导航 HTML）
+curl -s &quot;https://你的域名/example.com/test&quot; | head -n 3</code></pre></div>
+<h2 id="sec-7">移除不再需要的域名<a class="hash" href="#sec-7" aria-label="链接到此节">#</a></h2>
+<p>从 <code>HOSTS</code> 数组中删掉对应行，推送并重新部署即可。移除后，之前分享的对应域名代理链接会自动回落到内置导航页（HTTP 200），不会引发 500 异常。</p>
       </div>
-      <div class="footer-bottom">
-        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
+      <nav class="prev-next" aria-label="上一篇与下一篇">
+        <a class="pn-card" href="configuration.html"><div class="pn-label">← PREVIOUS</div><div class="pn-title">配置说明</div></a>
+        <a class="pn-card pn-next" href="custom-domain.html"><div class="pn-label">NEXT →</div><div class="pn-title">绑定自定义域名</div></a>
+      </nav>
+    </article>
+  <aside class="toc-rail" aria-label="本页目录">
+  <div class="toc-title">On this page · 本页目录</div>
+  <a class="toc-link" href="#sec-1">只需修改 HOSTS 数组</a>
+<a class="toc-link" href="#sec-2">为什么现在只改一处就够了</a>
+<a class="toc-link" href="#sec-3">匹配与安全规则</a>
+<a class="toc-link toc-h3" href="#sec-4">1. 路径匹配规则</a>
+<a class="toc-link toc-h3" href="#sec-5">2. 域名白名单采用精确匹配</a>
+<a class="toc-link" href="#sec-6">添加后如何验证</a>
+<a class="toc-link" href="#sec-7">移除不再需要的域名</a>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html" style="font-size:15px">
+          <img src="../assets/img/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px"><span>GitHub Proxy</span>
+        </a>
+        <p class="footer-brand-text">零依赖 Vercel GitHub 反向代理与同仓静态文档站。面向开发者的下载与浏览加速工具。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速上手</h4>
+        <a href="../docs/quick-start.html">快速开始</a>
+        <a href="../docs/deployment.html">部署指南</a>
+        <a href="../docs/usage.html">使用指南</a>
+        <a href="../docs/custom-domain.html">自定义域名</a>
+      </div>
+      <div class="footer-col">
+        <h4>进阶与运维</h4>
+        <a href="../docs/aria2c.html">aria2c 多线程</a>
+        <a href="../docs/configuration.html">配置说明</a>
+        <a href="../docs/security.html">安全与访问控制</a>
+        <a href="../docs/troubleshooting.html">故障排查</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目资源</h4>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈 Issues ↗</a>
+        <a href="../docs/changelog.html">更新日志</a>
+        <a href="../docs/license.html">许可证 MITNC-1.1</a>
       </div>
     </div>
-  </footer>
-
-  <script src="../assets/js/main.js"></script>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 tanle-mtr · 基于 <strong>MITNC-1.1</strong>（Source-Available, No Capture）发布。</span>
+      <span class="mono">ZERO DEPENDENCIES · VERCEL FUNCTIONS · STATIC DOCS</span>
+    </div>
+  </div>
+</footer>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文档、命令、环境变量… 支持空格分词" autocomplete="off">
+      <button type="button" class="search-close" data-close-search aria-label="关闭搜索"><kbd>ESC</kbd></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 呼出</span></div>
+  </div>
+</div>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

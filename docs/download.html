@@ -3,207 +3,211 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>下载指南 - GitHub Proxy 文档</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>文件下载指南 · GitHub Proxy 文档</title>
+  <meta name="description" content="Release、Archive 与 Raw 文件在 curl、wget、PowerShell、Python 中的下载姿势。">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem('gh-proxy-theme-v2'); document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="nav-brand" href="../index.html">
-        <span class="nav-logo">⬇️</span>
-        <span class="nav-title">GitHub Proxy</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html" class="nav-link">首页</a>
-        <a href="quick-start.html" class="nav-link">快速开始</a>
-        <a href="usage.html" class="nav-link">使用指南</a>
-        <a href="download.html" class="nav-link active">下载</a>
-        <a href="configuration.html" class="nav-link">配置</a>
-        <a href="security.html" class="nav-link">安全</a>
-        <a href="faq.html" class="nav-link">FAQ</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
-        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
+<body class="body-docs" data-root="../">
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/logo.svg" alt="GitHub Proxy Logo" width="28" height="28">
+      <span>GitHub Proxy</span>
+      <span class="brand-ver">v1.2.1</span>
+    </a>
+    <nav class="top-nav" aria-label="顶部导航"><a href="../docs/quick-start.html">快速开始</a><a href="../docs/usage.html">使用指南</a><a href="../docs/download.html" class="active">下载加速</a><a href="../docs/security.html">安全配置</a><a href="../docs/faq.html">常见问题</a><a href="../docs/changelog.html">更新日志</a></nav>
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="st-label">搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题">
+        <span class="theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="文档目录"><div class="side-group">
+          <div class="side-label"><span class="side-idx">01</span>开始使用</div>
+          <a class="side-link" href="../docs/quick-start.html">快速开始</a>
+          <a class="side-link" href="../docs/deployment.html">部署指南</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">02</span>使用与下载</div>
+          <a class="side-link" href="../docs/usage.html">使用指南</a>
+          <a class="side-link active" href="../docs/download.html" aria-current="page">文件下载</a>
+          <a class="side-link" href="../docs/aria2c.html">aria2c 加速</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">03</span>配置与域名</div>
+          <a class="side-link" href="../docs/configuration.html">配置说明</a>
+          <a class="side-link" href="../docs/add-new-site.html">扩展白名单</a>
+          <a class="side-link" href="../docs/custom-domain.html">自定义域名</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">04</span>安全与配额</div>
+          <a class="side-link" href="../docs/security.html">安全配置</a>
+          <a class="side-link" href="../docs/limits.html">平台限制</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">05</span>帮助与排错</div>
+          <a class="side-link" href="../docs/faq.html">常见问题</a>
+          <a class="side-link" href="../docs/troubleshooting.html">故障排查</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">06</span>其他</div>
+          <a class="side-link" href="../docs/changelog.html">更新日志</a>
+          <a class="side-link" href="../docs/license.html">许可证</a>
+        </div></aside>
+  <article class="doc-main">
+      <div class="breadcrumb">
+        <a href="../index.html">首页</a><span class="sep">/</span><span>文档</span><span class="sep">/</span><span class="current">文件下载</span>
+      </div>
+      <header class="doc-header">
+        <h1 class="doc-title">文件下载指南</h1>
+        <p class="doc-desc">Release、Archive 与 Raw 文件在 curl、wget、PowerShell、Python 中的下载姿势。</p>
+        <div class="doc-meta-row">
+          <div class="doc-tags"><span class="tag tag-accent">Release</span><span class="tag">curl / Python</span><span class="tag">v1.2.1</span></div>
+          <a class="edit-link" href="https://github.com/tanle-mtr/vercel-proxy/edit/main/docs-src/pages/download.md" target="_blank" rel="noopener">在 GitHub 编辑此页 ↗</a>
+        </div>
+      </header>
+      <div class="md-body">
+<p>本页覆盖常见下载工具与脚本在本代理上的用法。核心原则只有一个：<strong>让下载器自动跟随重定向（<code>-L</code>），并确保整条链路都走代理域名。</strong></p>
+<h2 id="sec-1">为什么本代理的下载不会“跳出”加速<a class="hash" href="#sec-1" aria-label="链接到此节">#</a></h2>
+<p>下载 GitHub 文件时其实有两类跳转：</p>
+<ol>
+<li><strong>Archive 源码包</strong>：<code>github.com/.../archive/...zip</code> → 302 跳转到 <code>codeload.github.com</code>。</li>
+<li><strong>Release 附件</strong>：<code>github.com/.../releases/download/...</code> → 302 跳转到 <code>release-assets.githubusercontent.com</code>（带临时签名参数）。</li>
+</ol>
+<p>很多简易代理只改写第一类跳转，导致 Release 下载在 302 之后跳回未加速的 GitHub 存储域名。本代理把 <code>release-assets.githubusercontent.com</code> 也放进了白名单，所以代理返回的 <code>Location</code> 是这样的相对地址：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button type="button" class="copy-code">复制</button></div><pre><code>Location: /release-assets.githubusercontent.com/github-production-release-asset/...?签名参数...</code></pre></div>
+<p>下载器只要跟随这个 <code>Location</code>，请求依然会回到<strong>你的代理域名</strong>完成后续下载。</p>
+<div class="alert alert-note"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>保留文件名与断点续传</span></div><div class="alert-body"><p>代理对非 HTML 响应采用流式透传并保留上游 <code>Content-Length</code>、<code>Content-Disposition</code>、接收范围等响应头，因此下载器可以知道文件真实大小并保存原始文件名。</p></div></div>
+<h2 id="sec-2">curl（Windows / macOS / Linux 通用）<a class="hash" href="#sec-2" aria-label="链接到此节">#</a></h2>
+<p>Windows 10/11 与主流 Linux/macOS 都自带 <code>curl</code>（Windows 上注意用 <code>curl.exe</code> 以避开 PowerShell 旧别名）。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code># 下载 Archive（main 分支）
+curl -L &quot;https://你的域名/github.com/owner/repo/archive/refs/heads/main.zip&quot; -o src.zip
+
+# 下载指定 tag 的压缩包
+curl -L &quot;https://你的域名/github.com/owner/repo/archive/refs/tags/v1.2.0.tar.gz&quot; -o v1.2.0.tar.gz
+
+# 下载 Release 附件（自动跟随 release-assets 跳转）
+curl -L &quot;https://你的域名/github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt&quot; -o checksums.txt
+
+# 下载 Raw 单文件
+curl -L &quot;https://你的域名/raw.githubusercontent.com/owner/repo/main/config.yml&quot; -o config.yml</code></pre></div>
+<p>常用参数：</p>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>-L</code></td><td><strong>必须加</strong>，自动跟随 302/301 跳转到压缩包或附件存储地址</td></tr>
+<tr><td><code>-o 文件名</code></td><td>指定保存路径和文件名</td></tr>
+<tr><td><code>-C -</code></td><td>断点续传（配合服务端 <code>Range</code> 支持）</td></tr>
+<tr><td><code>--retry 5 --retry-delay 2</code></td><td>网络抖动时自动重试 5 次</td></tr>
+</tbody></table></div>
+<h2 id="sec-3">aria2c<a class="hash" href="#sec-3" aria-label="链接到此节">#</a></h2>
+<p>适合大文件或想跑满带宽的场景：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code>aria2c -x 16 -s 16 -k 1M -c --file-allocation=none \
+  &quot;https://你的域名/github.com/owner/repo/archive/refs/heads/main.zip&quot;</code></pre></div>
+<p>更多参数解释与 <code>aria2.conf</code> 模板见 <a href="aria2c.html">aria2c 多线程加速</a>。</p>
+<h2 id="sec-4">Wget<a class="hash" href="#sec-4" aria-label="链接到此节">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code>wget -O repo.zip &quot;https://你的域名/github.com/owner/repo/archive/refs/heads/main.zip&quot;
+
+# 断点续传 + 限速 10MB/s
+wget -c --limit-rate=10M -O repo.zip &quot;https://你的域名/github.com/owner/repo/archive/refs/heads/main.zip&quot;</code></pre></div>
+<h2 id="sec-5">PowerShell<a class="hash" href="#sec-5" aria-label="链接到此节">#</a></h2>
+<p>Windows PowerShell 推荐使用 <code>curl.exe</code>（上面的命令直接可用）。如果用内置 cmdlet，请关闭进度条显示以大幅提升下载速度（否则大文件极慢）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button type="button" class="copy-code">复制</button></div><pre><code>$ProgressPreference = 'SilentlyContinue'
+Invoke-WebRequest -Uri &quot;https://你的域名/github.com/owner/repo/archive/refs/heads/main.zip&quot; -OutFile &quot;repo.zip&quot;</code></pre></div>
+<h2 id="sec-6">Python（流式下载大文件）<a class="hash" href="#sec-6" aria-label="链接到此节">#</a></h2>
+<p>不要把整个文件一次性读进内存，使用 <code>stream=True</code> 分块写入：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button type="button" class="copy-code">复制</button></div><pre><code>import requests
+
+url = &quot;https://你的域名/github.com/owner/repo/archive/refs/heads/main.zip&quot;
+with requests.get(url, stream=True, timeout=60, allow_redirects=True) as r:
+    r.raise_for_status()
+    with open(&quot;repo.zip&quot;, &quot;wb&quot;) as f:
+        for chunk in r.iter_content(chunk_size=1024 * 256):
+            if chunk:
+                f.write(chunk)
+print(&quot;下载完成&quot;)</code></pre></div>
+<h2 id="sec-7">开启了 PROXY_TOKEN 时怎么下载<a class="hash" href="#sec-7" aria-label="链接到此节">#</a></h2>
+<p>命令行工具不会帮你完成浏览器的 Cookie 跳转流程，推荐直接带请求头（详见<a href="security.html#token-auth">令牌认证</a>）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code>curl -L -H &quot;X-Proxy-Token: 你的令牌&quot; &quot;https://你的域名/github.com/owner/repo/archive/refs/heads/main.zip&quot; -o repo.zip
+
+aria2c --header=&quot;X-Proxy-Token: 你的令牌&quot; -x 16 -s 16 &quot;https://你的域名/github.com/owner/repo/archive/refs/heads/main.zip&quot;</code></pre></div>
+<p>也可以把 <code>?token=你的令牌</code> 直接拼在 URL 后面（注意 shell 里要用双引号包住整个 URL，否则 <code>&amp;</code> 会被当作后台执行符）。</p>
+      </div>
+      <nav class="prev-next" aria-label="上一篇与下一篇">
+        <a class="pn-card" href="usage.html"><div class="pn-label">← PREVIOUS</div><div class="pn-title">使用指南与 URL 格式</div></a>
+        <a class="pn-card pn-next" href="aria2c.html"><div class="pn-label">NEXT →</div><div class="pn-title">aria2c 多线程加速</div></a>
+      </nav>
+    </article>
+  <aside class="toc-rail" aria-label="本页目录">
+  <div class="toc-title">On this page · 本页目录</div>
+  <a class="toc-link" href="#sec-1">为什么本代理的下载不会“跳出”加速</a>
+<a class="toc-link" href="#sec-2">curl（Windows / macOS / Linux 通用）</a>
+<a class="toc-link" href="#sec-3">aria2c</a>
+<a class="toc-link" href="#sec-4">Wget</a>
+<a class="toc-link" href="#sec-5">PowerShell</a>
+<a class="toc-link" href="#sec-6">Python（流式下载大文件）</a>
+<a class="toc-link" href="#sec-7">开启了 PROXY_TOKEN 时怎么下载</a>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html" style="font-size:15px">
+          <img src="../assets/img/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px"><span>GitHub Proxy</span>
+        </a>
+        <p class="footer-brand-text">零依赖 Vercel GitHub 反向代理与同仓静态文档站。面向开发者的下载与浏览加速工具。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速上手</h4>
+        <a href="../docs/quick-start.html">快速开始</a>
+        <a href="../docs/deployment.html">部署指南</a>
+        <a href="../docs/usage.html">使用指南</a>
+        <a href="../docs/custom-domain.html">自定义域名</a>
+      </div>
+      <div class="footer-col">
+        <h4>进阶与运维</h4>
+        <a href="../docs/aria2c.html">aria2c 多线程</a>
+        <a href="../docs/configuration.html">配置说明</a>
+        <a href="../docs/security.html">安全与访问控制</a>
+        <a href="../docs/troubleshooting.html">故障排查</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目资源</h4>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈 Issues ↗</a>
+        <a href="../docs/changelog.html">更新日志</a>
+        <a href="../docs/license.html">许可证 MITNC-1.1</a>
       </div>
     </div>
-  </nav>
-
-  <main class="docs-page">
-    <div class="docs-grid">
-      <aside class="docs-sidebar">
-        <h4>🚀 快速上手</h4>
-        <a href="quick-start.html">快速开始</a>
-        <a href="deployment.html">部署指南</a>
-        <h4>📖 使用指南</h4>
-        <a href="usage.html">使用方式</a>
-        <a href="download.html" class="active">文件下载</a>
-        <a href="aria2c.html">aria2c 加速</a>
-        <h4>⚙️ 配置与管理</h4>
-        <a href="configuration.html">配置说明</a>
-        <a href="add-new-site.html">添加新网站</a>
-        <a href="custom-domain.html">自定义域名</a>
-        <h4>🔒 安全与限制</h4>
-        <a href="security.html">安全配置</a>
-        <a href="limits.html">配额限制</a>
-        <h4>🛠️ 故障排查</h4>
-        <a href="faq.html">常见问题</a>
-        <a href="troubleshooting.html">故障排查</a>
-        <h4>📋 其他</h4>
-        <a href="changelog.html">更新日志</a>
-        <a href="license.html">许可证</a>
-      </aside>
-
-      <article class="docs-content">
-<h1>下载指南</h1>
-      <p class="lead">本文档汇总了各种下载方式，覆盖命令行、脚本和浏览器场景。</p>
-
-      <h2 id="curl">cURL 下载</h2>
-      <p>cURL 是最常用的下载工具，几乎所有系统都预装了。</p>
-
-      <h3>下载 Archive（整个仓库）</h3>
-      <pre><code># 下载 main 分支
-curl -L "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip" -o repo.zip
-
-# 下载 master 分支
-curl -L "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/master.zip" -o repo.zip
-
-# 下载指定 tag
-curl -L "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/tags/v1.0.0.zip" -o repo-v1.zip
-
-# 下载 tar.gz 格式
-curl -L "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.tar.gz" -o repo.tar.gz</code></pre>
-
-      <h3>下载 Raw 文件</h3>
-      <pre><code># 下载单个文件
-curl "https://your-domain.vercel.app/raw.githubusercontent.com/owner/repo/main/README.md" -o README.md
-
-# 下载并跟随重定向
-curl -L "https://your-domain.vercel.app/raw.githubusercontent.com/owner/repo/main/large-file.bin" -o file.bin</code></pre>
-
-      <h3>下载 Release 附件</h3>
-      <pre><code>curl -L "https://your-domain.vercel.app/github.com/owner/repo/releases/download/v1.0.0/app-linux-amd64.zip" -o app.zip</code></pre>
-
-      <h2 id="wget">Wget 下载</h2>
-      <p>Linux 和 macOS 用户也可以使用 wget：</p>
-      <pre><code># 基本下载
-wget "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip" -O repo.zip
-
-# 断点续传
-wget -c "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip" -O repo.zip
-
-# 限速下载（500KB/s）
-wget --limit-rate=500k "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip" -O repo.zip</code></pre>
-
-      <h2 id="python">Python 下载</h2>
-      <p>使用 Python 的 requests 库下载：</p>
-      <pre><code>import requests
-
-url = "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip"
-r = requests.get(url, stream=True)
-r.raise_for_status()
-
-with open("repo.zip", "wb") as f:
-    for chunk in r.iter_content(chunk_size=8192):
-        f.write(chunk)
-
-print("下载完成！")</code></pre>
-
-      <h3>使用 urllib（无需安装第三方库）</h3>
-      <pre><code>import urllib.request
-
-url = "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip"
-urllib.request.urlretrieve(url, "repo.zip")
-print("下载完成！")</code></pre>
-
-      <h2 id="powershell">PowerShell 下载</h2>
-      <p>Windows 用户可以使用 PowerShell：</p>
-      <pre><code># PowerShell 5.1+
-Invoke-WebRequest -Uri "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip" -OutFile "repo.zip"
-
-# PowerShell 7+
-Invoke-RestMethod -Uri "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip" -OutFile "repo.zip"
-
-# 显示进度条
-$url = "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip"
-$webClient = New-Object System.Net.WebClient
-$webClient.DownloadFile($url, "repo.zip")</code></pre>
-
-      <h2 id="browser">浏览器下载</h2>
-      <p>直接在浏览器地址栏输入代理 URL 即可下载：</p>
-      <ol>
-        <li>打开浏览器，在地址栏输入：<code>https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip</code></li>
-        <li>浏览器会自动下载 zip 文件</li>
-        <li>也可以通过仓库页面右下角的绿色"⬇️ 下载源码"按钮一键下载</li>
-      </ol>
-
-      <h2 id="batch">批量下载</h2>
-      <p>下载一个仓库的所有 Release 附件：</p>
-      <pre><code># 使用 API 获取 Release 列表，然后批量下载
-# 第一步：获取所有 Release 的下载链接
-curl "https://your-domain.vercel.app/api.github.com/repos/owner/repo/releases" | jq '.[].assets[].browser_download_url'
-
-# 第二步：逐个下载（Bash 脚本）
-for url in $(curl -s "https://your-domain.vercel.app/api.github.com/repos/owner/repo/releases" | jq -r '.[].assets[].browser_download_url'); do
-  filename=$(basename "$url")
-  echo "Downloading $filename ..."
-  curl -L "$url" -o "$filename"
-done</code></pre>
-
-      <h2 id="speed">速度对比</h2>
-      <p>以下是使用代理前后的下载速度参考（实际速度取决于你的网络环境）：</p>
-      <table class="doc-table">
-        <thead>
-          <tr><th>场景</th><th>直连 GitHub</th><th>通过 Vercel 代理</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Archive 下载（小仓库 &lt; 10MB）</td><td>~200 KB/s</td><td>~2-5 MB/s</td></tr>
-          <tr><td>Archive 下载（大仓库 &gt; 100MB）</td><td>经常超时</td><td>~5-10 MB/s</td></tr>
-          <tr><td>Release 附件（50MB）</td><td>~500 KB/s</td><td>~5-10 MB/s</td></tr>
-          <tr><td>Raw 单文件</td><td>~1 MB/s</td><td>~3-8 MB/s</td></tr>
-          <tr><td>aria2c 多线程（16 线程）</td><td>~2 MB/s</td><td>~15-30 MB/s</td></tr>
-        </tbody>
-      </table>
-      <div class="admonition admonition-info"><p><strong>💡 提示：</strong>速度提升效果因地区和网络环境而异。Vercel 的边缘节点通常比直连 GitHub 有更好的路由优化。</p></div>
-
-<h2>Release 跳转与带认证下载说明</h2>
-<ul>
-  <li>GitHub Release 附件当前会先 302 跳转到 <code>release-assets.githubusercontent.com</code>，代理已自动改写该 <code>Location</code>，使用 <code>curl -L</code> 或 <code>aria2c -c</code> 即可全程走代理。</li>
-  <li>若部署者开启了 <code>PROXY_TOKEN</code>，命令行工具需携带请求头：<code>curl -L -H "X-Proxy-Token: 你的令牌" "https://你的域名/github.com/..."</code>，或 aria2c 使用 <code>aria2c --header="X-Proxy-Token: 你的令牌" -x 16 -s 16 -c "..."</code>。</li>
-</ul>
-
-      </article>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 tanle-mtr · 基于 <strong>MITNC-1.1</strong>（Source-Available, No Capture）发布。</span>
+      <span class="mono">ZERO DEPENDENCIES · VERCEL FUNCTIONS · STATIC DOCS</span>
     </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>文档</h4>
-          <a href="quick-start.html">快速开始</a>
-          <a href="usage.html">使用指南</a>
-          <a href="download.html">下载指南</a>
-          <a href="configuration.html">配置说明</a>
-        </div>
-        <div class="footer-col">
-          <h4>项目</h4>
-          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
-          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
-        </div>
-        <div class="footer-col">
-          <h4>更多</h4>
-          <a href="license.html">MITNC-1.1 License</a>
-          <a href="changelog.html">更新日志</a>
-          <a href="faq.html">常见问题</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
-      </div>
+  </div>
+</footer>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文档、命令、环境变量… 支持空格分词" autocomplete="off">
+      <button type="button" class="search-close" data-close-search aria-label="关闭搜索"><kbd>ESC</kbd></button>
     </div>
-  </footer>
-
-  <script src="../assets/js/main.js"></script>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 呼出</span></div>
+  </div>
+</div>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

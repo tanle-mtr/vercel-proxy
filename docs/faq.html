@@ -3,223 +3,220 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>常见问题 - GitHub Proxy 文档</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>常见问题（FAQ） · GitHub Proxy 文档</title>
+  <meta name="description" content="文件详情、本机网络干扰、私有仓库、git clone、令牌登录等高频问题解答。">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem('gh-proxy-theme-v2'); document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a class="nav-brand" href="../index.html">
-        <span class="nav-logo">⬇️</span>
-        <span class="nav-title">GitHub Proxy</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html" class="nav-link">首页</a>
-        <a href="quick-start.html" class="nav-link">快速开始</a>
-        <a href="usage.html" class="nav-link">使用指南</a>
-        <a href="download.html" class="nav-link">下载</a>
-        <a href="configuration.html" class="nav-link">配置</a>
-        <a href="security.html" class="nav-link">安全</a>
-        <a href="faq.html" class="nav-link active">FAQ</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
-        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<body class="body-docs" data-root="../">
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/logo.svg" alt="GitHub Proxy Logo" width="28" height="28">
+      <span>GitHub Proxy</span>
+      <span class="brand-ver">v1.2.1</span>
+    </a>
+    <nav class="top-nav" aria-label="顶部导航"><a href="../docs/quick-start.html">快速开始</a><a href="../docs/usage.html">使用指南</a><a href="../docs/download.html">下载加速</a><a href="../docs/security.html">安全配置</a><a href="../docs/faq.html" class="active">常见问题</a><a href="../docs/changelog.html">更新日志</a></nav>
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="st-label">搜索文档</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题">
+        <span class="theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+      </button>
+      <a class="icon-btn" href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
     </div>
-  </nav>
-
-  <main class="docs-page">
-    <div class="docs-grid">
-      <aside class="docs-sidebar">
-        <h4>🚀 快速上手</h4>
-        <a href="quick-start.html">快速开始</a>
-        <a href="deployment.html">部署指南</a>
-        <h4>📖 使用指南</h4>
-        <a href="usage.html">使用方式</a>
-        <a href="download.html">文件下载</a>
-        <a href="aria2c.html">aria2c 加速</a>
-        <h4>⚙️ 配置与管理</h4>
-        <a href="configuration.html">配置说明</a>
-        <a href="add-new-site.html">添加新网站</a>
-        <a href="custom-domain.html">自定义域名</a>
-        <h4>🔒 安全与限制</h4>
-        <a href="security.html">安全配置</a>
-        <a href="limits.html">配额限制</a>
-        <h4>🛠️ 故障排查</h4>
-        <a href="faq.html" class="active">常见问题</a>
-        <a href="troubleshooting.html">故障排查</a>
-        <h4>📋 其他</h4>
-        <a href="changelog.html">更新日志</a>
-        <a href="license.html">许可证</a>
-      </aside>
-
-      <article class="docs-content">
-<h1>常见问题 (FAQ)</h1>
-      <p class="lead">汇总用户最常问的问题，快速找到答案。</p>
-
-      <h2 id="q1">❓ 为什么 GitHub 网页加载不全？文件树不显示？</h2>
-<p>自 v1.2.0 起，常见的仓库主页、目录列表、文件代码详情（Blob 代码行）和 README / Markdown 预览已经可以正常通过代理加载。早期版本出现“文件列表空白 / 点击文件无反应”，主要根因有两个，现已修复：</p>
+  </div>
+</header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="文档目录"><div class="side-group">
+          <div class="side-label"><span class="side-idx">01</span>开始使用</div>
+          <a class="side-link" href="../docs/quick-start.html">快速开始</a>
+          <a class="side-link" href="../docs/deployment.html">部署指南</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">02</span>使用与下载</div>
+          <a class="side-link" href="../docs/usage.html">使用指南</a>
+          <a class="side-link" href="../docs/download.html">文件下载</a>
+          <a class="side-link" href="../docs/aria2c.html">aria2c 加速</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">03</span>配置与域名</div>
+          <a class="side-link" href="../docs/configuration.html">配置说明</a>
+          <a class="side-link" href="../docs/add-new-site.html">扩展白名单</a>
+          <a class="side-link" href="../docs/custom-domain.html">自定义域名</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">04</span>安全与配额</div>
+          <a class="side-link" href="../docs/security.html">安全配置</a>
+          <a class="side-link" href="../docs/limits.html">平台限制</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">05</span>帮助与排错</div>
+          <a class="side-link active" href="../docs/faq.html" aria-current="page">常见问题</a>
+          <a class="side-link" href="../docs/troubleshooting.html">故障排查</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label"><span class="side-idx">06</span>其他</div>
+          <a class="side-link" href="../docs/changelog.html">更新日志</a>
+          <a class="side-link" href="../docs/license.html">许可证</a>
+        </div></aside>
+  <article class="doc-main">
+      <div class="breadcrumb">
+        <a href="../index.html">首页</a><span class="sep">/</span><span>文档</span><span class="sep">/</span><span class="current">常见问题</span>
+      </div>
+      <header class="doc-header">
+        <h1 class="doc-title">常见问题（FAQ）</h1>
+        <p class="doc-desc">文件详情、本机网络干扰、私有仓库、git clone、令牌登录等高频问题解答。</p>
+        <div class="doc-meta-row">
+          <div class="doc-tags"><span class="tag tag-accent">答疑</span><span class="tag">网络科普</span><span class="tag">v1.2.1</span></div>
+          <a class="edit-link" href="https://github.com/tanle-mtr/vercel-proxy/edit/main/docs-src/pages/faq.md" target="_blank" rel="noopener">在 GitHub 编辑此页 ↗</a>
+        </div>
+      </header>
+      <div class="md-body">
+<p>这里汇总了用户最常问到的真实场景问题。如果没找到答案，可搭配<a href="troubleshooting.html">故障排查</a>一起定位。</p>
+<h2 id="file-view">反代的仓库文件详情、文件树和代码行现在能打开吗？<a class="hash" href="#file-view" aria-label="链接到此节">#</a></h2>
+<p><strong>可以。</strong> v1.2.0 起已修复了导致文件详情加载不出来的核心 bug。</p>
+<p>此前的问题出在两个叠加因素：</p>
 <ol>
-  <li><strong>HTML 处理分支未生效</strong>：上游响应头键名为小写，旧代码读取 <code>respHeaders['Content-Type']</code> 永远为空，导致链接改写和前端脚本注入从未执行。现已改为直接读取上游 <code>content-type</code>。</li>
-  <li><strong>单页应用动态请求越界</strong>：GitHub 的 React 前端会用根相对路径（如 <code>/owner/repo/tree/...</code>）或 <code>Request</code> 对象发起数据请求。现已通过提前注入的脚本统一接管 <code>fetch</code>（含字符串、<code>URL</code>、<code>Request</code>）、<code>XMLHttpRequest</code>、<code>history.pushState/replaceState</code>、链接点击和动态图片 <code>src</code>，使它们都带上 <code>/github.com</code> 前缀。</li>
+<li>旧代码读取响应头 <code>respHeaders['Content-Type']</code>（大写），而运行时返回的键名是小写 <code>content-type</code>，导致 HTML 链接改写、下载按钮和前端接管脚本<strong>从未被执行</strong>。</li>
+<li>GitHub 现代代码页是单页应用（React SPA），点击目录和文件时会通过 <code>fetch</code>（含 <code>Request</code> 对象）和 <code>history.pushState</code> 请求 <code>/owner/repo/...</code> 根相对路径。如果不改写这些请求，它们会打到代理域名的根上，返回导航页 HTML 而不是数据。</li>
 </ol>
-<p>仍然受限的场景：GitHub 极度依赖登录态的功能（个人通知、仓库设置写入、Codespaces、Copilot 等）在未登录 GitHub Cookie 的纯代理会话下不可用；重度协作与 Issue/PR 操作仍建议直接访问 <code>github.com</code>。</p>
-<h2 id="q2">❓ 下载速度慢怎么办？</h2>
-      <p><strong>答：</strong>使用 aria2c 多线程下载，速度可提升 10-50 倍：</p>
-      <pre><code>aria2c -x 16 -s 16 -c "https://your-domain.vercel.app/github.com/owner/repo/archive/refs/heads/main.zip"</code></pre>
-      <p>另外确认：</p>
-      <ul>
-        <li>你所在网络到 Vercel 边缘节点的路由是否通畅（Vercel 在国内部分地区路由不佳）</li>
-        <li>是否触发了 GitHub 的速率限制（见 <a href="limits.html">限制</a>）</li>
-        <li>Vercel 月带宽是否用完（Hobby 100GB/月）</li>
-      </ul>
-
-      <h2 id="q3">❓ 能代理私有仓库吗？</h2>
-      <p><strong>答：</strong>可以，但需要配置 GitHub Token。在 Vercel Dashboard → Settings → Environment Variables 添加：</p>
-      <table class="doc-table">
-        <thead><tr><th>变量名</th><th>值</th></tr></thead>
-        <tbody>
-          <tr><td><code>GITHUB_TOKEN</code></td><td>你的 Personal Access Token（需要 repo 权限）</td></tr>
-        </tbody>
-      </table>
-      <p>当前版本已<strong>内置自动注入</strong>，配置环境变量后重新部署即可，<strong>无需修改代码</strong>。对 <code>api.github.com</code>、<code>raw.githubusercontent.com</code>、<code>codeload.github.com</code> 的请求，若客户端未自带 <code>Authorization</code>，代理会自动附带该 Token。私有仓库的网页登录浏览仍需 GitHub 会话 Cookie。</p>
-
-      <h2 id="q4">❓ 支持 Git Clone 吗？</h2>
-      <p><strong>答：</strong>理论上支持，但实际体验取决于仓库大小：</p>
-      <ul>
-        <li>✅ 小仓库（< 50MB）：<code>git clone https://your-domain.vercel.app/github.com/owner/repo</code> 可以成功</li>
-        <li>⚠️ 大仓库（> 100MB）：可能因 Vercel 10 秒超时中断</li>
-        <li>❌ 超大仓库（> 500MB）：不建议通过代理 clone</li>
-      </ul>
-      <p>建议：clone 用原生 GitHub 地址，下载 Release/Archive 用代理。</p>
-
-      <h2 id="q5">❓ 会泄露我的 IP 吗？</h2>
-      <p><strong>答：</strong>不会。所有请求都经过 Vercel 的边缘节点，目标服务器（GitHub）看到的 IP 是 Vercel 的出口 IP，不是你的真实 IP。但要注意：</p>
-      <ul>
-        <li>如果你在请求中带了 <code>Authorization: Bearer TOKEN</code>，Token 会经过 Vercel 服务器（Vercel 不会记录，但理论上可见）</li>
-        <li>建议使用环境变量存储 Token，不要在 URL 中传递</li>
-      </ul>
-
-      <h2 id="q6">❓ 能部署到国内服务器吗？</h2>
-      <p><strong>答：</strong>可以，但需要一台有公网 IP 的服务器：</p>
-      <ul>
-        <li>将 <code>api/proxy.js</code> 改写为 Express.js 中间件</li>
-        <li>部署到阿里云/腾讯云轻量服务器</li>
-        <li>优点：国内访问快、无 Vercel 额度限制</li>
-        <li>缺点：需要自己维护服务器、HTTPS 证书</li>
-      </ul>
-
-      <h2 id="q7">❓ 和 Cloudflare Worker 比哪个好？</h2>
-      <table class="doc-table">
-        <thead><tr><th>对比项</th><th>Vercel Functions</th><th>Cloudflare Workers</th></tr></thead>
-        <tbody>
-          <tr><td>网页反代</td><td>⚠️ 部分可用</td><td>✅ 完美（边缘改写）</td></tr>
-          <tr><td>文件下载</td><td>✅ 完美</td><td>✅ 完美</td></tr>
-          <tr><td>部署难度</td><td>✅ 极简（Git 推送即部署）</td><td>⚠️ 需 Wrangler CLI</td></tr>
-          <tr><td>免费额度</td><td>100 万次/月 + 100GB</td><td>10 万次/天 + 无限带宽</td></tr>
-          <tr><td>冷启动</td><td>~100ms</td><td>~0ms（边缘执行）</td></tr>
-          <tr><td>WebSocket</td><td>❌ 不支持</td><td>✅ 支持</td></tr>
-          <tr><td>学习曲线</td><td>✅ 低</td><td>⚠️ 中</td></tr>
-        </tbody>
-      </table>
-      <p><strong>建议：</strong>下载加速选 Vercel（简单），完美网页反代选 CF Worker。</p>
-
-      <h2 id="q8">❓ 为什么大文件下载失败？</h2>
-      <p><strong>答：</strong>常见原因和解决方案：</p>
-      <table class="doc-table">
-        <thead><tr><th>原因</th><th>解决方案</th></tr></thead>
-        <tbody>
-          <tr><td>Vercel 10 秒超时（Hobby）</td><td>用 aria2c 多线程分片下载</td></tr>
-          <tr><td>文件 > 4.5MB 请求体限制</td><td>仅影响上传，下载不受影响</td></tr>
-          <tr><td>GitHub 限速（未认证 60次/小时）</td><td>配置 GITHUB_TOKEN 提升到 5000次/小时</td></tr>
-          <tr><td>Vercel 月带宽用完</td><td>升级 Pro 或等下月重置</td></tr>
-        </tbody>
-      </table>
-
-      <h2 id="q9">❓ 如何监控用量？</h2>
-      <pre><code># Vercel CLI 查看用量
-vercel inspect
-
-# 查看实时日志
-vercel logs --follow
-
-# 查看 GitHub API 剩余额度
-curl "https://your-domain.vercel.app/api.github.com/rate_limit" | jq '.'</code></pre>
-      <p>也可以在 Vercel Dashboard → Analytics 查看可视化用量图表。</p>
-
-      <h2 id="q10">❓ 可以商用吗？</h2>
-      <p><strong>答：</strong>可以。本项目采用 MITNC-1.1（No Capture）许可证，NC 指禁止数据掠夺而非 NonCommercial，正常商业场景的使用、修改与分发都是允许的（具体约束以 LICENSE 原文为准）。此外还需注意：</p>
-      <ul>
-        <li>Vercel Hobby 计划仅供个人使用，商用需升级 Pro（$20/月/人）</li>
-        <li>GitHub API 的使用需遵守 <a href="https://docs.github.com/en/site-policy/github-terms/github-acceptable-use-policies" target="_blank">GitHub Acceptable Use Policies</a></li>
-        <li>不要将代理用于下载盗版内容或恶意软件</li>
-      </ul>
-
-      <h2 id="q11">❓ 支持 WebSocket 吗？</h2>
-      <p><strong>答：</strong>不支持。Vercel Functions 目前不支持 WebSocket 连接。如果你需要代理 WebSocket（如 GitHub Codespaces），需要使用 Cloudflare Workers 或自建服务器。</p>
-
-      <h2 id="q12">❓ 如何更新代理代码？</h2>
-      <p>两种方式：</p>
-      <h3>方式一：GitHub 推送（推荐）</h3>
-      <pre><code># 修改代码后
-git add .
-git commit -m "fix: 修复 xxx 问题"
-git push origin main
-# Vercel 自动检测并重新部署</code></pre>
-
-      <h3>方式二：Vercel Dashboard 在线编辑</h3>
-      <ol>
-        <li>打开 Vercel Dashboard → 你的项目</li>
-        <li>点击左侧 <strong>Files</strong></li>
-        <li>找到 <code>api/proxy.js</code>，点击编辑</li>
-        <li>修改后点击 <strong>Save</strong>，自动部署</li>
-      </ol>
-
-      <h2 id="q13">❓ 为什么有时返回 403？</h2>
-      <p><strong>答：</strong>403 可能来自两个地方：</p>
-      <table class="doc-table">
-        <thead><tr><th>来源</th><th>原因</th><th>解决方案</th></tr></thead>
-        <tbody>
-          <tr><td>本代理</td><td>请求的域名不在白名单中</td><td>检查 URL 格式是否正确</td></tr>
-          <tr><td>GitHub</td><td>触发了 GitHub 的速率限制或 IP 封禁</td><td>配置 GITHUB_TOKEN 或等待重置</td></tr>
-          <tr><td>GitHub</td><td>请求了私有仓库但没有认证</td><td>添加 Authorization 头</td></tr>
-        </tbody>
-      </table>
-
-      <div class="admonition admonition-info"><p><strong>💡 仍有疑问？</strong>请在 <a href="https://github.com/tanle-mtr" target="_blank">GitHub Issues</a> 中提问，或查阅 <a href="troubleshooting.html">排查指南</a>。</p></div>
-      </article>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>文档</h4>
-          <a href="quick-start.html">快速开始</a>
-          <a href="usage.html">使用指南</a>
-          <a href="download.html">下载指南</a>
-          <a href="configuration.html">配置说明</a>
-        </div>
-        <div class="footer-col">
-          <h4>项目</h4>
-          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
-          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
-        </div>
-        <div class="footer-col">
-          <h4>更多</h4>
-          <a href="license.html">MITNC-1.1 License</a>
-          <a href="changelog.html">更新日志</a>
-          <a href="faq.html">常见问题</a>
-        </div>
+<p>现在的版本做了完整的 HTML 改写，并在 <code>&lt;head&gt;</code> 最前面接管了 <code>fetch</code>（字符串、<code>URL</code>、<code>Request</code>）、XHR、<code>history.pushState/replaceState</code> 和链接点击。经真实浏览器无头测试验证：</p>
+<ul>
+<li>仓库主页 README 与文件列表正常渲染；</li>
+<li>点击文件夹（如 <code>api</code>）后地址栏变为 <code>/github.com/owner/repo/tree/main/api</code>，目录内文件正常出现；</li>
+<li>点击代码文件后代码行、行号、大小与行数元信息正常显示；</li>
+<li>点击 <code>README.md</code> 能正常显示 Markdown 渲染预览。</li>
+</ul>
+<h2 id="local-network">为什么本机打不开 tanle.cc.cd 或 vercel.app，别人说能打开？<a class="hash" href="#local-network" aria-label="链接到此节">#</a></h2>
+<p>这通常是<strong>你本机或本地运营商网络的问题，而不是站点宕机</strong>。按下面顺序排查：</p>
+<h3 id="sec-1">1. WattToolkit（Steam++）本地加速拦截<a class="hash" href="#sec-1" aria-label="链接到此节">#</a></h3>
+<p>如果你电脑上开着 WattToolkit / Steam++ 并启用了 GitHub 加速：</p>
+<ul>
+<li>它可能会把 <code>github.com</code> 等域名写进系统 <code>hosts</code> 指向 <code>127.0.0.1</code>，并把 <code>*.vercel.app</code> 指向 <code>127.0.0.1</code>（本机回环），结果返回 <code>421 Misdirected Request</code>（响应头里能看到 <code>Server: WattToolkit</code>）。</li>
+<li>它的本地 HTTPS 反代（MITM）还可能往 GitHub HTML 里注入 <code>/WattToolkit_Inject/*.js</code> 脚本。如果你自己访问未代理的 GitHub，这些脚本有时还能被它接管；但在代理页面里加载到异常的第三方脚本，可能干扰代码视图显示。</li>
+</ul>
+<p><strong>建议</strong>：在 WattToolkit 里关闭对你代理域名的加速/hosts 接管，或者在浏览器<strong>无痕窗口</strong>中测试你的代理域名，不要把代理页面再交给本机加速器二次中转。</p>
+<h3 id="sec-2">2. DNS 污染或链路 SNI 干扰<a class="hash" href="#sec-2" aria-label="链接到此节">#</a></h3>
+<p>部分网络对 <code>vercel.app</code> 有 DNS 指向本地（127.0.0.1）或丢包，个别链路在 TLS 握手阶段针对特定 SNI 直接重置 TCP 连接。</p>
+<p>验证方法很简单：</p>
+<ul>
+<li><strong>换手机流量（4G/5G）</strong>打开 <code>https://你的域名/</code>，能开就说明是宽带/本地软件问题。</li>
+<li>使用仓库自带的海外冒烟测试工作流（<a href="troubleshooting.html#smoke-test">点这里看怎么用</a>），从美国服务器访问你的域名。</li>
+</ul>
+<h2 id="private-repo">能代理私有仓库吗？<a class="hash" href="#private-repo" aria-label="链接到此节">#</a></h2>
+<p>分场景：</p>
+<ul>
+<li><strong>下载私有仓库源码 zip / 附件 / Raw 文件 / 调私有仓库 API</strong>：<strong>支持</strong>。在请求头里带 <code>Authorization: Bearer &lt;你的GitHub Token&gt;</code>（代理会原样透传给 GitHub，且不会被环境变量 <code>GITHUB_TOKEN</code> 覆盖），或者部署者配置了 <code>GITHUB_TOKEN</code>。</li>
+<li><strong>用浏览器像正常 GitHub 一样登录账号、看私有仓库网页</strong>：<strong>不建议，也不保证</strong>。因为 GitHub 登录会话 Cookie 绑定在 <code>github.com</code> 域名下，通过前缀代理中转登录存在 CSRF、跨域 Cookie 与跳转链问题。私有仓库请用 <code>curl</code>、API 或命令行工具带 Token 下载。</li>
+</ul>
+<p>示例（使用 <code>api.github.com</code> 的 zipball 接口下载私有仓库分支，最稳定）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code>curl -L -H &quot;Authorization: Bearer ghp_你的令牌&quot; \
+  -H &quot;Accept: application/vnd.github+json&quot; \
+  &quot;https://你的域名/api.github.com/repos/OWNER/REPO/zipball/main&quot; -o private-repo.zip</code></pre></div>
+<div class="alert alert-danger"><div class="alert-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>给私有仓库配置公共代理时的安全红线</span></div><div class="alert-body"><p>如果你在公共可访问的 Vercel 代理上配置了带私有仓库权限的 <code>GITHUB_TOKEN</code> 环境变量，<strong>务必同时开启 <code>PROXY_TOKEN</code> 或限制 Vercel Deployment Protection</strong>！否则任何人都能通过你的代理使用你的 Token 下载私有仓库，造成严重泄露。</p></div></div>
+<h2 id="git-clone">能通过代理 git clone 或 git push 吗？<a class="hash" href="#git-clone" aria-label="链接到此节">#</a></h2>
+<ul>
+<li><strong><code>git clone</code>（拉取小中型公开仓库）</strong>：可以试。格式为：</li>
+</ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-code">复制</button></div><pre><code>  git clone https://你的域名/github.com/owner/repo.git</code></pre></div>
+<p>Git 的 smart HTTP 请求（<code>info/refs</code>、<code>git-upload-pack</code>）返回的不是 HTML，会走流式透传通道。但<strong>超过几十 MB 的大仓库</strong>可能撞上函数执行时间或带宽瓶颈而中断。</p>
+<ul>
+<li><strong><code>git push</code>（推送）</strong>：<strong>不建议</strong>。Vercel 对函数请求体有 <strong>约 4.5MB</strong> 的硬上限，而且推送鉴权、LFS 大文件等链路复杂，容易失败。推送代码请直连 GitHub 或使用其他大容量专线方式。</li>
+<li><strong>Git LFS 与 submodule</strong>：<code>.gitmodules</code> 里写的 <code>https://github.com/...</code> 绝对地址在 clone 时仍会让子模块直连 GitHub 原站，不会自动改写成代理地址。</li>
+</ul>
+<h2 id="api-403">API 返回 403 是不是代理坏了？<a class="hash" href="#api-403" aria-label="链接到此节">#</a></h2>
+<p>大概率不是代理坏了，而是 <strong>GitHub API 未认证限流</strong>：</p>
+<ul>
+<li>不带 Token 的 GitHub REST API 每个来源 IP 每小时只有 <strong>60 次</strong>额度。</li>
+<li>你的请求是从 Vercel 函数出口 IP 发出的，<strong>所有访问你这个代理的用户共享这些出口 IP 的配额</strong>。被别人用掉后，剩余额度就变成 <code>0</code>，GitHub 返回 <code>403</code>（消息含 <code>API rate limit exceeded</code>）。</li>
+<li><strong>解决办法</strong>：调用 <code>/api.github.com</code> 时带上你自己的 GitHub Token（<code>-H &quot;Authorization: Bearer ghp_...&quot;</code>），或者让部署者配置 <code>GITHUB_TOKEN</code> 环境变量。详见<a href="limits.html">平台限制</a>。</li>
+</ul>
+<h2 id="sec-3">支持 Gist 和图片加速吗？<a class="hash" href="#sec-3" aria-label="链接到此节">#</a></h2>
+<p>支持。白名单里已经包含 <code>gist.github.com</code>、<code>gist.githubusercontent.com</code>、<code>camo.githubusercontent.com</code>、<code>avatars.githubusercontent.com</code>、<code>user-images.githubusercontent.com</code> 等。</p>
+<p>浏览仓库页面时，HTML 里的头像和图片链接会被改写为代理路径；前端动态加载出来的图片也会由页面内的 <code>MutationObserver</code> 自动改写 <code>src</code>，因此即使本机直连 GitHub 图床很慢，经过代理的图片通常也能加载出来。</p>
+<h2 id="sec-4">支持 WebSocket 吗？<a class="hash" href="#sec-4" aria-label="链接到此节">#</a></h2>
+<p>不支持。代理只转发标准 HTTP 请求，未处理协议升级（<code>Upgrade</code> 头会被移除）。GitHub 的文件浏览、下载、REST API 都不依赖 WebSocket。</p>
+<h2 id="sec-5">如何查看我的 Vercel 用量和函数日志？<a class="hash" href="#sec-5" aria-label="链接到此节">#</a></h2>
+<ol>
+<li><strong>用量</strong>：Vercel Dashboard → 选择团队/个人空间 → <strong>Usage</strong> 标签页，可以查看带宽、函数调用次数与执行时长消耗曲线。</li>
+<li><strong>日志</strong>：进入项目 → <strong>Deployments</strong> → 点对应部署 → <strong>Functions</strong> / <strong>Logs</strong>，搜索 <code>Proxy Error</code> 可以看到上游请求失败的具体报错信息（如超时）。</li>
+</ol>
       </div>
-      <div class="footer-bottom">
-        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
+      <nav class="prev-next" aria-label="上一篇与下一篇">
+        <a class="pn-card" href="limits.html"><div class="pn-label">← PREVIOUS</div><div class="pn-title">平台限制与配额</div></a>
+        <a class="pn-card pn-next" href="troubleshooting.html"><div class="pn-label">NEXT →</div><div class="pn-title">故障排查</div></a>
+      </nav>
+    </article>
+  <aside class="toc-rail" aria-label="本页目录">
+  <div class="toc-title">On this page · 本页目录</div>
+  <a class="toc-link" href="#file-view">反代的仓库文件详情、文件树和代码行现在能打开吗？</a>
+<a class="toc-link" href="#local-network">为什么本机打不开 tanle.cc.cd 或 vercel.app，别人说能打开？</a>
+<a class="toc-link toc-h3" href="#sec-1">1. WattToolkit（Steam++）本地加速拦截</a>
+<a class="toc-link toc-h3" href="#sec-2">2. DNS 污染或链路 SNI 干扰</a>
+<a class="toc-link" href="#private-repo">能代理私有仓库吗？</a>
+<a class="toc-link" href="#git-clone">能通过代理 git clone 或 git push 吗？</a>
+<a class="toc-link" href="#api-403">API 返回 403 是不是代理坏了？</a>
+<a class="toc-link" href="#sec-3">支持 Gist 和图片加速吗？</a>
+<a class="toc-link" href="#sec-4">支持 WebSocket 吗？</a>
+<a class="toc-link" href="#sec-5">如何查看我的 Vercel 用量和函数日志？</a>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="../index.html" style="font-size:15px">
+          <img src="../assets/img/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px"><span>GitHub Proxy</span>
+        </a>
+        <p class="footer-brand-text">零依赖 Vercel GitHub 反向代理与同仓静态文档站。面向开发者的下载与浏览加速工具。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速上手</h4>
+        <a href="../docs/quick-start.html">快速开始</a>
+        <a href="../docs/deployment.html">部署指南</a>
+        <a href="../docs/usage.html">使用指南</a>
+        <a href="../docs/custom-domain.html">自定义域名</a>
+      </div>
+      <div class="footer-col">
+        <h4>进阶与运维</h4>
+        <a href="../docs/aria2c.html">aria2c 多线程</a>
+        <a href="../docs/configuration.html">配置说明</a>
+        <a href="../docs/security.html">安全与访问控制</a>
+        <a href="../docs/troubleshooting.html">故障排查</a>
+      </div>
+      <div class="footer-col">
+        <h4>项目资源</h4>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈 Issues ↗</a>
+        <a href="../docs/changelog.html">更新日志</a>
+        <a href="../docs/license.html">许可证 MITNC-1.1</a>
       </div>
     </div>
-  </footer>
-
-  <script src="../assets/js/main.js"></script>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 tanle-mtr · 基于 <strong>MITNC-1.1</strong>（Source-Available, No Capture）发布。</span>
+      <span class="mono">ZERO DEPENDENCIES · VERCEL FUNCTIONS · STATIC DOCS</span>
+    </div>
+  </div>
+</footer>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文档、命令、环境变量… 支持空格分词" autocomplete="off">
+      <button type="button" class="search-close" data-close-search aria-label="关闭搜索"><kbd>ESC</kbd></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 呼出</span></div>
+  </div>
+</div>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>
