@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>快速开始 - GitHub Proxy</title>
+  <title>快速开始 - GitHub Proxy 文档</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
@@ -18,9 +18,11 @@
         <a href="../index.html" class="nav-link">首页</a>
         <a href="quick-start.html" class="nav-link active">快速开始</a>
         <a href="usage.html" class="nav-link">使用指南</a>
-        <a href="deployment.html" class="nav-link">部署</a>
+        <a href="download.html" class="nav-link">下载</a>
+        <a href="configuration.html" class="nav-link">配置</a>
+        <a href="security.html" class="nav-link">安全</a>
         <a href="faq.html" class="nav-link">FAQ</a>
-        <button class="theme-toggle" id="themeToggle">🌙</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
         <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -28,7 +30,6 @@
 
   <main class="docs-page">
     <div class="docs-grid">
-      <!-- 侧边栏 -->
       <aside class="docs-sidebar">
         <h4>🚀 快速上手</h4>
         <a href="quick-start.html" class="active">快速开始</a>
@@ -52,9 +53,8 @@
         <a href="license.html">许可证</a>
       </aside>
 
-      <!-- 主内容 -->
       <article class="docs-content">
-        <h1>🚀 快速开始</h1>
+<h1>🚀 快速开始</h1>
         <p>只需 3 步，5 分钟内把 GitHub Proxy 部署到 Vercel，立刻享受高速下载。</p>
 
         <h2>前置要求</h2>
@@ -88,11 +88,11 @@ cd vercel-proxy</code></pre>
         <h2>第三步：开始使用</h2>
         <p>部署完成后，直接在浏览器访问：</p>
         <pre><code>https://你的域名.vercel.app/github.com/vercel/next.js</code></pre>
-        <p>你会看到 GitHub 仓库页面，右下角有一个绿色的 <strong>"⬇️ 下载源码"</strong> 按钮。</p>
+        <p>你会看到 GitHub 仓库页面，右下角有蓝色 <strong>"⬇️ 下载源码"</strong> 按钮；点击目录和文件也能正常加载文件列表与代码详情。另外，访问 <code>https://你的域名/</code> 会打开统一首页（上方可直接输入 <code>owner/repo</code> 或 GitHub 链接打开仓库，下方是文档导航）。</p>
 
         <h2>验证部署</h2>
         <p>在终端运行以下命令，确认一切正常：</p>
-        <pre><code># 导航页（应返回 200）
+        <pre><code># 首页（静态文档 + 快速输入框，应返回 200）
 curl "https://你的域名.vercel.app/"
 
 # 仓库页面（应返回 200）
@@ -124,23 +124,24 @@ curl -L "https://你的域名.vercel.app/github.com/vercel/next.js/archive/refs/
           <h4>文档</h4>
           <a href="quick-start.html">快速开始</a>
           <a href="usage.html">使用指南</a>
-          <a href="deployment.html">部署指南</a>
+          <a href="download.html">下载指南</a>
           <a href="configuration.html">配置说明</a>
         </div>
         <div class="footer-col">
           <h4>项目</h4>
           <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
           <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
+          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
         </div>
         <div class="footer-col">
           <h4>更多</h4>
-          <a href="license.html">MIT License</a>
+          <a href="license.html">MITNC-1.1 License</a>
           <a href="changelog.html">更新日志</a>
           <a href="faq.html">常见问题</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>Copyright © 2026 GitHub Proxy. 基于 MIT 许可证开源。</p>
+        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
       </div>
     </div>
   </footer>

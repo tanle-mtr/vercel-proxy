@@ -1,0 +1,63 @@
+name: Production Smoke Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: '要测试的站点根地址'
+        required: true
+        default: 'https://tanle.cc.cd'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run proxy and docs smoke checks
+        env:
+          BASE: ${{ github.event.inputs.base_url || 'https://tanle.cc.cd' }}
+        run: |
+          set -e
+          echo "Testing against $BASE"
+
+          echo "== 1. 首页与文档页 =="
+          for p in "/" "/docs/quick-start.html" "/docs/faq.html" "/docs/license.html" "/assets/css/style.css"; do
+            code=$(curl -sS -o body.html -w "%{http_code}" --max-time 25 "$BASE$p")
+            echo "$p -> HTTP $code"
+            test "$code" = "200"
+          done
+          curl -sS --max-time 25 "$BASE/docs/faq.html" | grep -q "常见问题"
+
+          echo "== 2. 仓库主页 HTML 改写与下载按钮 =="
+          curl -sS --max-time 25 "$BASE/github.com/tanle-mtr/vercel-proxy" -o repo.html
+          grep -q 'id="gh-proxy-dl-btn" href="/github.com/tanle-mtr/vercel-proxy/archive/refs/heads/main.zip"' repo.html
+          grep -q '__ghProxyReady' repo.html
+          grep -q 'src="/github.githubassets.com/assets/' repo.html
+          echo "仓库页按钮、注入脚本与资源前缀改写均正常"
+
+          echo "== 3. API 与 Raw =="
+          code=$(curl -sS -o api.json -w "%{http_code}" --max-time 25 "$BASE/api.github.com/repos/tanle-mtr/vercel-proxy")
+          test "$code" = "200"
+          grep -q '"full_name": "tanle-mtr/vercel-proxy"' api.json
+          code=$(curl -sS -o raw.json -w "%{http_code}" --max-time 25 "$BASE/raw.githubusercontent.com/tanle-mtr/vercel-proxy/main/package.json")
+          test "$code" = "200"
+          echo "API 与 Raw 均正常"
+
+          echo "== 4. Archive 全链路下载 =="
+          loc=$(curl -sS -I --max-time 25 "$BASE/github.com/tanle-mtr/vercel-proxy/archive/refs/heads/main.zip" | tr -d '\r' | awk 'tolower($1)=="location:" {print $2}')
+          echo "Archive Location: $loc"
+          case "$loc" in /codeload.github.com/*) ;; *) echo "Unexpected Archive Location: $loc"; exit 1;; esac
+          code=$(curl -sS -o arch.zip -w "%{http_code}" --max-time 40 "$BASE$loc")
+          test "$code" = "200"
+          python3 -c "import zipfile; z=zipfile.ZipFile('arch.zip'); print('zip entries:', len(z.namelist()))"
+
+          echo "== 5. Release 附件跳转不跳出代理 =="
+          loc=$(curl -sS -I --max-time 25 "$BASE/github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt" | tr -d '\r' | awk 'tolower($1)=="location:" {print $2}')
+          echo "Release Location: ${loc:0:120}..."
+          case "$loc" in /release-assets.githubusercontent.com/*) ;; *) echo "Release Location escaped proxy: $loc"; exit 1;; esac
+          code=$(curl -sS -o checksums.txt -w "%{http_code}" --max-time 40 "$BASE$loc")
+          test "$code" = "200"
+          grep -q "windows_amd64.zip" checksums.txt
+          echo "Release 附件已通过代理成功下载"
+
+          echo "ALL SMOKE CHECKS PASSED ✅"

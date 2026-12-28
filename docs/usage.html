@@ -3,72 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>使用方式 - GitHub 代理文档</title>
+  <title>使用方式 - GitHub Proxy 文档</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="../index.html" class="nav-brand">
-        <span class="brand-icon">⬇️</span>
-        <span class="brand-text">GitHub 代理</span>
+      <a class="nav-brand" href="../index.html">
+        <span class="nav-logo">⬇️</span>
+        <span class="nav-title">GitHub Proxy</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="切换菜单">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="../index.html">首页</a></li>
-        <li><a href="quick-start.html">快速开�?/a></li>
-        <li><a href="deployment.html">部署</a></li>
-        <li><a href="usage.html" class="active">使用方式</a></li>
-        <li><a href="download.html">下载</a></li>
-        <li><a href="aria2c.html">aria2c</a></li>
-        <li><a href="configuration.html">配置</a></li>
-        <li><a href="add-new-site.html">扩展</a></li>
-        <li><a href="custom-domain.html">域名</a></li>
-        <li><a href="security.html">安全</a></li>
-        <li><a href="limits.html">限制</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="troubleshooting.html">排查</a></li>
-        <li><a href="changelog.html">更新</a></li>
-        <li><a href="license.html">许可�?/a></li>
-      </ul>
-      <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
-        <span class="theme-icon">🌙</span>
-      </button>
+      <div class="nav-links">
+        <a href="../index.html" class="nav-link">首页</a>
+        <a href="quick-start.html" class="nav-link">快速开始</a>
+        <a href="usage.html" class="nav-link active">使用指南</a>
+        <a href="download.html" class="nav-link">下载</a>
+        <a href="configuration.html" class="nav-link">配置</a>
+        <a href="security.html" class="nav-link">安全</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </nav>
 
-  <div class="docs-grid">
-    <aside class="docs-sidebar">
-      <h4>使用方式</h4>
-        <li><a href="#url-format" class="">URL 格式</a></li>
-        <li><a href="#repo-browse" class="">仓库浏览</a></li>
-        <li><a href="#download-archive" class="">Archive 下载</a></li>
-        <li><a href="#download-release" class="">Release 下载</a></li>
-        <li><a href="#raw-files" class="">Raw 文件</a></li>
-        <li><a href="#api-access" class="">API 访问</a></li>
-        <li><a href="#git-integration" class="">Git 集成</a></li>
-        <li><a href="#download-button" class="">下载按钮</a></li>
-      </ul>
-    </aside>
+  <main class="docs-page">
+    <div class="docs-grid">
+      <aside class="docs-sidebar">
+        <h4>🚀 快速上手</h4>
+        <a href="quick-start.html">快速开始</a>
+        <a href="deployment.html">部署指南</a>
+        <h4>📖 使用指南</h4>
+        <a href="usage.html" class="active">使用方式</a>
+        <a href="download.html">文件下载</a>
+        <a href="aria2c.html">aria2c 加速</a>
+        <h4>⚙️ 配置与管理</h4>
+        <a href="configuration.html">配置说明</a>
+        <a href="add-new-site.html">添加新网站</a>
+        <a href="custom-domain.html">自定义域名</a>
+        <h4>🔒 安全与限制</h4>
+        <a href="security.html">安全配置</a>
+        <a href="limits.html">配额限制</a>
+        <h4>🛠️ 故障排查</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="troubleshooting.html">故障排查</a>
+        <h4>📋 其他</h4>
+        <a href="changelog.html">更新日志</a>
+        <a href="license.html">许可证</a>
+      </aside>
 
-    <main class="docs-content">
-      <h1>使用方式</h1>
-      <p class="lead">GitHub 代理支持多种使用场景，本文档详细介绍每种场景�?URL 格式和示例�?/p>
+      <article class="docs-content">
+<h1>使用方式</h1>
+      <p class="lead">GitHub 代理支持多种使用场景，本文档详细介绍每种场景的 URL 格式和示例。</p>
 
       <h2 id="url-format">URL 格式</h2>
       <p>所有请求都遵循同一个模式：</p>
-      <div class="code-block">
-        <code>https://你的域名/<strong>目标域名</strong>/<strong>路径</strong></code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
-      <p>其中 <code>目标域名</code> 是白名单内的 GitHub 域名�?code>路径</code> 是该域名下的实际路径�?/p>
+      <pre><code>https://你的域名/<strong>目标域名</strong>/<strong>路径</strong></code></pre>
+      <p>其中 <code>目标域名</code> 是白名单内的 GitHub 域名，<code>路径</code> 是该域名下的实际路径。</p>
 
       <table class="doc-table">
         <thead>
-          <tr><th>目标域名</th><th>用�?/th><th>示例</th></tr>
+          <tr><th>目标域名</th><th>用途</th><th>示例</th></tr>
         </thead>
         <tbody>
           <tr><td><code>github.com</code></td><td>仓库页面、Release、Archive、Gist</td><td><code>/github.com/vercel/next.js</code></td></tr>
@@ -77,125 +73,130 @@
           <tr><td><code>codeload.github.com</code></td><td>Archive 打包下载</td><td><code>/codeload.github.com/owner/repo/zip/main</code></td></tr>
           <tr><td><code>objects.githubusercontent.com</code></td><td>Release 附件对象存储</td><td><code>/objects.githubusercontent.com/...</code></td></tr>
           <tr><td><code>avatars.githubusercontent.com</code></td><td>用户头像</td><td><code>/avatars.githubusercontent.com/...</code></td></tr>
-          <tr><td><code>camo.githubusercontent.com</code></td><td>图片缩略图（Camo 代理�?/td><td><code>/camo.githubusercontent.com/...</code></td></tr>
-          <tr><td><code>gist.github.com</code></td><td>Gist 页面�?Raw 文件</td><td><code>/gist.github.com/owner/abc123</code></td></tr>
-          <tr><td><code>github.githubassets.com</code></td><td>GitHub 静态资源（CSS/JS�?/td><td><code>/github.githubassets.com/...</code></td></tr>
+          <tr><td><code>camo.githubusercontent.com</code></td><td>图片缩略图（Camo 代理）</td><td><code>/camo.githubusercontent.com/...</code></td></tr>
+          <tr><td><code>gist.github.com</code></td><td>Gist 页面与 Raw 文件</td><td><code>/gist.github.com/owner/abc123</code></td></tr>
+          <tr><td><code>github.githubassets.com</code></td><td>GitHub 静态资源（CSS/JS）</td><td><code>/github.githubassets.com/...</code></td></tr>
           <tr><td><code>user-images.githubusercontent.com</code></td><td>用户上传图片（README 等）</td><td><code>/user-images.githubusercontent.com/...</code></td></tr>
           <tr><td><code>private-user-images.githubusercontent.com</code></td><td>私有用户图片</td><td><code>/private-user-images.githubusercontent.com/...</code></td></tr>
         </tbody>
       </table>
 
       <h2 id="repo-browse">仓库浏览</h2>
-      <p>在浏览器中直接访�?GitHub 仓库�?/p>
-      <div class="code-block">
-        <code>https://你的域名/github.com/<strong>owner</strong>/<strong>repo</strong></code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
-      <p>示例�?/p>
+      <p>在浏览器中直接访问 GitHub 仓库：</p>
+      <pre><code>https://你的域名/github.com/<strong>owner</strong>/<strong>repo</strong></code></pre>
+      <p>示例：</p>
       <ul>
         <li><code>https://your-domain.vercel.app/github.com/vercel/next.js</code></li>
         <li><code>https://your-domain.vercel.app/github.com/torvalds/linux</code></li>
         <li><code>https://your-domain.vercel.app/github.com/microsoft/vscode</code></li>
       </ul>
-      <div class="tip-box">
-        <strong>💡 提示�?/strong>页面右下角会自动出现绿色"⬇️ 下载源码"按钮，点击即可下载当前分支的 zip 压缩包�?      </div>
+      <div class="admonition admonition-info"><p><strong>💡 提示：</strong>页面右下角会自动出现绿色"⬇️ 下载源码"按钮，点击即可下载当前分支的 zip 压缩包。</p></div>
 
       <h2 id="download-archive">Archive 下载</h2>
-      <p>下载整个仓库的源码压缩包�?/p>
-      <div class="code-block">
-        <code>https://你的域名/github.com/<strong>owner</strong>/<strong>repo</strong>/archive/refs/heads/<strong>branch</strong>.zip</code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
-      <p>示例�?/p>
-      <div class="code-block">
-        <code># 下载 main 分支
+      <p>下载整个仓库的源码压缩包：</p>
+      <pre><code>https://你的域名/github.com/<strong>owner</strong>/<strong>repo</strong>/archive/refs/heads/<strong>branch</strong>.zip</code></pre>
+      <p>示例：</p>
+      <pre><code># 下载 main 分支
 curl -L "https://your-domain.vercel.app/github.com/vercel/next.js/archive/refs/heads/main.zip" -o nextjs.zip
 
 # 下载 master 分支
 curl -L "https://your-domain.vercel.app/github.com/torvalds/linux/archive/refs/heads/master.zip" -o linux.zip
 
 # 下载指定 tag
-curl -L "https://your-domain.vercel.app/github.com/vercel/next.js/archive/refs/tags/v14.0.0.zip" -o nextjs-v14.zip</code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
+curl -L "https://your-domain.vercel.app/github.com/vercel/next.js/archive/refs/tags/v14.0.0.zip" -o nextjs-v14.zip</code></pre>
 
       <h2 id="download-release">Release 下载</h2>
-      <p>下载 GitHub Release 中发布的附件�?/p>
-      <div class="code-block">
-        <code>https://你的域名/github.com/<strong>owner</strong>/<strong>repo</strong>/releases/download/<strong>tag</strong>/<strong>filename</strong></code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
-      <p>示例�?/p>
-      <div class="code-block">
-        <code># 下载 Release 附件
-curl -L "https://your-domain.vercel.app/github.com/owner/repo/releases/download/v1.0.0/app-linux-amd64.zip" -o app.zip</code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
+      <p>下载 GitHub Release 中发布的附件：</p>
+      <pre><code>https://你的域名/github.com/<strong>owner</strong>/<strong>repo</strong>/releases/download/<strong>tag</strong>/<strong>filename</strong></code></pre>
+      <p>示例：</p>
+      <pre><code># 下载 Release 附件
+curl -L "https://your-domain.vercel.app/github.com/owner/repo/releases/download/v1.0.0/app-linux-amd64.zip" -o app.zip</code></pre>
 
       <h2 id="raw-files">Raw 文件</h2>
       <p>直接获取单个文件的原始内容：</p>
-      <div class="code-block">
-        <code>https://你的域名/raw.githubusercontent.com/<strong>owner</strong>/<strong>repo</strong>/<strong>branch</strong>/<strong>path/to/file</strong></code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
-      <p>示例�?/p>
-      <div class="code-block">
-        <code># 获取 package.json
+      <pre><code>https://你的域名/raw.githubusercontent.com/<strong>owner</strong>/<strong>repo</strong>/<strong>branch</strong>/<strong>path/to/file</strong></code></pre>
+      <p>示例：</p>
+      <pre><code># 获取 package.json
 curl "https://your-domain.vercel.app/raw.githubusercontent.com/vercel/next.js/canary/package.json"
 
 # 获取 README
-curl "https://your-domain.vercel.app/raw.githubusercontent.com/vercel/next.js/canary/README.md"</code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
+curl "https://your-domain.vercel.app/raw.githubusercontent.com/vercel/next.js/canary/README.md"</code></pre>
 
       <h2 id="api-access">API 访问</h2>
-      <p>通过代理访问 GitHub REST API�?/p>
-      <div class="code-block">
-        <code># 获取仓库信息
+      <p>通过代理访问 GitHub REST API：</p>
+      <pre><code># 获取仓库信息
 curl "https://your-domain.vercel.app/api.github.com/repos/vercel/next.js"
 
-# 获取文件�?curl "https://your-domain.vercel.app/api.github.com/repos/vercel/next.js/contents/"
+# 获取文件树
+curl "https://your-domain.vercel.app/api.github.com/repos/vercel/next.js/contents/"
 
 # 获取 Issues
-curl "https://your-domain.vercel.app/api.github.com/repos/vercel/next.js/issues?state=open"</code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
+curl "https://your-domain.vercel.app/api.github.com/repos/vercel/next.js/issues?state=open"</code></pre>
 
       <h2 id="git-integration">Git 集成</h2>
       <p>你可以把代理域名当作 GitHub 的镜像来用：</p>
-      <div class="code-block">
-        <code># Clone 仓库
+      <pre><code># Clone 仓库
 git clone https://your-domain.vercel.app/github.com/vercel/next.js
 
-# 添加为远程仓�?git remote add proxy https://your-domain.vercel.app/github.com/owner/repo
+# 添加为远程仓库
+git remote add proxy https://your-domain.vercel.app/github.com/owner/repo
 
 # 拉取指定分支
-git fetch proxy main</code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
+git fetch proxy main</code></pre>
       <div class="warn-box">
-        <strong>⚠️ 注意�?/strong>Git 操作（clone/push/fetch）的可用性取决于 Vercel 的请求体大小限制（约 4.5MB）。大仓库建议使用 GitHub 原生地址�?      </div>
+        <strong>⚠️ 注意：</strong>Git 操作（clone/push/fetch）的可用性取决于 Vercel 的请求体大小限制（约 4.5MB）。大仓库建议使用 GitHub 原生地址。
+      </div>
 
       <h2 id="download-button">下载按钮</h2>
       <p>当你通过浏览器访问仓库页面时（如 <code>/github.com/owner/repo</code>），页面右下角会自动出现一个绿色按钮：</p>
-      <div class="code-block">
-        <code>⬇️ 下载源码 (main.zip)</code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
+      <pre><code>⬇️ 下载源码 (main.zip)</code></pre>
       <p>按钮特性：</p>
       <ul>
-        <li>固定在右下角�?code>position: fixed</code>），滚动页面不消�?/li>
-        <li>自动识别当前分支名（默认 <code>main</code>，支�?<code>master</code> 等）</li>
-        <li>点击直接下载当前分支�?zip 压缩�?/li>
-        <li>层级最高（<code>z-index: 99999</code>），不会被页面元素遮�?/li>
+        <li>固定在右下角（<code>position: fixed</code>），滚动页面不消失</li>
+        <li>自动识别当前分支名（默认 <code>main</code>，支持 <code>master</code> 等）</li>
+        <li>点击直接下载当前分支的 zip 压缩包</li>
+        <li>层级最高（<code>z-index: 99999</code>），不会被页面元素遮挡</li>
       </ul>
-    </main>
-  </div>
+
+<h2>补充：Release 对象存储、Gist Raw 与快捷跳转</h2>
+<ul>
+  <li><code>/release-assets.githubusercontent.com/...</code>：GitHub Release 附件 302 跳转的实际存储域名，已在白名单内，Release 下载会自动跟随走代理，无需手动拼接。</li>
+  <li><code>/gist.githubusercontent.com/...</code>：Gist Raw 文件直链代理。</li>
+  <li><code>/go/owner/repo</code>：快捷跳转地址（如 <code>/go/tanle-mtr/vercel-proxy</code>），会 302 跳转到 <code>/github.com/owner/repo</code>，比 iframe 更稳定。</li>
+</ul>
+<h2>未匹配路径的行为</h2>
+<p>如果访问路径的首段域名不在 <code>HOSTS</code> 白名单中（且不是存在的静态文件），代理会返回内置的导航/快速打开页面（HTTP 200），不会报 500 错误。</p>
+
+      </article>
+    </div>
+  </main>
 
   <footer class="footer">
-    <div class="footer-container">
-      <p>© 2026 tanle-mtr · Licensed under <a href="license.html">MIT License</a></p>
-      <p><a href="https://github.com/tanle-mtr" target="_blank" rel="noopener">GitHub</a> · <a href="faq.html">FAQ</a> · <a href="troubleshooting.html">排查指南</a></p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>文档</h4>
+          <a href="quick-start.html">快速开始</a>
+          <a href="usage.html">使用指南</a>
+          <a href="download.html">下载指南</a>
+          <a href="configuration.html">配置说明</a>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
+          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
+        </div>
+        <div class="footer-col">
+          <h4>更多</h4>
+          <a href="license.html">MITNC-1.1 License</a>
+          <a href="changelog.html">更新日志</a>
+          <a href="faq.html">常见问题</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
+      </div>
     </div>
   </footer>
 

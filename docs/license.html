@@ -3,148 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>许可证 - GitHub 代理文档</title>
+  <title>许可证 - GitHub Proxy 文档</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="../index.html" class="nav-brand">
-        <span class="brand-icon">⬇️</span>
-        <span class="brand-text">GitHub 代理</span>
+      <a class="nav-brand" href="../index.html">
+        <span class="nav-logo">⬇️</span>
+        <span class="nav-title">GitHub Proxy</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="切换菜单">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="../index.html">首页</a></li>
-        <li><a href="quick-start.html">快速开始</a></li>
-        <li><a href="deployment.html">部署</a></li>
-        <li><a href="usage.html">使用方式</a></li>
-        <li><a href="download.html">下载</a></li>
-        <li><a href="configuration.html">配置</a></li>
-        <li><a href="security.html">安全</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="license.html" class="active">许可证</a></li>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
-          <span class="theme-icon">🌙</span>
-        </button>
-      </ul>
+      <div class="nav-links">
+        <a href="../index.html" class="nav-link">首页</a>
+        <a href="quick-start.html" class="nav-link">快速开始</a>
+        <a href="usage.html" class="nav-link">使用指南</a>
+        <a href="download.html" class="nav-link">下载</a>
+        <a href="configuration.html" class="nav-link">配置</a>
+        <a href="security.html" class="nav-link">安全</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌙</button>
+        <a href="https://github.com/tanle-mtr/vercel-proxy" class="nav-link nav-github" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </nav>
 
-  <div class="docs-grid">
-    <aside class="docs-sidebar">
-      <h4>📜 许可证</h4>
-      <a href="#mit" class="active">MIT License</a>
-      <a href="#permissions">你可以做什么</a>
-      <a href="#conditions">你需要遵守什么</a>
-      <a href="#limitations">没有保障</a>
-      <a href="#apply">如何应用到你的项目</a>
-    </aside>
+  <main class="docs-page">
+    <div class="docs-grid">
+      <aside class="docs-sidebar">
+        <h4>🚀 快速上手</h4>
+        <a href="quick-start.html">快速开始</a>
+        <a href="deployment.html">部署指南</a>
+        <h4>📖 使用指南</h4>
+        <a href="usage.html">使用方式</a>
+        <a href="download.html">文件下载</a>
+        <a href="aria2c.html">aria2c 加速</a>
+        <h4>⚙️ 配置与管理</h4>
+        <a href="configuration.html">配置说明</a>
+        <a href="add-new-site.html">添加新网站</a>
+        <a href="custom-domain.html">自定义域名</a>
+        <h4>🔒 安全与限制</h4>
+        <a href="security.html">安全配置</a>
+        <a href="limits.html">配额限制</a>
+        <h4>🛠️ 故障排查</h4>
+        <a href="faq.html">常见问题</a>
+        <a href="troubleshooting.html">故障排查</a>
+        <h4>📋 其他</h4>
+        <a href="changelog.html">更新日志</a>
+        <a href="license.html" class="active">许可证</a>
+      </aside>
 
-    <main class="docs-content">
-      <h1>MIT License</h1>
-      <p class="lead">本项目基于 MIT License 开源，允许你自由使用、修改和分发。</p>
+      <article class="docs-content">
+        <h1>📄 许可证</h1>
 
-      <h2 id="mit">MIT License 全文</h2>
-      <div class="code-block">
-        <code>MIT License
+<p class="lead">本项目自 2026-12-28 起使用 <strong>MIT + No Capture License（MITNC-1.1）</strong> 许可证。</p>
 
-Copyright (c) 2026 tanle-mtr
+<div class="admonition admonition-info">
+  <p class="admonition-title">📌 NC 的含义：No Capture，不是 NonCommercial</p>
+  <p>MITNC-1.1 中的 NC 指 <strong>No Capture（禁止数据掠夺与垄断式抓取）</strong>，<strong>不是</strong>传统 CC 协议里的 NonCommercial（非商业使用）。它是一份 Source-Available（源码可见）许可证，不是 OSI 认证的开源许可证。</p>
+</div>
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+<h2>许可证要点</h2>
+<ul>
+  <li><strong>可以自由使用、修改与再分发</strong>：包括个人与正常商业场景中的软件使用（非被排除方）。</li>
+  <li><strong>保留版权声明与完整许可证</strong>：复制或分发本软件及其重要部分时，必须保留原始版权声明、SPDX 标识 <code>LicenseRef-MITNC-1.1</code> 以及完整许可证文本（包括第 1、2 节）。</li>
+  <li><strong>禁止 No Capture 行为</strong>：对“被排除方”（Excluded Parties）的授权无效，并保留文本与数据挖掘（TDM）权利。具体定义与边界以 <code>LICENSE</code> 文件原文为准。</li>
+  <li><strong>不提供担保</strong>：软件按“原样”提供，作者不承担因使用本软件产生的损害赔偿责任。</li>
+</ul>
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+<h2>查看官方全文</h2>
+<ul>
+  <li>本仓库完整许可证文本：<a href="https://github.com/tanle-mtr/vercel-proxy/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a></li>
+  <li>MITNC-1.1 官方说明与文本：<a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">github.com/the-shop/mitnc</a></li>
+</ul>
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.</code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
+<h2>项目元数据中的许可证标识</h2>
+<ul>
+  <li>README 徽章：<code>License: MITNC--1.1</code></li>
+  <li><code>package.json</code>：<code>"license": "SEE LICENSE IN LICENSE"</code></li>
+  <li>GitHub 仓库右侧栏因非 SPDX 标准开源许可显示 <code>Other</code> 属正常现象。</li>
+</ul>
 
-      <h2 id="permissions">你可以做什么</h2>
-      <ul>
-        <li>✅ 免费使用：任何人都可以免费使用本软件</li>
-        <li>✅ 商业用途：可以将本软件用于商业项目</li>
-        <li>✅ 修改代码：可以修改源代码，制作衍生作品</li>
-        <li>✅ 分发复制：可以分发软件的副本</li>
-        <li>✅ 私有使用：可以在私有项目中不使用开源许可证</li>
-      </ul>
-
-      <h2 id="conditions">你需要遵守什么</h2>
-      <ul>
-        <li>📋 保留版权声明：在副本中包含原始版权通知</li>
-        <li>📋 包含许可证：在副本中包含 MIT 许可证文本</li>
-      </ul>
-      <div class="tip-box">
-        <strong>💡 提示：</strong>只需要在软件的副本中包含版权声明和许可证文本即可，无需支付任何费用。
-      </div>
-
-      <h2 id="limitations">没有保障</h2>
-      <p>MIT License 明确声明：<strong>软件按"原样"提供，不提供任何明示或暗示的担保</strong>，包括但不限于：</p>
-      <ul>
-        <li>商用适销性担保</li>
-        <li>特定用途适用性担保</li>
-        <li>不侵权担保</li>
-      </ul>
-      <p>作者不承担任何因使用本软件而产生的直接、间接、附带、特殊、惩戒性或后果性损害赔偿责任。</p>
-
-      <h2 id="apply">如何应用到你的项目</h2>
-      <p>如果你想在自己的项目中使用 MIT 许可证：</p>
-      <ol>
-        <li>创建一个名为 <code>LICENSE</code> 或 <code>LICENSE.md</code> 的文件</li>
-        <li>复制上面的 MIT License 全文</li>
-        <li>将 <code>Copyright (c) 2026 tanle-mtr</code> 替换为你的版权信息</li>
-        <li>提交到你的项目仓库根目录</li>
-      </ol>
-
-      <div class="code-block">
-        <code># 示例：创建 LICENSE 文件
-# 将以下文本保存为 LICENSE 文件
-
-MIT License
-
-Copyright (c) 2026 Your Name
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction...</code>
-        <button class="copy-btn" onclick="copyCode(this)">复制</button>
-      </div>
-
-      <h2>与其他许可证对比</h2>
-      <table class="doc-table">
-        <thead><tr><th>许可证</th><th>商用</th><th>修改</th><th>开源要求</th><th>专利授权</th></tr></thead>
-        <tbody>
-          <tr><td><strong>MIT</strong></td><td>✅</td><td>✅</td><td>保留声明</td><td>❌</td></tr>
-          <tr><td>Apache 2.0</td><td>✅</td><td>✅</td><td>保留声明</td><td>✅</td></tr>
-          <tr><td>GPLv3</td><td>✅</td><td>✅</td><td>衍生作品必须开源</td><td>✅</td></tr>
-          <tr><td>BSD</td><td>✅</td><td>✅</td><td>保留声明</td><td>❌</td></tr>
-        </tbody>
-      </table>
-
-      <div class="tip-box">
-        <strong>💡 总结：</strong>MIT License 是最宽松的开源许可证之一，几乎没有任何限制。你可以自由使用、修改和分发本软件，只需保留版权声明即可。
-      </div>
-    </main>
-  </div>
+      </article>
+    </div>
+  </main>
 
   <footer class="footer">
-    <div class="footer-container">
-      <p>© 2026 tanle-mtr · Licensed under <a href="license.html">MIT License</a></p>
-      <p><a href="https://github.com/tanle-mtr" target="_blank" rel="noopener">GitHub</a> · <a href="faq.html">FAQ</a> · <a href="troubleshooting.html">排查指南</a></p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>文档</h4>
+          <a href="quick-start.html">快速开始</a>
+          <a href="usage.html">使用指南</a>
+          <a href="download.html">下载指南</a>
+          <a href="configuration.html">配置说明</a>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+          <a href="https://github.com/tanle-mtr/vercel-proxy" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://github.com/tanle-mtr/vercel-proxy/issues" target="_blank" rel="noopener">问题反馈</a>
+          <a href="https://tanle.cc.cd/" target="_blank" rel="noopener">在线站点</a>
+        </div>
+        <div class="footer-col">
+          <h4>更多</h4>
+          <a href="license.html">MITNC-1.1 License</a>
+          <a href="changelog.html">更新日志</a>
+          <a href="faq.html">常见问题</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright © 2026 tanle-mtr · 基于 MITNC-1.1 许可证（Source-Available, No Capture）开源共享。</p>
+      </div>
     </div>
   </footer>
 
